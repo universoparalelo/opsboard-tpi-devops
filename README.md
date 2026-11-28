@@ -25,20 +25,18 @@ Consigna completa: [`../TPIntegrador-DevOps-UTN-2026.md`](../TPIntegrador-DevOps
 
 | # | Integrante | Rol | Foco principal |
 |---|---|---|---|
-| 1 | _(completar)_ | Coordinación e integración | Contacto con Desarrollo, actas, issues, bitácora, informe final |
+| 1 | Todos | Coordinación e integración | Contacto con Desarrollo, actas, issues, bitácora, informe final |
 | 2 | Cele | Instrumentación OpenTelemetry | SDK, exporter, APM, trazas y logs |
 | 3 | Philippe | Dashboard y métricas del módulo | 3 métricas propias, dashboard técnico y funcional |
 | 4 | Franco | CI/CD, Calidad y DevSecOps | Build, unitarios, E2E, SAST (SonarQube Cloud / Semgrep) y Quality Gates |
-| 5 | _(completar)_ | Cloud y k6 | Despliegue, scripts de carga, recursos y costos |
+| 5 | Mariano y Lautaro | Cloud y k6 | Despliegue, scripts de carga, recursos y costos |
 
 ### Equipos de Desarrollo contactados
 
 | Grupo | Contacto | Repo | Estado del acuerdo |
 |---|---|---|---|
-| Grupo 5 | Valentino | `2026-05-TPI` | _(pendiente)_ |
-| Grupo 12 | Agos | `2026-12-TPI` | _(pendiente)_ |
-
-**Despliegue previsto:** cada grupo de Desarrollo despliega su propio servicio en Vercel, por separado. Nosotros consumimos las APIs desplegadas.
+| Grupo 5 | Valentino | `2026-05-TPI` | OK |
+| Grupo 12 | Agos | `2026-12-TPI` | OK |
 
 ---
 
