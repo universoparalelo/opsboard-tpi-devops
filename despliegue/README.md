@@ -1,0 +1,36 @@
+# Entorno integrado (versión mínima)
+
+Un solo `docker-compose.yml` que levanta, en el servidor, los módulos que **ya publicaron imagen en GHCR** (uno por módulo) más Keycloak y la observabilidad del equipo.
+
+| Módulo | Grupo | Imagen | Puerto |
+|---|---|---|---|
+| M1 Keycloak | cátedra | `quay.io/keycloak/keycloak:23.0.6` | 8080 |
+| M2 Clientes | G17 | `ghcr.io/frre-ds/2026-17-tpi-api` | 8082 |
+| M3 Conductores | G15 | `ghcr.io/frre-ds/conductores-grupo15` | 8083 |
+| M4 Ubicación | G03 | `ghcr.io/frre-ds/m4-g03` | 8000 |
+| **M6 Viajes** | **G05 (nosotros)** | `ghcr.io/frre-ds/m6-viajes` | 3000 |
+| M9 Reservas | G09 | `ghcr.io/frre-ds/m9_g9` | 8084 |
+
+Observabilidad: Grafana `:3001`, Jaeger `:16686`, Prometheus `:9090`, Collector OTLP `:4317/:4318`. RabbitMQ consola `:15672`.
+Fuera por ahora (sin imagen publicada): **M5, M7, M8**. Suman cuando publiquen.
+
+## Levantar
+
+```bash
+git clone --depth 1 https://github.com/FRRe-DS/2026-TPI.git /tmp/catedra
+mkdir -p keycloak && cp -r /tmp/catedra/keycloak/realm-config keycloak/   # realm ds-2026-realm
+cp .env.example .env     # completar secretos (openssl rand -base64 24); PUBLIC_HOST = IP/dominio del servidor
+docker compose pull && docker compose up -d
+docker compose ps
+```
+
+## Qué está verificado y qué no
+
+- Verificado: el compose valida (`docker compose config`) y las 5 imágenes de los módulos se descargan de GHCR sin login.
+- **No probado de punta a punta**: todavía no se levantó. Los puntos que probablemente haya que ajustar al primer arranque:
+  1. **M3 (G15)**: usa su propio Keycloak (realm `m3`); acá apunta al realm de la cátedra y puede no tener su cliente. Los comandos de migración (`alembic ...`) los tomé de su compose.
+  2. **M4 (G03)**: su imagen no incluye `alembic/`, así que las migraciones no corren solas; si falla la base, hay que pedirle a G03 cómo inicializarla.
+  3. **M9 (G09)**: arranca con `AUTH_HABILITADA=false` y su esquema se carga desde `modulos/m9/schema.sql` (copiado de su repo).
+  4. **Keycloak**: `KC_HOSTNAME` fija el emisor de los tokens; en el servidor tiene que ser el host real (`PUBLIC_HOST`).
+- Telemetría: solo **M6 (G05)** está instrumentado con nuestra convención. Los demás exportan OTLP únicamente si ellos mismos lo implementaron (`OTEL_*` ya está seteado); si no, se ven solo sus logs y métricas de contenedor.
+- `latest` cambia sin aviso: para una medición reproducible, fijar `M*_TAG` a una versión.

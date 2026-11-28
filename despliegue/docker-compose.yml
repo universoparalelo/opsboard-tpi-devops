@@ -1,0 +1,268 @@
+# Entorno integrado MINIMO: solo modulos con imagen YA publicada en GHCR (uno por modulo) + observabilidad.
+#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) | M9 G09
+#   M5, M7 y M8 quedan afuera hasta que algun grupo publique su imagen (ver README.md).
+# Uso:  cp .env.example .env  (completar secretos)  ->  docker compose up -d
+# Todo comparte la red "integrado". Infra compartida: un Postgres (una base por modulo), un Redis y un RabbitMQ.
+name: integrado
+
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+
+services:
+  # ---------------------------------------------------------------- infraestructura compartida
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${PG_SUPER_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_SUPER_PASSWORD:?completar en .env}
+      PG_PASS_M2: ${PG_PASS_M2:?}
+      PG_PASS_M3: ${PG_PASS_M3:?}
+      PG_PASS_M4: ${PG_PASS_M4:?}
+      PG_PASS_M6: ${PG_PASS_M6:?}
+      PG_PASS_M9: ${PG_PASS_M9:?}
+      PG_PASS_KC: ${PG_PASS_KC:?}
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+      - ./postgres/01-crear-bases.sh:/docker-entrypoint-initdb.d/01-crear-bases.sh:ro
+      - ./modulos/m9/schema.sql:/schemas/m9.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-m6}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:?}
+    ports:
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M1 identidad (realm de la catedra)
+  # El realm sale de FRRe-DS/2026-TPI/keycloak/realm-config (ver README: se clona en ./keycloak/).
+  keycloak:
+    image: quay.io/keycloak/keycloak:23.0.6
+    command: start --import-realm
+    environment:
+      # El emisor (iss) de los tokens queda fijado a esta URL publica: tiene que ser la que ven los clientes.
+      KC_HOSTNAME: ${PUBLIC_HOST:-localhost}
+      KC_HOSTNAME_PORT: 8080
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${PG_PASS_KC}
+    volumes:
+      - ./keycloak/realm-config:/opt/keycloak/data/import:ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M6 viajes (G05, el nuestro)
+  m6:
+    image: ghcr.io/frre-ds/m6-viajes:${M6_TAG:-latest}
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: m6-grupo5
+      OTEL_RESOURCE_ATTRIBUTES: grupo=5
+      PUERTO: 3000
+      LOG_FORMATO: json
+      PERSISTENCIA: postgres
+      BASE_DATOS_URL: postgres://m6:${PG_PASS_M6}@postgres:5432/m6_viajes
+      PUBLICADOR_EVENTOS: rabbitmq
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-m6}:${RABBITMQ_PASS}@rabbitmq:5672
+      IDEMPOTENCIA: redis
+      REDIS_URL: redis://redis:6379/1
+      JWT_SECRETO: ${JWT_SECRETO_M6:?}
+      VALIDADOR_QR: simulado
+      # M7/M8 todavia no estan en este entorno (sin imagen publicada): se dejan sin URL.
+      REGISTRO_TARIFA: ninguno
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M2 clientes (G17)
+  m2:
+    image: ghcr.io/frre-ds/2026-17-tpi-api:${M2_TAG:-latest}
+    init: true
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: m2-grupo17
+      M2_URL_BD: postgres://m2:${PG_PASS_M2}@postgres:5432/m2
+      M2_PUERTO: 8082
+      M2_CLAVE_TOKENS: ${M2_CLAVE_TOKENS:?minimo 32 caracteres}
+      M2_EMISOR_TOKENS: ${M2_EMISOR_TOKENS:-m1-identidad}
+      M2_AUDIENCIA_TOKENS: ${M2_AUDIENCIA_TOKENS:-m2-clientes}
+      M2_URL_M6: http://m6:3000
+      M2_MODO_TOKENS: ${M2_MODO_TOKENS:-hs256}
+      M2_URL_JWKS: http://keycloak:8080/realms/ds-2026-realm/protocol/openid-connect/certs
+      M2_URL_REDIS: redis://redis:6379/2
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M3 conductores (G15)
+  m3-migraciones:
+    image: ghcr.io/frre-ds/conductores-grupo15:${M3_TAG:-latest}
+    command: ["alembic", "-c", "/app/infra/migraciones/alembic.ini", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://m3:${PG_PASS_M3}@postgres:5432/m3
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  m3:
+    image: ghcr.io/frre-ds/conductores-grupo15:${M3_TAG:-latest}
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: m3-grupo15
+      DATABASE_URL: postgresql+psycopg://m3:${PG_PASS_M3}@postgres:5432/m3
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_PUBLIC_URL: http://${PUBLIC_HOST:-localhost}:8080
+      KEYCLOAK_REALM: ${M3_KEYCLOAK_REALM:-ds-2026-realm}
+      REDIS_URL: redis://redis:6379/3
+      REDIS_PASSWORD: ""
+      RATE_LIMIT_HMAC_SECRET: ${M3_RATE_LIMIT_HMAC_SECRET:?}
+      LOG_LEVEL: INFO
+    ports:
+      - "8083:8080"
+    depends_on:
+      m3-migraciones: { condition: service_completed_successfully }
+      keycloak: { condition: service_started }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M4 ubicacion (G03)
+  m4:
+    image: ghcr.io/frre-ds/m4-g03:${M4_TAG:-latest}
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: m4-grupo3
+      DATABASE_URL: postgresql+psycopg2://m4:${PG_PASS_M4}@postgres:5432/m4db
+      DB_USER: m4
+      DB_PASS: ${PG_PASS_M4}
+      DB_NAME: m4db
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      FRAMEWORK_TESTING_EXTERNO: "FALSE"
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/ds-2026-realm/protocol/openid-connect/certs
+      KEYCLOAK_TOKEN_URL: http://keycloak:8080/realms/ds-2026-realm/protocol/openid-connect/token
+      M3_BASE_URL: http://m3:8080/api/v1
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M9 reservas (G09)
+  m9:
+    image: ghcr.io/frre-ds/m9_g9:${M9_TAG:-latest}
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: m9-grupo9
+      PORT: 3000
+      DATABASE_URL: postgres://m9:${PG_PASS_M9}@postgres:5432/m9
+      DB_SSL: "false"
+      M2_URL: http://m2:8082
+      M4_URL: http://m4:8000
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: ds-2026-realm
+      KEYCLOAK_CLIENT_ID: grupo-09
+      KEYCLOAK_CLIENT_SECRET: ${M9_KEYCLOAK_CLIENT_SECRET:-}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-m6}:${RABBITMQ_PASS}@rabbitmq:5672
+      REDIS_URL: redis://redis:6379/4
+      # false = no valida tokens (solo para pruebas). Pasar a true cuando exista el secret de Keycloak.
+      AUTH_HABILITADA: ${M9_AUTH_HABILITADA:-false}
+    ports:
+      - "8084:3000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- observabilidad (la misma del equipo)
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ../observabilidad/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    depends_on: [jaeger, loki]
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-remote-write-receiver
+    volumes:
+      - ../observabilidad/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.2.0
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?}
+    volumes:
+      - ../observabilidad/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on: [prometheus, jaeger, loki]
+    restart: unless-stopped
+
+volumes:
+  datos-postgres:

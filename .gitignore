@@ -4,3 +4,6 @@
 node_modules/
 *.log
 k6/resultados-locales/
+
+despliegue/.env
+despliegue/keycloak/
