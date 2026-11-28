@@ -33,7 +33,7 @@ IPs privadas: `vm-app` 10.20.1.10, `vm-k6` 10.20.1.20.
 
 ### SSH en 443
 
-La red administrativa bloquea la salida al puerto 22 (verificado también contra GitHub). sshd escucha en 443 en ambas VMs y el NSG restringe el origen al /24 administrativo. El puerto 22 quedó abierto en el NSG pero sin proceso escuchando.
+La red administrativa bloquea la salida al puerto 22 (verificado también contra GitHub). sshd escucha en 443 en ambas VMs y el NSG restringe el origen al /24 administrativo. No hay regla de NSG para el puerto 22: SSH solo escucha y se permite en 443.
 
 ### Memoria de Jaeger
 
