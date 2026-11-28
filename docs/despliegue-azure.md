@@ -59,14 +59,14 @@ Una VM Ubuntu 24.04 con Docker Compose:
 
    m8.TU_HOST {
      # Solo si k6 genera QR desde GitHub Actions.
-     basicauth {
+     basic_auth {
        k6 HASH_DE_LA_CLAVE
      }
      reverse_proxy m8:3000
    }
 
    grafana.TU_HOST {
-     basicauth {
+     basic_auth {
        admin HASH_DE_LA_CLAVE
      }
      reverse_proxy grafana:3000
