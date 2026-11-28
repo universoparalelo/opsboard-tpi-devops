@@ -138,6 +138,8 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 
 ## 5. Entrega final y coloquio
 
+Plan de despliegue y checklist de Azure: [`docs/despliegue-azure.md`](docs/despliegue-azure.md).
+
 - [ ] Entrega técnica completa
 - [ ] Informe de resultados
 - [ ] Presentación preparada, coordinada con el grupo de Desarrollo
