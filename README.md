@@ -25,20 +25,18 @@ Consigna completa: [`../TPIntegrador-DevOps-UTN-2026.md`](../TPIntegrador-DevOps
 
 | # | Integrante | Rol | Foco principal |
 |---|---|---|---|
-| 1 | _(completar)_ | Coordinación e integración | Contacto con Desarrollo, actas, issues, bitácora, informe final |
+| 1 | Todos | Coordinación e integración | Contacto con Desarrollo, actas, issues, bitácora, informe final |
 | 2 | Cele | Instrumentación OpenTelemetry | SDK, exporter, APM, trazas y logs |
 | 3 | Philippe | Dashboard y métricas del módulo | 3 métricas propias, dashboard técnico y funcional |
 | 4 | Franco | CI/CD, Calidad y DevSecOps | Build, unitarios, E2E, SAST (SonarQube Cloud / Semgrep) y Quality Gates |
-| 5 | _(completar)_ | Cloud y k6 | Despliegue, scripts de carga, recursos y costos |
+| 5 | Mariano y Lautaro | Cloud y k6 | Despliegue, scripts de carga, recursos y costos |
 
 ### Equipos de Desarrollo contactados
 
 | Grupo | Contacto | Repo | Estado del acuerdo |
 |---|---|---|---|
-| Grupo 5 | Valentino | `2026-05-TPI` | _(pendiente)_ |
-| Grupo 12 | Agos | `2026-12-TPI` | _(pendiente)_ |
-
-**Despliegue previsto:** cada grupo de Desarrollo despliega su propio servicio en Vercel, por separado. Nosotros consumimos las APIs desplegadas.
+| Grupo 5 | Valentino | `2026-05-TPI` | OK |
+| Grupo 12 | Agos | `2026-12-TPI` | OK |
 
 ---
 
@@ -81,11 +79,11 @@ Consigna completa: [`../TPIntegrador-DevOps-UTN-2026.md`](../TPIntegrador-DevOps
 - [ ] Documentar el entorno: recursos, región, límites del plan · Resp.: _ _ _
 
 ### OpenTelemetry y dashboard
-- [ ] Instrumentar el servicio con OpenTelemetry (trazas, métricas, logs) · **Grupo 5 hecho:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3), mergeado el 2026-11-18 · **Grupo 12 pendiente:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28) abierto · Resp.: Cele
+- [x] Instrumentar el servicio con OpenTelemetry (trazas, métricas, logs) · **Grupo 5:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) · **Grupo 12:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28), mergeado · Ambos validados localmente el 2026-11-28 · Resp.: Cele
 - [ ] Configurar el exporter hacia la plataforma APM elegida · Hoy exporta por OTLP a un [stack local](observabilidad/) (Collector, Jaeger, Prometheus, Loki y Grafana); falta elegir la plataforma de la cátedra, que solo exige cambiar el endpoint · Resp.: Cele
-- [ ] Implementar las 3 métricas propias de M6 · **Grupo 5 hecho:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) · **Grupo 12 pendiente:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28) abierto · Resp.: Cele
-- [ ] Dashboard con indicadores técnicos para ambos grupos: requests, latencia, errores, CPU y memoria · [Grupo 5 validado localmente, incluido PostgreSQL p95 con tráfico reciente](bitacora/2026-11-20-validacion-metricas-g5.md); falta Grupo 12 · Resp.: Philippe
-- [ ] Dashboard con las 3 métricas propias para ambos grupos · [Grupo 5 validado localmente con tráfico real](bitacora/2026-11-20-validacion-metricas-g5.md); falta Grupo 12 · Resp.: Philippe
+- [x] Implementar las 3 métricas propias de M6 · **Grupo 5:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) · **Grupo 12:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28) · Ambas visibles en el dashboard local · Resp.: Cele
+- [x] Dashboard con indicadores técnicos para ambos grupos: requests, latencia, errores, CPU y memoria · [Validación local G5 y G12 del 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md) · Resp.: Philippe
+- [x] Dashboard con las 3 métricas propias para ambos grupos · [Validación local G5 y G12 del 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md) · Resp.: Philippe
 - [x] Demostrar el uso de una traza y su log para investigar una operación · [Consulta de viaje del Grupo 5 validada localmente](bitacora/2026-11-20-validacion-metricas-g5.md) · Resp.: Philippe
 
 ### Integración continua
@@ -138,6 +136,8 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 
 ## 5. Entrega final y coloquio
 
+Plan de despliegue y checklist de Azure: [`docs/despliegue-azure.md`](docs/despliegue-azure.md).
+
 - [ ] Entrega técnica completa
 - [ ] Informe de resultados
 - [ ] Presentación preparada, coordinada con el grupo de Desarrollo
@@ -145,8 +145,7 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 
 ## 6. Métricas propias de M6
 
-Ya implementadas en el servicio del Grupo 5 mediante el [PR de telemetría #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3).
-La [prueba local del 2026-11-20](bitacora/2026-11-20-validacion-metricas-g5.md) comprobó datos reales del Grupo 5 en Grafana. Falta acordar y validar la misma convención con el Grupo 12.
+Ya implementadas en el servicio del Grupo 5 mediante el [PR de telemetría #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) y en el Grupo 12 mediante el [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28). La [validación local del 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md) comprobó datos reales de los dos servicios en el mismo dashboard, incluido un viaje G5 → M8 real.
 Los nombres, etiquetas y unidades están en [docs/convencion-metricas.md](docs/convencion-metricas.md).
 
 | Métrica | Qué mide | Por qué sirve |
@@ -232,6 +231,15 @@ Formato mínimo de cada entrada (una por tarea relevante, en orden cronológico)
 
 - [Criterio SAST de G12 y evidencia del Quality Gate](bitacora/2026-11-25-ci-g12-g05.md#seguimiento-del-2611--quality-gate-de-g12). G12 confirmó el criterio de severidad. El check se integró en la rama base y queda pendiente configurarlo como obligatorio.
 - [Integración del CI de G05](bitacora/2026-11-25-ci-g12-g05.md#seguimiento-del-2611--integración-de-g05). G05 aprobó el PR #6 con Semgrep informativo. La primera corrida en `main` publicó los reportes y la imagen en GHCR.
+
+### 2026-11-28 · Equipo DevOps · M6
+
+- Objetivo: validar localmente G5 y G12 con las imágenes publicadas, M8 real del G10 y el dashboard común.
+- Tarea ejecutada: se levantaron G5, G12, PostgreSQL, RabbitMQ, Redis, M8 G10, Collector, Prometheus, Loki, Jaeger y Grafana; se generaron viajes completos y cancelaciones en ambos; se ejecutó un smoke de k6 con 2 VUs; se probó G5 y G12 contra el M8 real.
+- Resultado: las tres métricas propias, HTTP/CPU/memoria/PostgreSQL, logs y trazas de los dos servicios aparecen en el dashboard. Smoke k6: G5 225 checks y G12 225 checks, 0 fallas; p95 86,71 ms y 77,57 ms. G5 → M8 y G12 → M8 completaron viajes con QR real.
+- Dificultad y corrección: el exporter Prometheus rechazaba familias completas porque G5 y G12 exportaban el mismo nombre con distinto `HELP`. Se normalizaron las descripciones en el Collector y desaparecieron los errores.
+- Evidencia: [validación local 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md).
+- Siguiente acción: corregir `AUTH_MODE` de k6 para G12 y desplegar el stack en Azure.
 
 ## 8. Riesgos y dependencias a registrar temprano
 

@@ -1,0 +1,196 @@
+{
+    "metrics": {
+        "m6_viajes_completados": {
+            "count": 39,
+            "rate": 0.949804807748585
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 34.34209499588482,
+            "min": 5.332346,
+            "med": 26.368012,
+            "p(90)": 59.8652302,
+            "p(95)": 77.57095549999994,
+            "p(99)": 124.13910629999944,
+            "max": 241.383015
+        },
+        "m6_viajes_cancelados": {
+            "count": 10,
+            "rate": 0.24353969429450897
+        },
+        "data_received": {
+            "count": 553464,
+            "rate": 13479.045336301611
+        },
+        "http_reqs": {
+            "count": 243,
+            "rate": 5.918014571356569
+        },
+        "iterations": {
+            "count": 49,
+            "rate": 1.193344502043094
+        },
+        "http_req_duration": {
+            "p(99)": 124.13910629999944,
+            "max": 241.383015,
+            "avg": 34.34209499588482,
+            "min": 5.332346,
+            "med": 26.368012,
+            "p(90)": 59.8652302,
+            "p(95)": 77.57095549999994,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "iteration_duration": {
+            "avg": 1298.6729919591837,
+            "min": 660.895316,
+            "med": 1321.653705,
+            "p(90)": 1666.0089018,
+            "p(95)": 1726.0970237999995,
+            "p(99)": 1940.3279436399996,
+            "max": 1996.948135
+        },
+        "m6_lecturas": {
+            "rate": 0.21918572486505808,
+            "count": 9
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 243,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 2
+        },
+        "vus_max": {
+            "min": 2,
+            "max": 2,
+            "value": 2
+        },
+        "http_req_waiting": {
+            "p(90)": 59.6796466,
+            "p(95)": 77.43001119999994,
+            "p(99)": 123.25969003999941,
+            "max": 239.991886,
+            "avg": 34.10194650617285,
+            "min": 5.198368,
+            "med": 26.170463
+        },
+        "http_req_receiving": {
+            "med": 0.144294,
+            "p(90)": 0.22266460000000002,
+            "p(95)": 0.26764699999999975,
+            "p(99)": 0.4766180999999995,
+            "max": 1.472035,
+            "avg": 0.16427220576131688,
+            "min": 0.086128
+        },
+        "http_req_blocked": {
+            "avg": 0.0574286296296296,
+            "min": 0.005299,
+            "med": 0.011344,
+            "p(90)": 0.0169062,
+            "p(95)": 0.019420799999999995,
+            "p(99)": 0.46207033999999836,
+            "max": 8.073019
+        },
+        "http_req_connecting": {
+            "avg": 0.03624408641975308,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.29345197999999945,
+            "max": 7.876001
+        },
+        "data_sent": {
+            "count": 79615,
+            "rate": 1938.9412761257333
+        },
+        "http_req_sending": {
+            "min": 0.024535,
+            "med": 0.047768,
+            "p(90)": 0.08580880000000005,
+            "p(95)": 0.1309057999999999,
+            "p(99)": 1.0694454799999948,
+            "max": 1.31259,
+            "avg": 0.07587628395061728
+        },
+        "checks": {
+            "passes": 225,
+            "fails": 0,
+            "value": 1
+        }
+    },
+    "setup_data": {
+        "sistemas": [
+            "SYSTEM:m5-despacho-1",
+            "SYSTEM:m5-despacho-2",
+            "SYSTEM:m5-despacho-3"
+        ]
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "crear viaje: 201": {
+                    "name": "crear viaje: 201",
+                    "path": "::crear viaje: 201",
+                    "id": "b8d1a69e84ad302f9c260f8d1e8bb595",
+                    "passes": 49,
+                    "fails": 0
+                },
+                "arribo: 200": {
+                    "name": "arribo: 200",
+                    "path": "::arribo: 200",
+                    "id": "2b8627ccfaace1bfbe4dd3a8d14d0c16",
+                    "passes": 49,
+                    "fails": 0
+                },
+                "cancelar: 200": {
+                    "id": "8a8fbc166a2c668975e66bda07280d54",
+                    "passes": 10,
+                    "fails": 0,
+                    "name": "cancelar: 200",
+                    "path": "::cancelar: 200"
+                },
+                "generar QR M8: 200/201": {
+                    "path": "::generar QR M8: 200/201",
+                    "id": "380a1e1d2ee36f9b9161b6f9f43d8764",
+                    "passes": 39,
+                    "fails": 0,
+                    "name": "generar QR M8: 200/201"
+                },
+                "inicio: 200": {
+                    "name": "inicio: 200",
+                    "path": "::inicio: 200",
+                    "id": "47820626c0a51593f8446a9b4f2c4061",
+                    "passes": 39,
+                    "fails": 0
+                },
+                "finalizar: 200": {
+                    "fails": 0,
+                    "name": "finalizar: 200",
+                    "path": "::finalizar: 200",
+                    "id": "7bf663c08f0a52cf8590f8f76391f0bf",
+                    "passes": 39
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}
