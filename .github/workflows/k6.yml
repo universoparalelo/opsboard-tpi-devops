@@ -1,24 +1,69 @@
 name: k6 carga
+
 on:
   workflow_dispatch:
     inputs:
-      grupo:   { description: 'grupo5 o grupo12', required: true, default: 'grupo5' }
-      vus:     { description: 'Usuarios virtuales', required: true, default: '50' }
-      duracion: { description: 'Duración en régimen', required: true, default: '5m' }
+      grupo:
+        description: 'grupo5 o grupo12'
+        required: true
+        default: 'grupo5'
+      vus:
+        description: 'Usuarios virtuales: 2, 50, 100, 500 o 1000'
+        required: true
+        default: '50'
+      duracion:
+        description: 'Duración en régimen (por ejemplo 3m)'
+        required: true
+        default: '3m'
+      auth_mode:
+        description: 'hs256, demo o token. Vacío = hs256 para G5 y demo para G12'
+        required: false
+        default: ''
+      m8_mode:
+        description: 'none, mock o real'
+        required: true
+        default: 'real'
+
 jobs:
   k6:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
       - name: Ejecutar k6
         env:
           BASE_URL: ${{ inputs.grupo == 'grupo5' && secrets.BASE_URL_GRUPO5 || secrets.BASE_URL_GRUPO12 }}
-          TOKEN: ${{ secrets.TOKEN_SYSTEM }}
+          AUTH_MODE: ${{ inputs.auth_mode != '' && inputs.auth_mode || (inputs.grupo == 'grupo5' && 'hs256' || 'demo') }}
+          JWT_SECRETO: ${{ secrets.JWT_SECRETO }}
+          TOKEN_SYSTEM: ${{ secrets.TOKEN_SYSTEM }}
+          TOKEN_DRIVER: ${{ secrets.TOKEN_DRIVER }}
+          TOKEN_CLIENT: ${{ secrets.TOKEN_CLIENT }}
+          FIXED_DRIVER_ID: ${{ vars.FIXED_DRIVER_ID }}
+          FIXED_CLIENT_ID: ${{ vars.FIXED_CLIENT_ID }}
+          M8_MODE: ${{ inputs.m8_mode }}
+          M8_BASE_URL: ${{ secrets.M8_BASE_URL }}
+          M8_AUTH_HEADER: ${{ secrets.M8_AUTH_HEADER }}
         run: |
           mkdir -p salida
-          k6 run -e BASE_URL="$BASE_URL" -e TOKEN="$TOKEN" -e VUS=${{ inputs.vus }} -e DURACION=${{ inputs.duracion }} \
-            --summary-export=salida/resumen.json k6/escenarios/ciclo-de-viaje.js
+          k6 run \
+            -e BASE_URL="$BASE_URL" \
+            -e AUTH_MODE="$AUTH_MODE" \
+            -e JWT_SECRETO="$JWT_SECRETO" \
+            -e TOKEN_SYSTEM="$TOKEN_SYSTEM" \
+            -e TOKEN_DRIVER="$TOKEN_DRIVER" \
+            -e TOKEN_CLIENT="$TOKEN_CLIENT" \
+            -e FIXED_DRIVER_ID="$FIXED_DRIVER_ID" \
+            -e FIXED_CLIENT_ID="$FIXED_CLIENT_ID" \
+            -e M8_MODE="$M8_MODE" \
+            -e M8_BASE_URL="$M8_BASE_URL" \
+            -e M8_AUTH_HEADER="$M8_AUTH_HEADER" \
+            -e VUS=${{ inputs.vus }} \
+            -e DURACION="${{ inputs.duracion }}" \
+            --tag grupo="${{ inputs.grupo }}" \
+            --tag auth="$AUTH_MODE" \
+            --summary-export=salida/resumen.json \
+            k6/escenarios/ciclo-de-viaje.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

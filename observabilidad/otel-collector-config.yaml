@@ -8,6 +8,19 @@ receivers:
 
 processors:
   batch: {}
+  # G5 y G12 exportan los mismos nombres de metrica con descripciones distintas. El exporter
+  # Prometheus rechaza la familia completa cuando el HELP no coincide, y el dashboard pierde
+  # series de forma intermitente. Se normaliza el HELP una sola vez aca.
+  transform:
+    error_mode: ignore
+    metric_statements:
+      - context: metric
+        statements:
+          - set(description, "Transiciones de viaje confirmadas") where name == "m6_trip_transitions"
+          - set(description, "Cancelaciones de viaje confirmadas") where name == "m6_trip_cancellations"
+          - set(description, "Duracion de las operaciones del ciclo de vida") where name == "m6_transition_duration"
+          - set(description, "Duracion de consultas PostgreSQL") where name == "db.client.operation.duration"
+          - set(description, "Duracion de pedidos HTTP salientes") where name == "http.client.request.duration"
   # Convencion acordada: toda la telemetria lleva el atributo `grupo` (ver docs/convencion-metricas.md).
   # Se completa desde OTEL_RESOURCE_ATTRIBUTES en cada servicio; aca solo se promueve a label de Prometheus.
 
@@ -24,5 +37,5 @@ exporters:
 service:
   pipelines:
     traces:  { receivers: [otlp], processors: [batch], exporters: [otlp/jaeger] }
-    metrics: { receivers: [otlp], processors: [batch], exporters: [prometheus] }
+    metrics: { receivers: [otlp], processors: [batch, transform], exporters: [prometheus] }
     logs:    { receivers: [otlp], processors: [batch], exporters: [otlphttp/loki] }

@@ -1,10 +1,10 @@
 # Convención de métricas y atributos de M6
 
-Las tres métricas siguientes ya están implementadas en el servicio del Grupo 5 mediante el
-[PR de telemetría #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3). Esta tabla documenta
-esa implementación; el Grupo 12 todavía debe acordar y adoptar la misma convención para
-que el dashboard pueda comparar ambos servicios. La presencia de las métricas en el código
-no sustituye la validación con datos reales en Grafana.
+Las tres métricas siguientes están implementadas en el servicio del Grupo 5 mediante el
+[PR de telemetría #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) y en el Grupo 12
+mediante el [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28). La
+[validación local del 2026-11-28](../bitacora/evidencias/2026-11-28-local/README.md)
+comprobó los dos servicios en el mismo dashboard.
 
 | Elemento | Valor |
 |---|---|
@@ -22,3 +22,12 @@ Las etiquetas son categorías de baja cardinalidad: no se agregan ID de viaje, u
 conductor a estas métricas. En Grupo 5, la exportación se activa al configurar
 `OTEL_EXPORTER_OTLP_ENDPOINT`; el nombre del servicio y el atributo `grupo` se configuran
 en su entorno según el ejemplo de arriba.
+
+## Misma métrica, mismo HELP
+
+El exporter Prometheus del collector rechaza una familia completa si dos servicios exportan
+el mismo nombre con descripciones distintas. G5 y G12 tuvieron ese problema y las series
+aparecían y desaparecían del dashboard. El processor `transform` de
+[`observabilidad/otel-collector-config.yaml`](../observabilidad/otel-collector-config.yaml)
+normaliza el `HELP` de las métricas compartidas antes de exportarlas. Si se agrega una
+métrica con el mismo nombre en los dos repos, hay que sumar su descripción a esa lista.
