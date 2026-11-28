@@ -195,6 +195,9 @@ services:
       - --web.enable-remote-write-receiver
     volumes:
       - ../../observabilidad/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    # Solo accesible dentro de la VNet: vm-k6 escribe las métricas de k6 acá.
+    ports:
+      - "9090:9090"
 
   loki:
     image: grafana/loki:3.2.0
