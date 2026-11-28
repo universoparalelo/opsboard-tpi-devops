@@ -2,7 +2,7 @@
 
 **Objetivo:** llevar a Azure el mismo stack validado localmente, sin cambiar la topología: G5, G12, M8 real, PostgreSQL, RabbitMQ, Redis, OpenTelemetry, Prometheus, Loki, Jaeger y Grafana.
 
-**Estado de partida:** stack local validado el 2026-11-28. Evidencia en `bitacora/evidencias/2026-11-28-local/`. Commit de OpsBoard: `ea25428`.
+**Estado de partida:** stack local validado el 2026-11-28. Evidencia en `bitacora/evidencias/2026-11-28-local/`. Commit de OpsBoard: `main` al momento del despliegue.
 
 ## Arquitectura
 
