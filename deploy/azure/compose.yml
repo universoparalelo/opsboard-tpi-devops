@@ -1,0 +1,220 @@
+name: m6-azure
+
+# Stack de M6 en Azure: misma topología que deploy/local, sin Caddy ni TLS.
+# Público por NSG: 3000 (G5), 3006 (G12), 3001 (Grafana).
+# Interno: M8 (3098), Prometheus, Loki, Jaeger y el collector.
+#
+#   cp deploy/azure/.env.example deploy/azure/.env
+#   docker compose --env-file deploy/azure/.env -f deploy/azure/compose.yml up -d
+
+services:
+  g5db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: m6
+      POSTGRES_PASSWORD: m6
+      POSTGRES_DB: m6_viajes
+    volumes:
+      - g5_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U m6 -d m6_viajes"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  g5rabbit:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: m6
+      RABBITMQ_DEFAULT_PASS: m6
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  g5redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  g5:
+    image: ${G5_IMAGE:-ghcr.io/frre-ds/m6-viajes:sha-2df04db}
+    ports:
+      - "3000:3000"
+    environment:
+      PUERTO: "3000"
+      LOG_FORMATO: json
+      PERSISTENCIA: postgres
+      BASE_DATOS_URL: postgres://m6:m6@g5db:5432/m6_viajes
+      PUBLICADOR_EVENTOS: rabbitmq
+      RABBITMQ_URL: amqp://m6:m6@g5rabbit:5672
+      IDEMPOTENCIA: redis
+      REDIS_URL: redis://g5redis:6379
+      JWT_SECRETO: ${G5_JWT_SECRET:?definir G5_JWT_SECRET en deploy/azure/.env}
+      VALIDADOR_QR: m8
+      M8_PROVEEDORES: g10
+      M8_TIMEOUT_MS: "3000"
+      M8_G10_URL: http://m8:3000
+      M8_G10_RUTA_QR: /api/v1/qr/validaciones
+      M8_G10_TOKEN: ${M8_SERVICE_TOKEN:?definir M8_SERVICE_TOKEN en deploy/azure/.env}
+      REGISTRO_TARIFA: ninguno
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_SERVICE_NAME: m6-grupo5
+      OTEL_RESOURCE_ATTRIBUTES: grupo=5
+      OTEL_METRIC_EXPORT_INTERVAL: "5000"
+    depends_on:
+      g5db: { condition: service_healthy }
+      g5rabbit: { condition: service_healthy }
+      g5redis: { condition: service_healthy }
+      m8: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  g12db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: m6
+      POSTGRES_PASSWORD: m6
+      POSTGRES_DB: m6_trips
+    volumes:
+      - g12_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U m6 -d m6_trips"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  g12:
+    image: ${G12_IMAGE:-ghcr.io/frre-ds/m6-viajes-g12:sha-37db0f6}
+    ports:
+      - "3006:3006"
+    environment:
+      DATABASE_URL: postgresql://m6:m6@g12db:5432/m6_trips?schema=public
+      PORT: "3006"
+      # Demo auth habilitada: decisión tomada para la entrega. Riesgo documentado.
+      ENABLE_DEMO_AUTH: "true"
+      M8_API_URL: http://m8:3000
+      M8_SERVICE_TOKEN: SYSTEM
+      M8_TIMEOUT_MS: "3000"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_SERVICE_NAME: m6-grupo12
+      OTEL_RESOURCE_ATTRIBUTES: grupo=12
+      OTEL_METRIC_EXPORT_INTERVAL: "5000"
+    depends_on:
+      g12db: { condition: service_healthy }
+      m8: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3006/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  m8db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: m8
+      POSTGRES_PASSWORD: m8
+      POSTGRES_DB: m8_db
+    volumes:
+      - m8_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U m8 -d m8_db"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  m8redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  m8rabbit:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: m8
+      RABBITMQ_DEFAULT_PASS: m8
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  m8:
+    image: ${M8_IMAGE:-ghcr.io/frre-ds/2026-10-tpi-backend:sha-4f0aff12e6b0900d63285451fea6e2e6d0bf3b1f}
+    restart: unless-stopped
+    ports:
+      - "3098:3000"
+    environment:
+      DATABASE_URL: postgresql://m8:m8@m8db:5432/m8_db?schema=public
+      DIRECT_URL: postgresql://m8:m8@m8db:5432/m8_db?schema=public
+      REDIS_HOST: m8redis
+      REDIS_PORT: "6379"
+      RABBITMQ_URL: amqp://m8:m8@m8rabbit:5672
+      PORT: "3000"
+    depends_on:
+      m8db: { condition: service_healthy }
+      m8redis: { condition: service_healthy }
+      m8rabbit: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/v1/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ../../observabilidad/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    depends_on: [jaeger, loki, prometheus]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-remote-write-receiver
+    volumes:
+      - ../../observabilidad/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  loki:
+    image: grafana/loki:3.2.0
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?definir GRAFANA_ADMIN_PASSWORD en deploy/azure/.env}
+    volumes:
+      - ../../observabilidad/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../../dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    depends_on: [prometheus, jaeger, loki]
+
+volumes:
+  g5_pgdata:
+  g12_pgdata:
+  m8_pgdata:

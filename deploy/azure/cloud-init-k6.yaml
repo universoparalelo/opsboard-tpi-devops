@@ -1,0 +1,14 @@
+#cloud-config
+# vm-k6: generador de carga aislado. k6 v2.4.0 y clon del repo OpsBoard.
+package_update: true
+packages:
+  - git
+  - curl
+  - ca-certificates
+
+runcmd:
+  - curl -fsSL https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz -o /tmp/k6.tgz
+  - tar -xzf /tmp/k6.tgz -C /tmp
+  - install -m 0755 /tmp/k6-v2.4.0-linux-amd64/k6 /usr/local/bin/k6
+  - su - azureuser -c 'git clone https://github.com/universoparalelo/opsboard-tpi-devops.git /home/azureuser/opsboard-tpi-devops'
+  - touch /home/azureuser/cloud-init-done
