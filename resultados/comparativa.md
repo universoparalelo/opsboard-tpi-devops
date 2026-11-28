@@ -21,7 +21,7 @@ Evidencia: `bitacora/evidencias/2026-11-28-azure/` (consola de k6 y `vmstat` del
 - **Meseta de throughput.** G5 se estabiliza en ~120-158 req/s y G12 en ~124-160 req/s. Con 4 vCPU, el event loop de Node llega a 97,6 % de saturación y las respuestas se encolan: por eso p99 llega a ~56-58 s y hay requests que agotan el timeout de 60 s de k6.
 - **M8 es el punto crítico compartido.** G5 y G12 esperan la validación de QR contra el M8 del G10 con timeout de 3 s. Con carga, el M8 no responde a tiempo y aparecen los 5xx. G5 lo sufre más porque además publica eventos a RabbitMQ y usa Redis para idempotencia.
 - **G5 degrada antes que G12.** A 500 VUs G5 tiene 21,68 % de errores y 329 viajes completados; G12 tiene 4,96 % y 4544. A 1000 VUs G12 conserva más viajes (4193) pero con p95 de 26,69 s: cola larga en lugar de error.
-- **La memoria crece entre corridas.** De 2,7 GB al inicio a 12,7 GB al final, sin volver al baseline. Es acumulación de filas, cachés y telemetría, no un valor estable. Para una comparación 1:1 habría que reiniciar el stack entre corridas.
+- **La memoria creció por Jaeger, no por M6.** El total de la VM pasó de 2,7 GB a 12,7 GB, pero `docker stats` mostró que Jaeger all-in-one retenía 10,6 GB de trazas en memoria. Los servicios M6 se mantuvieron entre 86 y 180 MB. Jaeger quedó limitado a 2 GB después de la serie.
 - **La serie es acumulativa, no aislada.** Cada corrida arrancó con las bases y la telemetría de la anterior. Los números describen el comportamiento bajo carga sostenida del mismo entorno; no son ocho laboratorios independientes.
 
 ## Recomendaciones
@@ -30,4 +30,4 @@ Evidencia: `bitacora/evidencias/2026-11-28-azure/` (consola de k6 y `vmstat` del
 2. Particionar G5 y G12 en VMs separadas si se quiere medir el límite de cada uno sin competencia.
 3. Reiniciar las bases y los contenedores entre corridas para comparaciones limpias.
 4. Revisar el event loop: un solo proceso Node por servicio fija el techo de RPS. Cluster o réplicas por detrás de un proxy.
-5. Mover la observabilidad a otra VM si se mide performance: Prometheus, Loki y Jaeger consumen CPU y disco en la misma máquina.
+5. Mover la observabilidad a otra VM si se mide performance: Prometheus, Loki y Jaeger consumen CPU y disco en la misma máquina, y Jaeger all-in-one retiene todas las trazas en memoria.

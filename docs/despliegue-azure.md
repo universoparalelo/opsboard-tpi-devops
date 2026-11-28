@@ -35,6 +35,10 @@ IPs privadas: `vm-app` 10.20.1.10, `vm-k6` 10.20.1.20.
 
 La red administrativa bloquea la salida al puerto 22 (verificado también contra GitHub). sshd escucha en 443 en ambas VMs y el NSG restringe el origen al /24 administrativo. El puerto 22 quedó abierto en el NSG pero sin proceso escuchando.
 
+### Memoria de Jaeger
+
+Jaeger all-in-one guarda las trazas en memoria. Después de la serie k6 llegó a 10,6 GB de los 16 GB de la VM. En `deploy/azure/compose.yml` quedó con `mem_limit: 2g` y `restart: unless-stopped`; los servicios de M6 nunca superaron los 180 MB.
+
 ## Crear
 
 ```bash

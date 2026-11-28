@@ -48,7 +48,7 @@ Hallazgos principales:
 - El throughput se estanca en ~120-160 req/s por el event loop de Node (97,6 % de saturación) y las respuestas se encolan hasta el timeout de 60 s.
 - El M8 del G10 es el punto crítico compartido: el timeout de 3 s genera la mayoría de los 5xx de G5.
 - G5 degrada antes que G12 a 500 VUs; a 1000 VUs los dos pierden viajes, con estrategias distintas (G5 falla rápido, G12 encola).
-- La memoria de `vm-app` creció de 2,7 GB a 12,7 GB a lo largo de la serie y no volvió al baseline.
+- La memoria de `vm-app` creció de 2,7 GB a 12,7 GB, pero el consumo era de Jaeger all-in-one (10,6 GB de trazas en memoria). Los servicios M6 quedaron entre 86 y 180 MB. Jaeger se limitó a 2 GB.
 
 ## Dificultades
 
