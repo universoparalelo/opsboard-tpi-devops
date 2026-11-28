@@ -5,13 +5,13 @@ Stack del TP sobre una suscripción **Azure for Students**, en `eastus2`, con do
 | Recurso | Tamaño | Rol |
 |---|---|---|
 | `vm-app` | Standard_B4ms (4 vCPU, 16 GB) | G5, G12, M8, PostgreSQL, RabbitMQ, Redis y observabilidad |
-| `vm-k6` | Standard_B2als_v2 (2 vCPU, 4 GB) | generador de carga k6, aislado del servicio |
+| `vm-k6` | Standard_D2s_v3 (2 vCPU, 8 GB) | generador de carga k6, aislado del servicio |
 
 ## Exposición
 
 | Puerto | Servicio | Alcance |
 |---|---|---|
-| 22 | SSH | solo IPs administrativas (`ADMIN_IPS`) |
+| 443 | SSH | solo IPs administrativas (`ADMIN_IPS`) |
 | 3000 | G5 | Internet |
 | 3001 | Grafana | Internet, con login |
 | 3006 | G12 | Internet, demo auth |
@@ -54,8 +54,8 @@ BASE_URL=http://10.20.1.10:3000 JWT_SECRETO=... M8_BASE_URL=http://10.20.1.10:30
 
 ## Costos
 
-Con las VMs encendidas, ~USD 0,21/hora entre las dos. Tres días y medio: ~USD 20.
-Apagadas (`az vm deallocate`) solo quedan discos e IPs: ~USD 8,5/mes.
+Con las VMs encendidas, ~USD 0,29/hora entre las dos, discos e IPs. Tres días y medio: ~USD 24.
+Apagadas (`az vm deallocate`) solo quedan discos e IPs: ~USD 14,5/mes.
 
 ## Limpieza
 

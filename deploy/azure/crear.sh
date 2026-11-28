@@ -2,7 +2,7 @@
 # Crea la infraestructura del TP en Azure for Students.
 # Uso: ADMIN_IPS="1.2.3.4 5.6.7.8" ./deploy/azure/crear.sh
 #
-# Cuota usada: B4ms (4 vCPU, BS) + B2als_v2 (2 vCPU, Bsv2) = 6/6 regional.
+# Cuota usada: B4ms (4 vCPU, BS) + D2s_v3 (2 vCPU, DSv3) = 6/6 regional.
 # Si la suscripción no tiene cuota para B4ms, usar B2ms y aceptar menos techo.
 set -euo pipefail
 
@@ -11,7 +11,7 @@ LOC="${LOC:-eastus2}"
 ADMIN_IPS="${ADMIN_IPS:-}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_ed25519.pub}"
 APP_SIZE="${APP_SIZE:-Standard_B4ms}"
-K6_SIZE="${K6_SIZE:-Standard_B2als_v2}"
+K6_SIZE="${K6_SIZE:-Standard_D2s_v3}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 if [ -z "$ADMIN_IPS" ]; then
@@ -34,7 +34,7 @@ az network vnet create -g "$RG" -n vnet-m6 -l "$LOC" \
 az network nsg create -g "$RG" -n nsg-app -l "$LOC" -o none
 az network nsg rule create -g "$RG" --nsg-name nsg-app -n ssh-admin \
   --priority 100 --access Allow --protocol Tcp --direction Inbound \
-  --source-address-prefixes $ADMIN_IPS --destination-port-ranges 22 -o none
+  --source-address-prefixes $ADMIN_IPS --destination-port-ranges 443 -o none
 az network nsg rule create -g "$RG" --nsg-name nsg-app -n http-g5 \
   --priority 110 --access Allow --protocol Tcp --direction Inbound \
   --source-address-prefixes Internet --destination-port-ranges 3000 -o none
@@ -49,7 +49,7 @@ az network nsg rule create -g "$RG" --nsg-name nsg-app -n http-g12 \
 az network nsg create -g "$RG" -n nsg-k6 -l "$LOC" -o none
 az network nsg rule create -g "$RG" --nsg-name nsg-k6 -n ssh-admin \
   --priority 100 --access Allow --protocol Tcp --direction Inbound \
-  --source-address-prefixes $ADMIN_IPS --destination-port-ranges 22 -o none
+  --source-address-prefixes $ADMIN_IPS --destination-port-ranges 443 -o none
 
 # --- IPs públicas estáticas ---
 az network public-ip create -g "$RG" -n pip-app -l "$LOC" \

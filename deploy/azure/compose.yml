@@ -185,6 +185,9 @@ services:
 
   jaeger:
     image: jaegertracing/all-in-one:1.62.0
+    # all-in-one guarda las trazas en memoria: sin límite llegó a 10,6 GB en la serie k6.
+    restart: unless-stopped
+    mem_limit: 2g
     environment:
       COLLECTOR_OTLP_ENABLED: "true"
 

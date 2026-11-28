@@ -7,6 +7,11 @@ packages:
   - ca-certificates
 
 runcmd:
+  # SSH en 443: la red administrativa puede bloquear la salida al 22.
+  - |
+    grep -q '^Port 443' /etc/ssh/sshd_config || echo 'Port 443' >> /etc/ssh/sshd_config
+    systemctl disable --now ssh.socket || true
+    systemctl enable --now ssh.service
   - curl -fsSL https://get.docker.com | sh
   - usermod -aG docker azureuser
   - su - azureuser -c 'git clone https://github.com/universoparalelo/opsboard-tpi-devops.git /home/azureuser/opsboard-tpi-devops'

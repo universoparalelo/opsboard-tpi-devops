@@ -60,7 +60,7 @@ Consigna completa: [`../TPIntegrador-DevOps-UTN-2026.md`](../TPIntegrador-DevOps
 - [x] Elegir la herramienta SAST (SonarQube Cloud, Semgrep o CodeQL) · Resp.: Franco ([`docs/ci-sast-estrategia.md`](docs/ci-sast-estrategia.md))
 - [x] Proponer el flujo E2E a automatizar · Resp.: Franco ([`docs/ci-sast-estrategia.md`](docs/ci-sast-estrategia.md))
 - [x] Proponer el flujo de k6 (endpoints, datos de prueba, duración, rampa de usuarios) · [Escenario](k6/escenarios/ciclo-de-viaje.js) y [decisiones de diseño](bitacora/2026-11-13-observabilidad-local-y-telemetria-g5.md#decisiones-de-diseño-a-acordar-con-desarrollo); propuesta interna, falta acordarla con Desarrollo · Resp.: Cele
-- [ ] Elegir el entorno cloud y estimar costos / cuotas · Resp.: _ _ _
+- [x] Elegir el entorno cloud y estimar costos / cuotas · Azure for Students, East US 2 · [diseño y costos](docs/despliegue-azure.md) · Resp.: Mariano y Lautaro
 
 ### Cierre del hito
 - [x] Primera entrada de bitácora cargada (formato en sección 7) · Resp.: Franco (entradas del 2026-11-16); Philippe registró la [validación local de métricas del Grupo 5](bitacora/2026-11-20-validacion-metricas-g5.md)
@@ -73,10 +73,10 @@ Consigna completa: [`../TPIntegrador-DevOps-UTN-2026.md`](../TPIntegrador-DevOps
 **Fecha límite:** _(completar)_ · **Evidencia:** PRs aceptados, dashboard, trazas y ejecuciones de CI.
 
 ### Despliegue (prerrequisito para el Hito 3)
-- [ ] Desplegar M6 en cloud (app + PostgreSQL y lo que requiera) · Resp.: _ _ _
-- [ ] Exponer la API por URL pública y verificarla con una consulta real · Resp.: _ _ _
-- [ ] Cargar datos de prueba en el entorno · Resp.: _ _ _
-- [ ] Documentar el entorno: recursos, región, límites del plan · Resp.: _ _ _
+- [x] Desplegar M6 en cloud (app + PostgreSQL y lo que requiera) · Azure VM `vm-app` con Docker Compose · [bitácora](bitacora/2026-11-28-despliegue-azure.md) · Resp.: Mariano y Lautaro
+- [x] Exponer la API por URL pública y verificarla con una consulta real · G5 `http://172.177.115.88:3000`, G12 `http://172.177.115.88:3006`; health 200 y viajes con QR real · Resp.: Mariano y Lautaro
+- [x] Cargar datos de prueba en el entorno · la serie k6 generó decenas de miles de viajes por grupo · Resp.: Mariano y Lautaro
+- [x] Documentar el entorno: recursos, región, límites del plan · [entorno-cloud.md](docs/entorno-cloud.md) · Resp.: Mariano y Lautaro
 
 ### OpenTelemetry y dashboard
 - [x] Instrumentar el servicio con OpenTelemetry (trazas, métricas, logs) · **Grupo 5:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) · **Grupo 12:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28), mergeado · Ambos validados localmente el 2026-11-28 · Resp.: Cele
@@ -128,7 +128,7 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 - [ ] Tabla comparativa 50 / 100 / 500 / 1000 VUs · Resp.: _ _ _
 - [ ] Identificar límites y cuellos de botella · Resp.: _ _ _
 - [ ] Recomendaciones de mejora fundamentadas · Resp.: _ _ _
-- [ ] Evidencias de las 3 métricas del módulo durante la carga · Resp.: _ _ _
+- [x] Evidencias de las 3 métricas del módulo durante la carga · [captura del dashboard en Azure](bitacora/evidencias/2026-11-28-azure/grafana-azure.png) y [comparativa](resultados/comparativa.md) · Resp.: Mariano y Lautaro
 - [ ] Informe final y síntesis ejecutiva por módulo · Resp.: _ _ _
 - [ ] Entrega técnica: enlaces a repos, PRs, CI, tests, scripts k6, dashboards, config de OTel y entorno cloud · Resp.: _ _ _
 

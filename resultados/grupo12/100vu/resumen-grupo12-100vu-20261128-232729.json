@@ -1,0 +1,208 @@
+{
+    "setup_data": {
+        "sistemas": [
+            "SYSTEM:m5-despacho-1",
+            "SYSTEM:m5-despacho-2",
+            "SYSTEM:m5-despacho-3",
+            "SYSTEM:m5-despacho-4",
+            "SYSTEM:m5-despacho-5",
+            "SYSTEM:m5-despacho-6",
+            "SYSTEM:m5-despacho-7"
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "crear viaje: 201": {
+                "passes": 5876,
+                "fails": 0,
+                "name": "crear viaje: 201",
+                "path": "::crear viaje: 201",
+                "id": "b8d1a69e84ad302f9c260f8d1e8bb595"
+            },
+            "arribo: 200": {
+                "id": "2b8627ccfaace1bfbe4dd3a8d14d0c16",
+                "passes": 5876,
+                "fails": 0,
+                "name": "arribo: 200",
+                "path": "::arribo: 200"
+            },
+            "generar QR M8: 200/201": {
+                "id": "380a1e1d2ee36f9b9161b6f9f43d8764",
+                "passes": 4908,
+                "fails": 67,
+                "name": "generar QR M8: 200/201",
+                "path": "::generar QR M8: 200/201"
+            },
+            "inicio: 200": {
+                "fails": 124,
+                "name": "inicio: 200",
+                "path": "::inicio: 200",
+                "id": "47820626c0a51593f8446a9b4f2c4061",
+                "passes": 4784
+            },
+            "finalizar: 200": {
+                "name": "finalizar: 200",
+                "path": "::finalizar: 200",
+                "id": "7bf663c08f0a52cf8590f8f76391f0bf",
+                "passes": 4784,
+                "fails": 0
+            },
+            "cancelar: 200": {
+                "path": "::cancelar: 200",
+                "id": "8a8fbc166a2c668975e66bda07280d54",
+                "passes": 901,
+                "fails": 0,
+                "name": "cancelar: 200"
+            }
+        }
+    },
+    "metrics": {
+        "m6_http_5xx": {
+            "count": 10,
+            "rate": 0.03828028245001962
+        },
+        "data_received": {
+            "count": 67654868,
+            "rate": 258984.74561587936
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "p(99)": 1.3837489999999957,
+            "max": 86.482883,
+            "avg": 0.02398854982923499,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "http_req_duration": {
+            "avg": 525.5756496881166,
+            "min": 0.341205,
+            "med": 134.988181,
+            "p(90)": 2064.5724001000003,
+            "p(95)": 2608.7908217,
+            "p(99)": 3203.5595036799996,
+            "max": 8226.859249,
+            "thresholds": {
+                "p(95)<1500": true
+            }
+        },
+        "http_reqs": {
+            "count": 29280,
+            "rate": 112.08466701365744
+        },
+        "vus": {
+            "min": 1,
+            "max": 100,
+            "value": 2
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "http_req_failed": {
+            "passes": 191,
+            "fails": 29089,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0.006523224043715847
+        },
+        "m6_lecturas": {
+            "count": 980,
+            "rate": 3.7514676801019227
+        },
+        "m6_ciclos_fallidos": {
+            "count": 191,
+            "rate": 0.7311533947953747
+        },
+        "m6_viajes_cancelados": {
+            "count": 901,
+            "rate": 3.4490534487467674
+        },
+        "http_req_sending": {
+            "avg": 0.039093134528688546,
+            "min": 0.0085,
+            "med": 0.032801,
+            "p(90)": 0.054101,
+            "p(95)": 0.066401,
+            "p(99)": 0.12052799999999947,
+            "max": 8.383719
+        },
+        "http_req_waiting": {
+            "med": 134.8557385,
+            "p(90)": 2064.3326172000006,
+            "p(95)": 2608.6902197,
+            "p(99)": 3203.1205149399993,
+            "max": 8226.686246,
+            "avg": 525.4315431647871,
+            "min": 0.309404
+        },
+        "data_sent": {
+            "count": 9348303,
+            "rate": 35785.56792683657
+        },
+        "iterations": {
+            "count": 5876,
+            "rate": 22.493493967631526
+        },
+        "checks": {
+            "passes": 27129,
+            "fails": 191,
+            "value": 0.99300878477306
+        },
+        "http_req_receiving": {
+            "avg": 0.10501338879781472,
+            "min": 0,
+            "med": 0.094201,
+            "p(90)": 0.150003,
+            "p(95)": 0.175003,
+            "p(99)": 0.2532457899999998,
+            "max": 3.771754
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 133.215501,
+            "p(90)": 1982.9522208,
+            "p(95)": 2571.491059999999,
+            "p(99)": 3099.08976136,
+            "max": 8226.859249,
+            "avg": 510.22079502320673,
+            "min": 2.865941
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_blocked": {
+            "avg": 0.033327271584698503,
+            "min": 0.0024,
+            "med": 0.007,
+            "p(90)": 0.0122,
+            "p(95)": 0.0153,
+            "p(99)": 1.50594221,
+            "max": 86.591884
+        },
+        "m6_viajes_completados": {
+            "count": 4784,
+            "rate": 18.313287124089385
+        },
+        "iteration_duration": {
+            "p(99)": 6993.246701,
+            "max": 9973.877516,
+            "avg": 3769.129465262243,
+            "min": 489.885817,
+            "med": 4118.9512145,
+            "p(90)": 6034.854939999999,
+            "p(95)": 6286.050085
+        }
+    }
+}

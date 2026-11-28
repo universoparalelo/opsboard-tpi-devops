@@ -1,135 +1,117 @@
 # Despliegue en Azure
 
+**Estado:** desplegado el 2026-11-28 en Azure for Students, región East US 2. Stack validado y serie k6 50/100/500/1000 completada.
+
 **Objetivo:** llevar a Azure el mismo stack validado localmente, sin cambiar la topología: G5, G12, M8 real, PostgreSQL, RabbitMQ, Redis, OpenTelemetry, Prometheus, Loki, Jaeger y Grafana.
 
-**Estado de partida:** stack local validado el 2026-11-28. Evidencia en `bitacora/evidencias/2026-11-28-local/`. Commit de OpsBoard: `main` al momento del despliegue.
+## Arquitectura final
 
-## Arquitectura
+Dos VMs en una VNet, sin TLS, con los servicios internos cerrados por NSG:
 
-Una VM Ubuntu 24.04 con Docker Compose:
-
-| Componente | Imagen / recurso | Exposición |
+| Recurso | Tamaño | Rol |
 |---|---|---|
-| G5 | `ghcr.io/frre-ds/m6-viajes:sha-2df04db` | Pública, detrás de Caddy |
-| G12 | `ghcr.io/frre-ds/m6-viajes-g12:sha-37db0f6` | Pública, detrás de Caddy |
-| M8 G10 | `ghcr.io/frre-ds/2026-10-tpi-backend:sha-4f0aff12...` | Solo generación de QR si k6 la necesita |
-| PostgreSQL | 3 instancias locales | Nunca pública |
-| RabbitMQ / Redis | 2 instancias locales | Nunca públicas |
-| Observabilidad | Collector, Prometheus, Loki, Jaeger, Grafana | Grafana con autenticación |
-| Proxy/TLS | Caddy | 80/443 |
+| `vm-app` | Standard_B4ms (4 vCPU, 16 GB, SSD 64 GB) | G5, G12, M8, PostgreSQL, RabbitMQ, Redis y observabilidad |
+| `vm-k6` | Standard_D2s_v3 (2 vCPU, 8 GB, SSD 32 GB) | generador de carga k6, aislado del servicio |
 
-## VM
+| Puerto | Servicio | Alcance |
+|---|---|---|
+| 443 | SSH | solo `45.238.250.0/24` |
+| 3000 | G5 | Internet |
+| 3001 | Grafana | Internet, con login |
+| 3006 | G12 | Internet, demo auth |
+| 3098, 9090, 3100, 16686, 4317/4318 | M8, Prometheus, Loki, Jaeger, OTel | solo dentro de la VNet |
 
-- **B2ms** (2 vCPU, 8 GB) mínimo.
-- **B4ms** (4 vCPU, 16 GB) recomendado para las corridas de 500/1000 VUs.
-- Ubuntu 24.04, 40 GB de disco.
-- IP pública estática.
-- Región: East US 2 como primera opción.
-- NSG:
-  - 22 solo desde la IP administrativa.
-  - 80 y 443 desde cualquier lugar.
-  - Ningún puerto de PostgreSQL, RabbitMQ o Redis abierto.
+IPs privadas: `vm-app` 10.20.1.10, `vm-k6` 10.20.1.20.
 
-## Pasos
+### Por qué estos tamaños
 
-1. Crear la VM y entrar por SSH.
-2. Instalar Docker Engine y el plugin `docker compose`.
-3. Clonar `opsboard-tpi-devops` en la VM.
-4. Crear `deploy/azure/` a partir de `deploy/local/`:
-   - copiar `compose.yml`;
-   - cambiar las URLs internas solo si cambian los nombres de servicio;
-   - agregar Caddy;
-   - mantener las imágenes pinneadas.
-5. Crear `deploy/azure/.env` desde `.env.example` y generar el token de M8:
+- Cuota real de la suscripción en East US 2: **6 vCPU regionales**, familia BS 4, familia DASv5 0.
+- `Standard_D4as_v5` (el plan original) no se puede crear: cuota DASv5 en 0.
+- `Standard_B4ms` usa los 4 vCPU de la familia BS y 4 de los 6 regionales.
+- `Standard_D2s_v3` usa los 2 vCPU restantes, con 8 GB de RAM para el generador.
+- Los SKUs B2als_v2 y B2ats_v2 no existen en East US 2, aunque la cuota de la familia figure en 10.
 
-   ```bash
-   node deploy/local/generar-token-m8.mjs
-   ```
+### SSH en 443
 
-6. Crear `deploy/azure/Caddyfile`:
+La red administrativa bloquea la salida al puerto 22 (verificado también contra GitHub). sshd escucha en 443 en ambas VMs y el NSG restringe el origen al /24 administrativo. El puerto 22 quedó abierto en el NSG pero sin proceso escuchando.
 
-   ```caddyfile
-   g5.TU_HOST {
-     reverse_proxy g5:3000
-   }
+## Crear
 
-   g12.TU_HOST {
-     reverse_proxy g12:3006
-   }
+```bash
+ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519   # si no existe
+ADMIN_IPS="45.238.250.0/24" ./deploy/azure/crear.sh
+```
 
-   m8.TU_HOST {
-     # Solo si k6 genera QR desde GitHub Actions.
-     basic_auth {
-       k6 HASH_DE_LA_CLAVE
-     }
-     reverse_proxy m8:3000
-   }
+El script crea RG, VNet, subred, NSGs, IPs estáticas, NICs y las dos VMs con cloud-init. Los nombres y tamaños son variables (`RG`, `LOC`, `APP_SIZE`, `K6_SIZE`, `SSH_KEY`).
 
-   grafana.TU_HOST {
-     basic_auth {
-       admin HASH_DE_LA_CLAVE
-     }
-     reverse_proxy grafana:3000
-   }
-   ```
+## Levantar el stack
 
-   `TU_HOST` puede ser `IP.nip.io` o un dominio propio.
+```bash
+cp deploy/azure/.env.example deploy/azure/.env
+node deploy/local/generar-token-m8.mjs   # pegar en M8_SERVICE_TOKEN
+# completar G5_JWT_SECRET y GRAFANA_ADMIN_PASSWORD
+docker compose --env-file deploy/azure/.env -f deploy/azure/compose.yml up -d
+```
 
-7. Levantar:
+Verificar:
 
-   ```bash
-   docker compose --env-file deploy/azure/.env -f deploy/azure/compose.yml up -d
-   ```
+```bash
+curl -fsS http://localhost:3000/health
+curl -fsS http://localhost:3006/health
+curl -fsS http://localhost:3098/api/v1/health
+curl -fsS http://localhost:3001/api/health
+```
 
-8. Verificar:
+## k6
 
-   ```bash
-   curl -fsS https://g5.TU_HOST/health
-   curl -fsS https://g12.TU_HOST/health
-   curl -fsS https://grafana.TU_HOST/api/health
-   ```
+Corre en `vm-k6` con el binario local v2.4.0 y escribe métricas a Prometheus por la IP privada:
 
-9. Configurar los secretos de GitHub Actions para k6:
+```bash
+set -a; . deploy/azure/.env; set +a
+JWT_SECRETO="$G5_JWT_SECRET" RAMPA=1m DURACION=3m ./k6/correr-azure.sh grupo5 50
+RAMPA=1m DURACION=3m ./k6/correr-azure.sh grupo12 50
+```
 
-   | Nombre | Uso |
-   |---|---|
-   | `BASE_URL_GRUPO5` | URL pública de G5 |
-   | `BASE_URL_GRUPO12` | URL pública de G12 |
-   | `JWT_SECRETO` | Mismo secreto que G5 |
-   | `M8_BASE_URL` | URL pública de M8 |
-   | `M8_AUTH_HEADER` | `Basic ...` si M8 está protegido |
-
-10. Ejecutar `workflow_dispatch` del workflow k6:
-
-    - G5: `auth_mode=hs256`, `m8_mode=real`.
-    - G12: `auth_mode=demo`, `m8_mode=real`.
-    - Serie: 50, 100, 500 y 1000 VUs; rampa 1m y régimen 3m.
+Resultados en `resultados/grupo{5,12}/<N>vu/`. Resumen comparativo: [`resultados/comparativa.md`](../resultados/comparativa.md).
 
 ## Seguridad
 
-- **G12 usa `ENABLE_DEMO_AUTH=true`.** Es la decisión actual. En una URL pública permite crear viajes con `Bearer SYSTEM:<id>` sin credenciales reales. Antes de publicar hay que elegir:
-  - restringir el acceso por NSG/Caddy, o
-  - migrar a Keycloak.
+- **G12 usa `ENABLE_DEMO_AUTH=true`.** En una URL pública permite crear viajes con `Bearer SYSTEM:<id>` sin credenciales reales. Es la decisión tomada para la entrega; está documentada como riesgo.
 - El token G5 → M8 no tiene firma real; solo sirve para la demo.
-- El M8 solo debe exponer la ruta de generación de QR si k6 la usa. Las rutas internas de M6 no necesitan salir.
-- Grafana no debe quedar sin autenticación.
+- Grafana no es anónima: usuario `admin` y password propio. Las credenciales no se commitean.
+- M8, Prometheus, Loki, Jaeger y el collector no tienen exposición externa.
+- Sin TLS: el tráfico de las APIs viaja sin cifrar. Aceptado para un entorno de prueba de 2 días con datos ficticios.
 - No commitear `.env`, tokens ni URLs privadas.
-- No ejecutar `docker compose down -v` en Azure: borra las bases.
+- No ejecutar `docker compose down -v` en Azure salvo que se quiera borrar las bases.
+
+## Costos
+
+| Concepto | USD/h |
+|---|---:|
+| `vm-app` Standard_B4ms | 0,166 |
+| `vm-k6` Standard_D2s_v3 | 0,096 |
+| Discos e IPs estáticas | ~0,03 |
+| **Total encendido** | **~0,29** |
+
+Tres días y medio encendido: ~USD 24. Con las VMs apagadas quedan ~USD 0,03/h de discos e IPs.
+
+Crédito Azure for Students: USD 100 con spending limit On. Consumo previo registrado al 28/11: USD 13,47 (casi todo el App Service `ChatBot-RAG-HJ`, ~USD 0,49/día).
+
+## Limpieza
+
+```bash
+az group delete -n rg-m6-tpi --yes --no-wait
+```
+
+Borrar el grupo elimina VMs, discos, IPs y redes. No hay datos que conservar.
 
 ## Criterios de aceptación
 
-- G5, G12 y M8 responden health.
-- Un viaje G5 → M8 y uno G12 → M8 completan con QR real.
-- Grafana muestra las tres métricas propias, HTTP/CPU/memoria y PostgreSQL de ambos.
-- Loki y Jaeger muestran logs y trazas de ambos.
-- k6 ejecuta 50/100/500/1000 VUs y guarda un JSON por corrida.
-- `docs/entorno-cloud.md` queda completo: plataforma, región, CPU/RAM, disco, IP, límites, dónde corre k6.
-- `resultados/comparativa.md` tiene la tabla final.
-
-## Decisiones abiertas para la sesión de despliegue
-
-1. Región y tamaño de VM definitivos.
-2. Dominio propio o `nip.io`.
-3. G12 público con demo auth restringida o Keycloak.
-4. M8 público solo para generación de QR o k6 con `M8_MODE=none` y QR simulado.
-5. Si las corridas formales se hacen con M8 real o aisladas para medir solo M6.
+- [x] G5, G12, M8 y Grafana responden health.
+- [x] Un viaje G5 → M8 y uno G12 → M8 completan con QR real (smoke de 2 VUs desde `vm-k6`).
+- [x] Grafana muestra las tres métricas propias, HTTP/CPU/memoria y PostgreSQL de ambos.
+- [x] Loki y Jaeger muestran logs y trazas de ambos (`m6-grupo5`, `m6-grupo12`).
+- [x] k6 ejecuta 50/100/500/1000 VUs y guarda un JSON por corrida.
+- [x] `docs/entorno-cloud.md` completo.
+- [x] `resultados/comparativa.md` con la tabla final.
+- [ ] Borrar el entorno el martes 1/12.
