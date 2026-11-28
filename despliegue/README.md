@@ -1,5 +1,7 @@
 # Entorno integrado (versión mínima)
 
+Es independiente de `deploy/` (el stack de Azure de Mariano, que no se toca): usa los mismos puertos 3000/3001/3098, así que **no correr los dos en el mismo servidor**.
+
 Un solo `docker-compose.yml` que levanta, en el servidor, los módulos que **ya publicaron imagen en GHCR** (uno por módulo) más Keycloak y la observabilidad del equipo.
 
 | Módulo | Grupo | Imagen | Puerto |
@@ -9,10 +11,11 @@ Un solo `docker-compose.yml` que levanta, en el servidor, los módulos que **ya 
 | M3 Conductores | G15 | `ghcr.io/frre-ds/conductores-grupo15` | 8083 |
 | M4 Ubicación | G03 | `ghcr.io/frre-ds/m4-g03` | 8000 |
 | **M6 Viajes** | **G05 (nosotros)** | `ghcr.io/frre-ds/m6-viajes` | 3000 |
+| M8 Notificaciones | G10 | `ghcr.io/frre-ds/2026-10-tpi-backend` (misma imagen que `deploy/azure`) | 3098 |
 | M9 Reservas | G09 | `ghcr.io/frre-ds/m9_g9` | 8084 |
 
 Observabilidad: Grafana `:3001`, Jaeger `:16686`, Prometheus `:9090`, Collector OTLP `:4317/:4318`. RabbitMQ consola `:15672`.
-Fuera por ahora (sin imagen publicada): **M5, M7, M8**. Suman cuando publiquen.
+Fuera por ahora (sin imagen publicada): **M5, M7**. M6 valida el QR contra el M8 real (`VALIDADOR_QR=m8`). Suman cuando publiquen.
 
 ## Levantar
 

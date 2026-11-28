@@ -1,6 +1,6 @@
-# Entorno integrado MINIMO: solo modulos con imagen YA publicada en GHCR (uno por modulo) + observabilidad.
-#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) | M9 G09
-#   M5, M7 y M8 quedan afuera hasta que algun grupo publique su imagen (ver README.md).
+# Entorno integrado MINIMO (incluye M8 real de G10): solo modulos con imagen YA publicada en GHCR (uno por modulo) + observabilidad.
+#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) | M8 G10 | M9 G09
+#   M5 y M7 quedan afuera hasta que algun grupo publique su imagen (ver README.md).
 # Uso:  cp .env.example .env  (completar secretos)  ->  docker compose up -d
 # Todo comparte la red "integrado". Infra compartida: un Postgres (una base por modulo), un Redis y un RabbitMQ.
 name: integrado
@@ -21,6 +21,7 @@ services:
       PG_PASS_M4: ${PG_PASS_M4:?}
       PG_PASS_M6: ${PG_PASS_M6:?}
       PG_PASS_M9: ${PG_PASS_M9:?}
+      PG_PASS_M8: ${PG_PASS_M8:?}
       PG_PASS_KC: ${PG_PASS_KC:?}
     volumes:
       - datos-postgres:/var/lib/postgresql/data
@@ -85,7 +86,7 @@ services:
 
   # ---------------------------------------------------------------- M6 viajes (G05, el nuestro)
   m6:
-    image: ghcr.io/frre-ds/m6-viajes:${M6_TAG:-latest}
+    image: ghcr.io/frre-ds/m6-viajes:${M6_TAG:-sha-2df04db}
     environment:
       <<: *otel
       OTEL_SERVICE_NAME: m6-grupo5
@@ -99,8 +100,14 @@ services:
       IDEMPOTENCIA: redis
       REDIS_URL: redis://redis:6379/1
       JWT_SECRETO: ${JWT_SECRETO_M6:?}
-      VALIDADOR_QR: simulado
-      # M7/M8 todavia no estan en este entorno (sin imagen publicada): se dejan sin URL.
+      # QR validado contra el M8 real (G10), igual que en deploy/azure.
+      VALIDADOR_QR: m8
+      M8_PROVEEDORES: g10
+      M8_TIMEOUT_MS: "3000"
+      M8_G10_URL: http://m8:3000
+      M8_G10_RUTA_QR: /api/v1/qr/validaciones
+      M8_G10_TOKEN: ${M8_SERVICE_TOKEN:?}
+      # M7 todavia no tiene imagen publicada: sin registro de tarifa.
       REGISTRO_TARIFA: ninguno
     ports:
       - "3000:3000"
@@ -108,6 +115,31 @@ services:
       postgres: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
       redis: { condition: service_healthy }
+      m8: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M8 notificaciones (G10)
+  m8:
+    image: ghcr.io/frre-ds/2026-10-tpi-backend:${M8_TAG:-sha-4f0aff12e6b0900d63285451fea6e2e6d0bf3b1f}
+    environment:
+      DATABASE_URL: postgresql://m8:${PG_PASS_M8}@postgres:5432/m8_db?schema=public
+      DIRECT_URL: postgresql://m8:${PG_PASS_M8}@postgres:5432/m8_db?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-m6}:${RABBITMQ_PASS}@rabbitmq:5672
+      PORT: "3000"
+    ports:
+      - "3098:3000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/v1/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
     restart: unless-stopped
 
   # ---------------------------------------------------------------- M2 clientes (G17)
@@ -199,6 +231,7 @@ services:
       DB_SSL: "false"
       M2_URL: http://m2:8082
       M4_URL: http://m4:8000
+      M8_URL: http://m8:3000
       KEYCLOAK_URL: http://keycloak:8080
       KEYCLOAK_REALM: ds-2026-realm
       KEYCLOAK_CLIENT_ID: grupo-09

@@ -11,6 +11,7 @@ crear m2 m2 "$PG_PASS_M2"
 crear m3 m3 "$PG_PASS_M3"
 crear m4 m4db "$PG_PASS_M4"
 crear m6 m6_viajes "$PG_PASS_M6"
+crear m8 m8_db "$PG_PASS_M8"
 crear m9 m9 "$PG_PASS_M9"
 crear keycloak keycloak "$PG_PASS_KC"
 # M9 trae su esquema en un SQL (no lo crea la imagen).
