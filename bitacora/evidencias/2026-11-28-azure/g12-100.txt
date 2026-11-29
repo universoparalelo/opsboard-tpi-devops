@@ -1,0 +1,922 @@
+>> k6: grupo12 · 100 VUs · http://10.20.1.10:3006 · auth=demo · m8=real · testid=grupo12-100vu-20261128-232729
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+time="2026-11-28T23:27:29Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+     execution: local
+        script: /home/azureuser/opsboard-tpi-devops/k6/escenarios/ciclo-de-viaje.js
+        output: Prometheus remote write (http://10.20.1.10:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 4m35s max duration (incl. graceful stop):
+              * ciclo_de_viaje: Up to 100 looping VUs for 4m20s over 3 stages (gracefulRampDown: 15s, gracefulStop: 30s)
+
+
+running (0m00.9s), 001/100 VUs, 0 complete and 0 interrupted iterations
+ciclo_de_viaje   [   0% ] 001/100 VUs  0m00.9s/4m20.0s
+
+running (0m01.9s), 003/100 VUs, 1 complete and 0 interrupted iterations
+ciclo_de_viaje   [   1% ] 003/100 VUs  0m01.9s/4m20.0s
+
+running (0m02.9s), 004/100 VUs, 2 complete and 0 interrupted iterations
+ciclo_de_viaje   [   1% ] 004/100 VUs  0m02.9s/4m20.0s
+
+running (0m03.9s), 006/100 VUs, 5 complete and 0 interrupted iterations
+ciclo_de_viaje   [   2% ] 006/100 VUs  0m03.9s/4m20.0s
+
+running (0m04.9s), 008/100 VUs, 9 complete and 0 interrupted iterations
+ciclo_de_viaje   [   2% ] 008/100 VUs  0m04.9s/4m20.0s
+
+running (0m05.9s), 009/100 VUs, 16 complete and 0 interrupted iterations
+ciclo_de_viaje   [   2% ] 009/100 VUs  0m05.9s/4m20.0s
+
+running (0m06.9s), 011/100 VUs, 24 complete and 0 interrupted iterations
+ciclo_de_viaje   [   3% ] 011/100 VUs  0m06.9s/4m20.0s
+
+running (0m07.9s), 013/100 VUs, 29 complete and 0 interrupted iterations
+ciclo_de_viaje   [   3% ] 013/100 VUs  0m07.9s/4m20.0s
+
+running (0m08.9s), 014/100 VUs, 39 complete and 0 interrupted iterations
+ciclo_de_viaje   [   3% ] 014/100 VUs  0m08.9s/4m20.0s
+
+running (0m09.9s), 016/100 VUs, 51 complete and 0 interrupted iterations
+ciclo_de_viaje   [   4% ] 016/100 VUs  0m09.9s/4m20.0s
+
+running (0m10.9s), 018/100 VUs, 61 complete and 0 interrupted iterations
+ciclo_de_viaje   [   4% ] 018/100 VUs  0m10.9s/4m20.0s
+
+running (0m11.9s), 019/100 VUs, 75 complete and 0 interrupted iterations
+ciclo_de_viaje   [   5% ] 019/100 VUs  0m11.9s/4m20.0s
+
+running (0m12.9s), 021/100 VUs, 88 complete and 0 interrupted iterations
+ciclo_de_viaje   [   5% ] 021/100 VUs  0m12.9s/4m20.0s
+
+running (0m13.9s), 023/100 VUs, 101 complete and 0 interrupted iterations
+ciclo_de_viaje   [   5% ] 023/100 VUs  0m13.9s/4m20.0s
+
+running (0m14.9s), 024/100 VUs, 121 complete and 0 interrupted iterations
+ciclo_de_viaje   [   6% ] 024/100 VUs  0m14.9s/4m20.0s
+
+running (0m15.9s), 026/100 VUs, 137 complete and 0 interrupted iterations
+ciclo_de_viaje   [   6% ] 026/100 VUs  0m15.9s/4m20.0s
+
+running (0m16.9s), 028/100 VUs, 160 complete and 0 interrupted iterations
+ciclo_de_viaje   [   7% ] 028/100 VUs  0m16.9s/4m20.0s
+
+running (0m17.9s), 029/100 VUs, 173 complete and 0 interrupted iterations
+ciclo_de_viaje   [   7% ] 029/100 VUs  0m17.9s/4m20.0s
+
+running (0m18.9s), 031/100 VUs, 194 complete and 0 interrupted iterations
+ciclo_de_viaje   [   7% ] 031/100 VUs  0m18.9s/4m20.0s
+
+running (0m19.9s), 033/100 VUs, 212 complete and 0 interrupted iterations
+ciclo_de_viaje   [   8% ] 033/100 VUs  0m19.9s/4m20.0s
+
+running (0m20.9s), 034/100 VUs, 231 complete and 0 interrupted iterations
+ciclo_de_viaje   [   8% ] 034/100 VUs  0m20.9s/4m20.0s
+
+running (0m21.9s), 036/100 VUs, 261 complete and 0 interrupted iterations
+ciclo_de_viaje   [   8% ] 036/100 VUs  0m21.9s/4m20.0s
+
+running (0m22.9s), 038/100 VUs, 274 complete and 0 interrupted iterations
+ciclo_de_viaje   [   9% ] 038/100 VUs  0m22.9s/4m20.0s
+
+running (0m23.9s), 039/100 VUs, 290 complete and 0 interrupted iterations
+ciclo_de_viaje   [   9% ] 039/100 VUs  0m23.9s/4m20.0s
+
+running (0m24.9s), 041/100 VUs, 318 complete and 0 interrupted iterations
+ciclo_de_viaje   [  10% ] 041/100 VUs  0m24.9s/4m20.0s
+
+running (0m25.9s), 043/100 VUs, 334 complete and 0 interrupted iterations
+ciclo_de_viaje   [  10% ] 043/100 VUs  0m25.9s/4m20.0s
+
+running (0m26.9s), 044/100 VUs, 349 complete and 0 interrupted iterations
+ciclo_de_viaje   [  10% ] 044/100 VUs  0m26.9s/4m20.0s
+
+running (0m27.9s), 046/100 VUs, 386 complete and 0 interrupted iterations
+ciclo_de_viaje   [  11% ] 046/100 VUs  0m27.9s/4m20.0s
+
+running (0m28.9s), 048/100 VUs, 404 complete and 0 interrupted iterations
+ciclo_de_viaje   [  11% ] 048/100 VUs  0m28.9s/4m20.0s
+
+running (0m29.9s), 049/100 VUs, 421 complete and 0 interrupted iterations
+ciclo_de_viaje   [  12% ] 049/100 VUs  0m29.9s/4m20.0s
+
+running (0m30.9s), 051/100 VUs, 445 complete and 0 interrupted iterations
+ciclo_de_viaje   [  12% ] 051/100 VUs  0m30.9s/4m20.0s
+
+running (0m31.9s), 053/100 VUs, 475 complete and 0 interrupted iterations
+ciclo_de_viaje   [  12% ] 053/100 VUs  0m31.9s/4m20.0s
+
+running (0m32.9s), 054/100 VUs, 499 complete and 0 interrupted iterations
+ciclo_de_viaje   [  13% ] 054/100 VUs  0m32.9s/4m20.0s
+
+running (0m33.9s), 056/100 VUs, 514 complete and 0 interrupted iterations
+ciclo_de_viaje   [  13% ] 056/100 VUs  0m33.9s/4m20.0s
+
+running (0m34.9s), 058/100 VUs, 530 complete and 0 interrupted iterations
+ciclo_de_viaje   [  13% ] 058/100 VUs  0m34.9s/4m20.0s
+
+running (0m35.9s), 059/100 VUs, 569 complete and 0 interrupted iterations
+ciclo_de_viaje   [  14% ] 059/100 VUs  0m35.9s/4m20.0s
+
+running (0m36.9s), 061/100 VUs, 597 complete and 0 interrupted iterations
+ciclo_de_viaje   [  14% ] 061/100 VUs  0m36.9s/4m20.0s
+
+running (0m37.9s), 063/100 VUs, 608 complete and 0 interrupted iterations
+ciclo_de_viaje   [  15% ] 063/100 VUs  0m37.9s/4m20.0s
+
+running (0m38.9s), 064/100 VUs, 611 complete and 0 interrupted iterations
+ciclo_de_viaje   [  15% ] 064/100 VUs  0m38.9s/4m20.0s
+
+running (0m39.9s), 066/100 VUs, 626 complete and 0 interrupted iterations
+ciclo_de_viaje   [  15% ] 066/100 VUs  0m39.9s/4m20.0s
+
+running (0m40.9s), 068/100 VUs, 683 complete and 0 interrupted iterations
+ciclo_de_viaje   [  16% ] 068/100 VUs  0m40.9s/4m20.0s
+
+running (0m41.9s), 069/100 VUs, 708 complete and 0 interrupted iterations
+ciclo_de_viaje   [  16% ] 069/100 VUs  0m41.9s/4m20.0s
+
+running (0m42.9s), 071/100 VUs, 718 complete and 0 interrupted iterations
+ciclo_de_viaje   [  17% ] 071/100 VUs  0m42.9s/4m20.0s
+
+running (0m43.9s), 073/100 VUs, 720 complete and 0 interrupted iterations
+ciclo_de_viaje   [  17% ] 073/100 VUs  0m43.9s/4m20.0s
+
+running (0m44.9s), 074/100 VUs, 743 complete and 0 interrupted iterations
+ciclo_de_viaje   [  17% ] 074/100 VUs  0m44.9s/4m20.0s
+
+running (0m45.9s), 076/100 VUs, 787 complete and 0 interrupted iterations
+ciclo_de_viaje   [  18% ] 076/100 VUs  0m45.9s/4m20.0s
+
+running (0m46.9s), 078/100 VUs, 824 complete and 0 interrupted iterations
+ciclo_de_viaje   [  18% ] 078/100 VUs  0m46.9s/4m20.0s
+
+running (0m47.9s), 079/100 VUs, 832 complete and 0 interrupted iterations
+ciclo_de_viaje   [  18% ] 079/100 VUs  0m47.9s/4m20.0s
+
+running (0m48.9s), 081/100 VUs, 840 complete and 0 interrupted iterations
+ciclo_de_viaje   [  19% ] 081/100 VUs  0m48.9s/4m20.0s
+
+running (0m49.9s), 083/100 VUs, 841 complete and 0 interrupted iterations
+ciclo_de_viaje   [  19% ] 083/100 VUs  0m49.9s/4m20.0s
+
+running (0m50.9s), 084/100 VUs, 874 complete and 0 interrupted iterations
+ciclo_de_viaje   [  20% ] 084/100 VUs  0m50.9s/4m20.0s
+
+running (0m51.9s), 086/100 VUs, 928 complete and 0 interrupted iterations
+ciclo_de_viaje   [  20% ] 086/100 VUs  0m51.9s/4m20.0s
+
+running (0m52.9s), 088/100 VUs, 954 complete and 0 interrupted iterations
+ciclo_de_viaje   [  20% ] 088/100 VUs  0m52.9s/4m20.0s
+
+running (0m53.9s), 089/100 VUs, 960 complete and 0 interrupted iterations
+ciclo_de_viaje   [  21% ] 089/100 VUs  0m53.9s/4m20.0s
+time="2026-11-28T23:28:23Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55220->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:23Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44682->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:23Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44688->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:23Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40432->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:23Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44698->10.20.1.10:3098: read: connection reset by peer"
+
+running (0m54.9s), 091/100 VUs, 977 complete and 0 interrupted iterations
+ciclo_de_viaje   [  21% ] 091/100 VUs  0m54.9s/4m20.0s
+
+running (0m55.9s), 093/100 VUs, 988 complete and 0 interrupted iterations
+ciclo_de_viaje   [  22% ] 093/100 VUs  0m55.9s/4m20.0s
+
+running (0m56.9s), 094/100 VUs, 1037 complete and 0 interrupted iterations
+ciclo_de_viaje   [  22% ] 094/100 VUs  0m56.9s/4m20.0s
+
+running (0m57.9s), 096/100 VUs, 1078 complete and 0 interrupted iterations
+ciclo_de_viaje   [  22% ] 096/100 VUs  0m57.9s/4m20.0s
+
+running (0m58.9s), 098/100 VUs, 1101 complete and 0 interrupted iterations
+ciclo_de_viaje   [  23% ] 098/100 VUs  0m58.9s/4m20.0s
+
+running (0m59.9s), 099/100 VUs, 1112 complete and 0 interrupted iterations
+ciclo_de_viaje   [  23% ] 099/100 VUs  0m59.9s/4m20.0s
+
+running (1m00.9s), 100/100 VUs, 1117 complete and 0 interrupted iterations
+ciclo_de_viaje   [  23% ] 100/100 VUs  1m00.9s/4m20.0s
+
+running (1m01.9s), 100/100 VUs, 1125 complete and 0 interrupted iterations
+ciclo_de_viaje   [  24% ] 100/100 VUs  1m01.9s/4m20.0s
+
+running (1m02.9s), 100/100 VUs, 1152 complete and 0 interrupted iterations
+ciclo_de_viaje   [  24% ] 100/100 VUs  1m02.9s/4m20.0s
+
+running (1m03.9s), 100/100 VUs, 1195 complete and 0 interrupted iterations
+ciclo_de_viaje   [  25% ] 100/100 VUs  1m03.9s/4m20.0s
+
+running (1m04.9s), 100/100 VUs, 1249 complete and 0 interrupted iterations
+ciclo_de_viaje   [  25% ] 100/100 VUs  1m04.9s/4m20.0s
+
+running (1m05.9s), 100/100 VUs, 1271 complete and 0 interrupted iterations
+ciclo_de_viaje   [  25% ] 100/100 VUs  1m05.9s/4m20.0s
+
+running (1m06.9s), 100/100 VUs, 1290 complete and 0 interrupted iterations
+ciclo_de_viaje   [  26% ] 100/100 VUs  1m06.9s/4m20.0s
+time="2026-11-28T23:28:36Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40542->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m07.9s), 100/100 VUs, 1294 complete and 0 interrupted iterations
+ciclo_de_viaje   [  26% ] 100/100 VUs  1m07.9s/4m20.0s
+
+running (1m08.9s), 100/100 VUs, 1313 complete and 0 interrupted iterations
+ciclo_de_viaje   [  27% ] 100/100 VUs  1m08.9s/4m20.0s
+
+running (1m09.9s), 100/100 VUs, 1330 complete and 0 interrupted iterations
+ciclo_de_viaje   [  27% ] 100/100 VUs  1m09.9s/4m20.0s
+
+running (1m10.9s), 100/100 VUs, 1363 complete and 0 interrupted iterations
+ciclo_de_viaje   [  27% ] 100/100 VUs  1m10.9s/4m20.0s
+
+running (1m11.9s), 100/100 VUs, 1390 complete and 0 interrupted iterations
+ciclo_de_viaje   [  28% ] 100/100 VUs  1m11.9s/4m20.0s
+
+running (1m12.9s), 100/100 VUs, 1422 complete and 0 interrupted iterations
+ciclo_de_viaje   [  28% ] 100/100 VUs  1m12.9s/4m20.0s
+time="2026-11-28T23:28:42Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55244->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m13.9s), 100/100 VUs, 1444 complete and 0 interrupted iterations
+ciclo_de_viaje   [  28% ] 100/100 VUs  1m13.9s/4m20.0s
+
+running (1m14.9s), 100/100 VUs, 1458 complete and 0 interrupted iterations
+ciclo_de_viaje   [  29% ] 100/100 VUs  1m14.9s/4m20.0s
+time="2026-11-28T23:28:44Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44694->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:44Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55232->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:44Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51192->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m15.9s), 100/100 VUs, 1478 complete and 0 interrupted iterations
+ciclo_de_viaje   [  29% ] 100/100 VUs  1m15.9s/4m20.0s
+
+running (1m16.9s), 100/100 VUs, 1502 complete and 0 interrupted iterations
+ciclo_de_viaje   [  30% ] 100/100 VUs  1m16.9s/4m20.0s
+
+running (1m17.9s), 100/100 VUs, 1545 complete and 0 interrupted iterations
+ciclo_de_viaje   [  30% ] 100/100 VUs  1m17.9s/4m20.0s
+
+running (1m18.9s), 100/100 VUs, 1582 complete and 0 interrupted iterations
+ciclo_de_viaje   [  30% ] 100/100 VUs  1m18.9s/4m20.0s
+time="2026-11-28T23:28:49Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44644->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m19.9s), 100/100 VUs, 1591 complete and 0 interrupted iterations
+ciclo_de_viaje   [  31% ] 100/100 VUs  1m19.9s/4m20.0s
+
+running (1m20.9s), 100/100 VUs, 1604 complete and 0 interrupted iterations
+ciclo_de_viaje   [  31% ] 100/100 VUs  1m20.9s/4m20.0s
+
+running (1m21.9s), 100/100 VUs, 1615 complete and 0 interrupted iterations
+ciclo_de_viaje   [  32% ] 100/100 VUs  1m21.9s/4m20.0s
+
+running (1m22.9s), 100/100 VUs, 1632 complete and 0 interrupted iterations
+ciclo_de_viaje   [  32% ] 100/100 VUs  1m22.9s/4m20.0s
+
+running (1m23.9s), 100/100 VUs, 1678 complete and 0 interrupted iterations
+ciclo_de_viaje   [  32% ] 100/100 VUs  1m23.9s/4m20.0s
+
+running (1m24.9s), 100/100 VUs, 1727 complete and 0 interrupted iterations
+ciclo_de_viaje   [  33% ] 100/100 VUs  1m24.9s/4m20.0s
+
+running (1m25.9s), 100/100 VUs, 1753 complete and 0 interrupted iterations
+ciclo_de_viaje   [  33% ] 100/100 VUs  1m25.9s/4m20.0s
+
+running (1m26.9s), 100/100 VUs, 1766 complete and 0 interrupted iterations
+ciclo_de_viaje   [  33% ] 100/100 VUs  1m26.9s/4m20.0s
+time="2026-11-28T23:28:57Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44608->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:28:57Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44640->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m27.9s), 100/100 VUs, 1777 complete and 0 interrupted iterations
+ciclo_de_viaje   [  34% ] 100/100 VUs  1m27.9s/4m20.0s
+
+running (1m28.9s), 100/100 VUs, 1786 complete and 0 interrupted iterations
+ciclo_de_viaje   [  34% ] 100/100 VUs  1m28.9s/4m20.0s
+
+running (1m29.9s), 100/100 VUs, 1817 complete and 0 interrupted iterations
+ciclo_de_viaje   [  35% ] 100/100 VUs  1m29.9s/4m20.0s
+
+running (1m30.9s), 100/100 VUs, 1891 complete and 0 interrupted iterations
+ciclo_de_viaje   [  35% ] 100/100 VUs  1m30.9s/4m20.0s
+
+running (1m31.9s), 100/100 VUs, 1922 complete and 0 interrupted iterations
+ciclo_de_viaje   [  35% ] 100/100 VUs  1m31.9s/4m20.0s
+time="2026-11-28T23:29:01Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40418->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m32.9s), 100/100 VUs, 1939 complete and 0 interrupted iterations
+ciclo_de_viaje   [  36% ] 100/100 VUs  1m32.9s/4m20.0s
+
+running (1m33.9s), 100/100 VUs, 1946 complete and 0 interrupted iterations
+ciclo_de_viaje   [  36% ] 100/100 VUs  1m33.9s/4m20.0s
+
+running (1m34.9s), 100/100 VUs, 1948 complete and 0 interrupted iterations
+ciclo_de_viaje   [  37% ] 100/100 VUs  1m34.9s/4m20.0s
+
+running (1m35.9s), 100/100 VUs, 1963 complete and 0 interrupted iterations
+ciclo_de_viaje   [  37% ] 100/100 VUs  1m35.9s/4m20.0s
+
+running (1m36.9s), 100/100 VUs, 2026 complete and 0 interrupted iterations
+ciclo_de_viaje   [  37% ] 100/100 VUs  1m36.9s/4m20.0s
+
+running (1m37.9s), 100/100 VUs, 2070 complete and 0 interrupted iterations
+ciclo_de_viaje   [  38% ] 100/100 VUs  1m37.9s/4m20.0s
+time="2026-11-28T23:29:08Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:36952->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m38.9s), 100/100 VUs, 2088 complete and 0 interrupted iterations
+ciclo_de_viaje   [  38% ] 100/100 VUs  1m38.9s/4m20.0s
+
+running (1m39.9s), 100/100 VUs, 2091 complete and 0 interrupted iterations
+ciclo_de_viaje   [  38% ] 100/100 VUs  1m39.9s/4m20.0s
+
+running (1m40.9s), 100/100 VUs, 2092 complete and 0 interrupted iterations
+ciclo_de_viaje   [  39% ] 100/100 VUs  1m40.9s/4m20.0s
+
+running (1m41.9s), 100/100 VUs, 2100 complete and 0 interrupted iterations
+ciclo_de_viaje   [  39% ] 100/100 VUs  1m41.9s/4m20.0s
+
+running (1m42.9s), 100/100 VUs, 2184 complete and 0 interrupted iterations
+ciclo_de_viaje   [  40% ] 100/100 VUs  1m42.9s/4m20.0s
+time="2026-11-28T23:29:13Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44668->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m43.9s), 100/100 VUs, 2212 complete and 0 interrupted iterations
+ciclo_de_viaje   [  40% ] 100/100 VUs  1m43.9s/4m20.0s
+
+running (1m44.9s), 100/100 VUs, 2227 complete and 0 interrupted iterations
+ciclo_de_viaje   [  40% ] 100/100 VUs  1m44.9s/4m20.0s
+
+running (1m45.9s), 100/100 VUs, 2229 complete and 0 interrupted iterations
+ciclo_de_viaje   [  41% ] 100/100 VUs  1m45.9s/4m20.0s
+time="2026-11-28T23:29:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55318->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:29:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57940->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m46.9s), 100/100 VUs, 2235 complete and 0 interrupted iterations
+ciclo_de_viaje   [  41% ] 100/100 VUs  1m46.9s/4m20.0s
+
+running (1m47.9s), 100/100 VUs, 2246 complete and 0 interrupted iterations
+ciclo_de_viaje   [  42% ] 100/100 VUs  1m47.9s/4m20.0s
+
+running (1m48.9s), 100/100 VUs, 2315 complete and 0 interrupted iterations
+ciclo_de_viaje   [  42% ] 100/100 VUs  1m48.9s/4m20.0s
+
+running (1m49.9s), 100/100 VUs, 2360 complete and 0 interrupted iterations
+ciclo_de_viaje   [  42% ] 100/100 VUs  1m49.9s/4m20.0s
+
+running (1m50.9s), 100/100 VUs, 2382 complete and 0 interrupted iterations
+ciclo_de_viaje   [  43% ] 100/100 VUs  1m50.9s/4m20.0s
+
+running (1m51.9s), 100/100 VUs, 2388 complete and 0 interrupted iterations
+ciclo_de_viaje   [  43% ] 100/100 VUs  1m51.9s/4m20.0s
+time="2026-11-28T23:29:22Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44634->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m52.9s), 100/100 VUs, 2397 complete and 0 interrupted iterations
+ciclo_de_viaje   [  43% ] 100/100 VUs  1m52.9s/4m20.0s
+time="2026-11-28T23:29:22Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57934->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m53.9s), 100/100 VUs, 2403 complete and 0 interrupted iterations
+ciclo_de_viaje   [  44% ] 100/100 VUs  1m53.9s/4m20.0s
+
+running (1m54.9s), 100/100 VUs, 2451 complete and 0 interrupted iterations
+ciclo_de_viaje   [  44% ] 100/100 VUs  1m54.9s/4m20.0s
+
+running (1m55.9s), 100/100 VUs, 2507 complete and 0 interrupted iterations
+ciclo_de_viaje   [  45% ] 100/100 VUs  1m55.9s/4m20.0s
+
+running (1m56.9s), 100/100 VUs, 2527 complete and 0 interrupted iterations
+ciclo_de_viaje   [  45% ] 100/100 VUs  1m56.9s/4m20.0s
+time="2026-11-28T23:29:26Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57900->10.20.1.10:3098: read: connection reset by peer"
+
+running (1m57.9s), 100/100 VUs, 2540 complete and 0 interrupted iterations
+ciclo_de_viaje   [  45% ] 100/100 VUs  1m57.9s/4m20.0s
+
+running (1m58.9s), 100/100 VUs, 2541 complete and 0 interrupted iterations
+ciclo_de_viaje   [  46% ] 100/100 VUs  1m58.9s/4m20.0s
+
+running (1m59.9s), 100/100 VUs, 2548 complete and 0 interrupted iterations
+ciclo_de_viaje   [  46% ] 100/100 VUs  1m59.9s/4m20.0s
+
+running (2m00.9s), 100/100 VUs, 2565 complete and 0 interrupted iterations
+ciclo_de_viaje   [  47% ] 100/100 VUs  2m00.9s/4m20.0s
+
+running (2m01.9s), 100/100 VUs, 2645 complete and 0 interrupted iterations
+ciclo_de_viaje   [  47% ] 100/100 VUs  2m01.9s/4m20.0s
+
+running (2m02.9s), 100/100 VUs, 2669 complete and 0 interrupted iterations
+ciclo_de_viaje   [  47% ] 100/100 VUs  2m02.9s/4m20.0s
+
+running (2m03.9s), 100/100 VUs, 2684 complete and 0 interrupted iterations
+ciclo_de_viaje   [  48% ] 100/100 VUs  2m03.9s/4m20.0s
+
+running (2m04.9s), 100/100 VUs, 2695 complete and 0 interrupted iterations
+ciclo_de_viaje   [  48% ] 100/100 VUs  2m04.9s/4m20.0s
+time="2026-11-28T23:29:34Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55284->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:29:34Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40412->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:29:34Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:48814->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m05.9s), 100/100 VUs, 2698 complete and 0 interrupted iterations
+ciclo_de_viaje   [  48% ] 100/100 VUs  2m05.9s/4m20.0s
+
+running (2m06.9s), 100/100 VUs, 2715 complete and 0 interrupted iterations
+ciclo_de_viaje   [  49% ] 100/100 VUs  2m06.9s/4m20.0s
+
+running (2m07.9s), 100/100 VUs, 2795 complete and 0 interrupted iterations
+ciclo_de_viaje   [  49% ] 100/100 VUs  2m07.9s/4m20.0s
+
+running (2m08.9s), 100/100 VUs, 2831 complete and 0 interrupted iterations
+ciclo_de_viaje   [  50% ] 100/100 VUs  2m08.9s/4m20.0s
+
+running (2m09.9s), 100/100 VUs, 2843 complete and 0 interrupted iterations
+ciclo_de_viaje   [  50% ] 100/100 VUs  2m09.9s/4m20.0s
+
+running (2m10.9s), 100/100 VUs, 2850 complete and 0 interrupted iterations
+ciclo_de_viaje   [  50% ] 100/100 VUs  2m10.9s/4m20.0s
+time="2026-11-28T23:29:41Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40416->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m11.9s), 100/100 VUs, 2855 complete and 0 interrupted iterations
+ciclo_de_viaje   [  51% ] 100/100 VUs  2m11.9s/4m20.0s
+
+running (2m12.9s), 100/100 VUs, 2862 complete and 0 interrupted iterations
+ciclo_de_viaje   [  51% ] 100/100 VUs  2m12.9s/4m20.0s
+
+running (2m13.9s), 100/100 VUs, 2915 complete and 0 interrupted iterations
+ciclo_de_viaje   [  52% ] 100/100 VUs  2m13.9s/4m20.0s
+
+running (2m14.9s), 100/100 VUs, 2967 complete and 0 interrupted iterations
+ciclo_de_viaje   [  52% ] 100/100 VUs  2m14.9s/4m20.0s
+
+running (2m15.9s), 100/100 VUs, 2977 complete and 0 interrupted iterations
+ciclo_de_viaje   [  52% ] 100/100 VUs  2m15.9s/4m20.0s
+
+running (2m16.9s), 100/100 VUs, 2983 complete and 0 interrupted iterations
+ciclo_de_viaje   [  53% ] 100/100 VUs  2m16.9s/4m20.0s
+
+running (2m17.9s), 100/100 VUs, 2987 complete and 0 interrupted iterations
+ciclo_de_viaje   [  53% ] 100/100 VUs  2m17.9s/4m20.0s
+
+running (2m18.9s), 100/100 VUs, 3000 complete and 0 interrupted iterations
+ciclo_de_viaje   [  53% ] 100/100 VUs  2m18.9s/4m20.0s
+
+running (2m19.9s), 100/100 VUs, 3061 complete and 0 interrupted iterations
+ciclo_de_viaje   [  54% ] 100/100 VUs  2m19.9s/4m20.0s
+
+running (2m20.9s), 100/100 VUs, 3094 complete and 0 interrupted iterations
+ciclo_de_viaje   [  54% ] 100/100 VUs  2m20.9s/4m20.0s
+
+running (2m21.9s), 100/100 VUs, 3119 complete and 0 interrupted iterations
+ciclo_de_viaje   [  55% ] 100/100 VUs  2m21.9s/4m20.0s
+
+running (2m22.9s), 100/100 VUs, 3127 complete and 0 interrupted iterations
+ciclo_de_viaje   [  55% ] 100/100 VUs  2m22.9s/4m20.0s
+
+running (2m23.9s), 100/100 VUs, 3129 complete and 0 interrupted iterations
+ciclo_de_viaje   [  55% ] 100/100 VUs  2m23.9s/4m20.0s
+
+running (2m24.9s), 100/100 VUs, 3134 complete and 0 interrupted iterations
+ciclo_de_viaje   [  56% ] 100/100 VUs  2m24.9s/4m20.0s
+
+running (2m25.9s), 100/100 VUs, 3151 complete and 0 interrupted iterations
+ciclo_de_viaje   [  56% ] 100/100 VUs  2m25.9s/4m20.0s
+
+running (2m26.9s), 100/100 VUs, 3231 complete and 0 interrupted iterations
+ciclo_de_viaje   [  57% ] 100/100 VUs  2m26.9s/4m20.0s
+
+running (2m27.9s), 100/100 VUs, 3246 complete and 0 interrupted iterations
+ciclo_de_viaje   [  57% ] 100/100 VUs  2m27.9s/4m20.0s
+
+running (2m28.9s), 100/100 VUs, 3256 complete and 0 interrupted iterations
+ciclo_de_viaje   [  57% ] 100/100 VUs  2m28.9s/4m20.0s
+
+running (2m29.9s), 100/100 VUs, 3260 complete and 0 interrupted iterations
+ciclo_de_viaje   [  58% ] 100/100 VUs  2m29.9s/4m20.0s
+time="2026-11-28T23:29:59Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51154->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m30.9s), 100/100 VUs, 3267 complete and 0 interrupted iterations
+ciclo_de_viaje   [  58% ] 100/100 VUs  2m30.9s/4m20.0s
+
+running (2m31.9s), 100/100 VUs, 3287 complete and 0 interrupted iterations
+ciclo_de_viaje   [  58% ] 100/100 VUs  2m31.9s/4m20.0s
+
+running (2m32.9s), 100/100 VUs, 3369 complete and 0 interrupted iterations
+ciclo_de_viaje   [  59% ] 100/100 VUs  2m32.9s/4m20.0s
+
+running (2m33.9s), 100/100 VUs, 3396 complete and 0 interrupted iterations
+ciclo_de_viaje   [  59% ] 100/100 VUs  2m33.9s/4m20.0s
+time="2026-11-28T23:30:04Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:44624->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:04Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57980->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:04Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:58116->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m34.9s), 100/100 VUs, 3411 complete and 0 interrupted iterations
+ciclo_de_viaje   [  60% ] 100/100 VUs  2m34.9s/4m20.0s
+
+running (2m35.9s), 100/100 VUs, 3417 complete and 0 interrupted iterations
+ciclo_de_viaje   [  60% ] 100/100 VUs  2m35.9s/4m20.0s
+
+running (2m36.9s), 100/100 VUs, 3417 complete and 0 interrupted iterations
+ciclo_de_viaje   [  60% ] 100/100 VUs  2m36.9s/4m20.0s
+
+running (2m37.9s), 100/100 VUs, 3435 complete and 0 interrupted iterations
+ciclo_de_viaje   [  61% ] 100/100 VUs  2m37.9s/4m20.0s
+
+running (2m38.9s), 100/100 VUs, 3518 complete and 0 interrupted iterations
+ciclo_de_viaje   [  61% ] 100/100 VUs  2m38.9s/4m20.0s
+
+running (2m39.9s), 100/100 VUs, 3537 complete and 0 interrupted iterations
+ciclo_de_viaje   [  62% ] 100/100 VUs  2m39.9s/4m20.0s
+
+running (2m40.9s), 100/100 VUs, 3544 complete and 0 interrupted iterations
+ciclo_de_viaje   [  62% ] 100/100 VUs  2m40.9s/4m20.0s
+
+running (2m41.9s), 100/100 VUs, 3544 complete and 0 interrupted iterations
+ciclo_de_viaje   [  62% ] 100/100 VUs  2m41.9s/4m20.0s
+time="2026-11-28T23:30:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57160->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:48808->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51150->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m42.9s), 100/100 VUs, 3559 complete and 0 interrupted iterations
+ciclo_de_viaje   [  63% ] 100/100 VUs  2m42.9s/4m20.0s
+
+running (2m43.9s), 100/100 VUs, 3613 complete and 0 interrupted iterations
+ciclo_de_viaje   [  63% ] 100/100 VUs  2m43.9s/4m20.0s
+
+running (2m44.9s), 100/100 VUs, 3661 complete and 0 interrupted iterations
+ciclo_de_viaje   [  63% ] 100/100 VUs  2m44.9s/4m20.0s
+
+running (2m45.9s), 100/100 VUs, 3688 complete and 0 interrupted iterations
+ciclo_de_viaje   [  64% ] 100/100 VUs  2m45.9s/4m20.0s
+time="2026-11-28T23:30:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51158->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40476->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40464->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40390->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:15Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55288->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m46.9s), 100/100 VUs, 3702 complete and 0 interrupted iterations
+ciclo_de_viaje   [  64% ] 100/100 VUs  2m46.9s/4m20.0s
+
+running (2m47.9s), 100/100 VUs, 3710 complete and 0 interrupted iterations
+ciclo_de_viaje   [  65% ] 100/100 VUs  2m47.9s/4m20.0s
+
+running (2m48.9s), 100/100 VUs, 3717 complete and 0 interrupted iterations
+ciclo_de_viaje   [  65% ] 100/100 VUs  2m48.9s/4m20.0s
+
+running (2m49.9s), 100/100 VUs, 3742 complete and 0 interrupted iterations
+ciclo_de_viaje   [  65% ] 100/100 VUs  2m49.9s/4m20.0s
+
+running (2m50.9s), 100/100 VUs, 3809 complete and 0 interrupted iterations
+ciclo_de_viaje   [  66% ] 100/100 VUs  2m50.9s/4m20.0s
+
+running (2m51.9s), 100/100 VUs, 3834 complete and 0 interrupted iterations
+ciclo_de_viaje   [  66% ] 100/100 VUs  2m51.9s/4m20.0s
+time="2026-11-28T23:30:21Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:49018->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m52.9s), 100/100 VUs, 3849 complete and 0 interrupted iterations
+ciclo_de_viaje   [  67% ] 100/100 VUs  2m52.9s/4m20.0s
+
+running (2m53.9s), 100/100 VUs, 3852 complete and 0 interrupted iterations
+ciclo_de_viaje   [  67% ] 100/100 VUs  2m53.9s/4m20.0s
+time="2026-11-28T23:30:23Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55368->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m54.9s), 100/100 VUs, 3853 complete and 0 interrupted iterations
+ciclo_de_viaje   [  67% ] 100/100 VUs  2m54.9s/4m20.0s
+
+running (2m55.9s), 100/100 VUs, 3881 complete and 0 interrupted iterations
+ciclo_de_viaje   [  68% ] 100/100 VUs  2m55.9s/4m20.0s
+
+running (2m56.9s), 100/100 VUs, 3961 complete and 0 interrupted iterations
+ciclo_de_viaje   [  68% ] 100/100 VUs  2m56.9s/4m20.0s
+
+running (2m57.9s), 100/100 VUs, 3976 complete and 0 interrupted iterations
+ciclo_de_viaje   [  68% ] 100/100 VUs  2m57.9s/4m20.0s
+time="2026-11-28T23:30:27Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40504->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:27Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51116->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:28Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55300->10.20.1.10:3098: read: connection reset by peer"
+
+running (2m58.9s), 100/100 VUs, 3985 complete and 0 interrupted iterations
+ciclo_de_viaje   [  69% ] 100/100 VUs  2m58.9s/4m20.0s
+
+running (2m59.9s), 100/100 VUs, 3995 complete and 0 interrupted iterations
+ciclo_de_viaje   [  69% ] 100/100 VUs  2m59.9s/4m20.0s
+
+running (3m00.9s), 100/100 VUs, 3999 complete and 0 interrupted iterations
+ciclo_de_viaje   [  70% ] 100/100 VUs  3m00.9s/4m20.0s
+
+running (3m01.9s), 100/100 VUs, 4030 complete and 0 interrupted iterations
+ciclo_de_viaje   [  70% ] 100/100 VUs  3m01.9s/4m20.0s
+
+running (3m02.9s), 100/100 VUs, 4102 complete and 0 interrupted iterations
+ciclo_de_viaje   [  70% ] 100/100 VUs  3m02.9s/4m20.0s
+
+running (3m03.9s), 100/100 VUs, 4115 complete and 0 interrupted iterations
+ciclo_de_viaje   [  71% ] 100/100 VUs  3m03.9s/4m20.0s
+
+running (3m04.9s), 100/100 VUs, 4121 complete and 0 interrupted iterations
+ciclo_de_viaje   [  71% ] 100/100 VUs  3m04.9s/4m20.0s
+time="2026-11-28T23:30:34Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:48832->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:34Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:41074->10.20.1.10:3098: read: connection reset by peer"
+
+running (3m05.9s), 100/100 VUs, 4129 complete and 0 interrupted iterations
+ciclo_de_viaje   [  72% ] 100/100 VUs  3m05.9s/4m20.0s
+
+running (3m06.9s), 100/100 VUs, 4145 complete and 0 interrupted iterations
+ciclo_de_viaje   [  72% ] 100/100 VUs  3m06.9s/4m20.0s
+
+running (3m07.9s), 100/100 VUs, 4179 complete and 0 interrupted iterations
+ciclo_de_viaje   [  72% ] 100/100 VUs  3m07.9s/4m20.0s
+
+running (3m08.9s), 100/100 VUs, 4251 complete and 0 interrupted iterations
+ciclo_de_viaje   [  73% ] 100/100 VUs  3m08.9s/4m20.0s
+
+running (3m09.9s), 100/100 VUs, 4261 complete and 0 interrupted iterations
+ciclo_de_viaje   [  73% ] 100/100 VUs  3m09.9s/4m20.0s
+
+running (3m10.9s), 100/100 VUs, 4267 complete and 0 interrupted iterations
+ciclo_de_viaje   [  73% ] 100/100 VUs  3m10.9s/4m20.0s
+
+running (3m11.9s), 100/100 VUs, 4267 complete and 0 interrupted iterations
+ciclo_de_viaje   [  74% ] 100/100 VUs  3m11.9s/4m20.0s
+
+running (3m12.9s), 100/100 VUs, 4267 complete and 0 interrupted iterations
+ciclo_de_viaje   [  74% ] 100/100 VUs  3m12.9s/4m20.0s
+
+running (3m13.9s), 100/100 VUs, 4332 complete and 0 interrupted iterations
+ciclo_de_viaje   [  75% ] 100/100 VUs  3m13.9s/4m20.0s
+
+running (3m14.9s), 100/100 VUs, 4380 complete and 0 interrupted iterations
+ciclo_de_viaje   [  75% ] 100/100 VUs  3m14.9s/4m20.0s
+
+running (3m15.9s), 100/100 VUs, 4396 complete and 0 interrupted iterations
+ciclo_de_viaje   [  75% ] 100/100 VUs  3m15.9s/4m20.0s
+time="2026-11-28T23:30:45Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:46882->10.20.1.10:3098: read: connection reset by peer"
+
+running (3m16.9s), 100/100 VUs, 4402 complete and 0 interrupted iterations
+ciclo_de_viaje   [  76% ] 100/100 VUs  3m16.9s/4m20.0s
+
+running (3m17.9s), 100/100 VUs, 4409 complete and 0 interrupted iterations
+ciclo_de_viaje   [  76% ] 100/100 VUs  3m17.9s/4m20.0s
+
+running (3m18.9s), 100/100 VUs, 4417 complete and 0 interrupted iterations
+ciclo_de_viaje   [  77% ] 100/100 VUs  3m18.9s/4m20.0s
+
+running (3m19.9s), 100/100 VUs, 4444 complete and 0 interrupted iterations
+ciclo_de_viaje   [  77% ] 100/100 VUs  3m19.9s/4m20.0s
+
+running (3m20.9s), 100/100 VUs, 4519 complete and 0 interrupted iterations
+ciclo_de_viaje   [  77% ] 100/100 VUs  3m20.9s/4m20.0s
+
+running (3m21.9s), 100/100 VUs, 4535 complete and 0 interrupted iterations
+ciclo_de_viaje   [  78% ] 100/100 VUs  3m21.9s/4m20.0s
+
+running (3m22.9s), 100/100 VUs, 4538 complete and 0 interrupted iterations
+ciclo_de_viaje   [  78% ] 100/100 VUs  3m22.9s/4m20.0s
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40540->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40484->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:48828->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51172->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40452->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:51122->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57942->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57996->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:30:52Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:57944->10.20.1.10:3098: read: connection reset by peer"
+
+running (3m23.9s), 100/100 VUs, 4550 complete and 0 interrupted iterations
+ciclo_de_viaje   [  78% ] 100/100 VUs  3m23.9s/4m20.0s
+
+running (3m24.9s), 100/100 VUs, 4563 complete and 0 interrupted iterations
+ciclo_de_viaje   [  79% ] 100/100 VUs  3m24.9s/4m20.0s
+
+running (3m25.9s), 100/100 VUs, 4582 complete and 0 interrupted iterations
+ciclo_de_viaje   [  79% ] 100/100 VUs  3m25.9s/4m20.0s
+
+running (3m26.9s), 100/100 VUs, 4631 complete and 0 interrupted iterations
+ciclo_de_viaje   [  80% ] 100/100 VUs  3m26.9s/4m20.0s
+
+running (3m27.9s), 100/100 VUs, 4682 complete and 0 interrupted iterations
+ciclo_de_viaje   [  80% ] 100/100 VUs  3m27.9s/4m20.0s
+
+running (3m28.9s), 100/100 VUs, 4696 complete and 0 interrupted iterations
+ciclo_de_viaje   [  80% ] 100/100 VUs  3m28.9s/4m20.0s
+
+running (3m29.9s), 100/100 VUs, 4701 complete and 0 interrupted iterations
+ciclo_de_viaje   [  81% ] 100/100 VUs  3m29.9s/4m20.0s
+
+running (3m30.9s), 100/100 VUs, 4709 complete and 0 interrupted iterations
+ciclo_de_viaje   [  81% ] 100/100 VUs  3m30.9s/4m20.0s
+
+running (3m31.9s), 100/100 VUs, 4718 complete and 0 interrupted iterations
+ciclo_de_viaje   [  82% ] 100/100 VUs  3m31.9s/4m20.0s
+
+running (3m32.9s), 100/100 VUs, 4793 complete and 0 interrupted iterations
+ciclo_de_viaje   [  82% ] 100/100 VUs  3m32.9s/4m20.0s
+
+running (3m33.9s), 100/100 VUs, 4831 complete and 0 interrupted iterations
+ciclo_de_viaje   [  82% ] 100/100 VUs  3m33.9s/4m20.0s
+time="2026-11-28T23:31:03Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:58086->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:03Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:41088->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:03Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m34.9s), 100/100 VUs, 4850 complete and 0 interrupted iterations
+ciclo_de_viaje   [  83% ] 100/100 VUs  3m34.9s/4m20.0s
+
+running (3m35.9s), 100/100 VUs, 4853 complete and 0 interrupted iterations
+ciclo_de_viaje   [  83% ] 100/100 VUs  3m35.9s/4m20.0s
+
+running (3m36.9s), 100/100 VUs, 4859 complete and 0 interrupted iterations
+ciclo_de_viaje   [  83% ] 100/100 VUs  3m36.9s/4m20.0s
+
+running (3m37.9s), 100/100 VUs, 4869 complete and 0 interrupted iterations
+ciclo_de_viaje   [  84% ] 100/100 VUs  3m37.9s/4m20.0s
+
+running (3m38.9s), 100/100 VUs, 4915 complete and 0 interrupted iterations
+ciclo_de_viaje   [  84% ] 100/100 VUs  3m38.9s/4m20.0s
+
+running (3m39.9s), 100/100 VUs, 4978 complete and 0 interrupted iterations
+ciclo_de_viaje   [  85% ] 100/100 VUs  3m39.9s/4m20.0s
+
+running (3m40.9s), 100/100 VUs, 5002 complete and 0 interrupted iterations
+ciclo_de_viaje   [  85% ] 100/100 VUs  3m40.9s/4m20.0s
+
+running (3m41.9s), 100/100 VUs, 5014 complete and 0 interrupted iterations
+ciclo_de_viaje   [  85% ] 100/100 VUs  3m41.9s/4m20.0s
+time="2026-11-28T23:31:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40444->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:55342->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:48826->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:41106->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:11Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:46902->10.20.1.10:3098: read: connection reset by peer"
+
+running (3m42.9s), 100/100 VUs, 5024 complete and 0 interrupted iterations
+ciclo_de_viaje   [  86% ] 100/100 VUs  3m42.9s/4m20.0s
+
+running (3m43.9s), 100/100 VUs, 5036 complete and 0 interrupted iterations
+ciclo_de_viaje   [  86% ] 100/100 VUs  3m43.9s/4m20.0s
+
+running (3m44.9s), 100/100 VUs, 5058 complete and 0 interrupted iterations
+ciclo_de_viaje   [  87% ] 100/100 VUs  3m44.9s/4m20.0s
+
+running (3m45.9s), 100/100 VUs, 5129 complete and 0 interrupted iterations
+ciclo_de_viaje   [  87% ] 100/100 VUs  3m45.9s/4m20.0s
+
+running (3m46.9s), 100/100 VUs, 5171 complete and 0 interrupted iterations
+ciclo_de_viaje   [  87% ] 100/100 VUs  3m46.9s/4m20.0s
+
+running (3m47.9s), 100/100 VUs, 5186 complete and 0 interrupted iterations
+ciclo_de_viaje   [  88% ] 100/100 VUs  3m47.9s/4m20.0s
+
+running (3m48.9s), 100/100 VUs, 5190 complete and 0 interrupted iterations
+ciclo_de_viaje   [  88% ] 100/100 VUs  3m48.9s/4m20.0s
+time="2026-11-28T23:31:18Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40526->10.20.1.10:3098: read: connection reset by peer"
+time="2026-11-28T23:31:18Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:35560->10.20.1.10:3098: read: connection reset by peer"
+
+running (3m49.9s), 100/100 VUs, 5197 complete and 0 interrupted iterations
+ciclo_de_viaje   [  88% ] 100/100 VUs  3m49.9s/4m20.0s
+
+running (3m50.9s), 100/100 VUs, 5216 complete and 0 interrupted iterations
+ciclo_de_viaje   [  89% ] 100/100 VUs  3m50.9s/4m20.0s
+
+running (3m51.9s), 100/100 VUs, 5278 complete and 0 interrupted iterations
+ciclo_de_viaje   [  89% ] 100/100 VUs  3m51.9s/4m20.0s
+
+running (3m52.9s), 100/100 VUs, 5315 complete and 0 interrupted iterations
+ciclo_de_viaje   [  90% ] 100/100 VUs  3m52.9s/4m20.0s
+
+running (3m53.9s), 100/100 VUs, 5339 complete and 0 interrupted iterations
+ciclo_de_viaje   [  90% ] 100/100 VUs  3m53.9s/4m20.0s
+time="2026-11-28T23:31:24Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:42970->10.20.1.10:3098: read: connection reset by peer"
+
+running (3m54.9s), 100/100 VUs, 5346 complete and 0 interrupted iterations
+ciclo_de_viaje   [  90% ] 100/100 VUs  3m54.9s/4m20.0s
+
+running (3m55.9s), 100/100 VUs, 5350 complete and 0 interrupted iterations
+ciclo_de_viaje   [  91% ] 100/100 VUs  3m55.9s/4m20.0s
+
+running (3m56.9s), 100/100 VUs, 5365 complete and 0 interrupted iterations
+ciclo_de_viaje   [  91% ] 100/100 VUs  3m56.9s/4m20.0s
+
+running (3m57.9s), 100/100 VUs, 5396 complete and 0 interrupted iterations
+ciclo_de_viaje   [  92% ] 100/100 VUs  3m57.9s/4m20.0s
+
+running (3m58.9s), 100/100 VUs, 5472 complete and 0 interrupted iterations
+ciclo_de_viaje   [  92% ] 100/100 VUs  3m58.9s/4m20.0s
+
+running (3m59.9s), 100/100 VUs, 5495 complete and 0 interrupted iterations
+ciclo_de_viaje   [  92% ] 100/100 VUs  3m59.9s/4m20.0s
+
+running (4m00.9s), 100/100 VUs, 5504 complete and 0 interrupted iterations
+ciclo_de_viaje   [  93% ] 100/100 VUs  4m00.9s/4m20.0s
+
+running (4m01.9s), 100/100 VUs, 5505 complete and 0 interrupted iterations
+ciclo_de_viaje   [  93% ] 100/100 VUs  4m01.9s/4m20.0s
+
+running (4m02.9s), 100/100 VUs, 5508 complete and 0 interrupted iterations
+ciclo_de_viaje   [  93% ] 100/100 VUs  4m02.9s/4m20.0s
+
+running (4m03.9s), 100/100 VUs, 5515 complete and 0 interrupted iterations
+ciclo_de_viaje   [  94% ] 100/100 VUs  4m03.9s/4m20.0s
+
+running (4m04.9s), 085/100 VUs, 5590 complete and 0 interrupted iterations
+ciclo_de_viaje   [  94% ] 085/100 VUs  4m04.9s/4m20.0s
+time="2026-11-28T23:31:35Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:36896->10.20.1.10:3098: read: connection reset by peer"
+
+running (4m05.9s), 078/100 VUs, 5623 complete and 0 interrupted iterations
+ciclo_de_viaje   [  95% ] 078/100 VUs  4m05.9s/4m20.0s
+
+running (4m06.9s), 076/100 VUs, 5635 complete and 0 interrupted iterations
+ciclo_de_viaje   [  95% ] 076/100 VUs  4m06.9s/4m20.0s
+time="2026-11-28T23:31:36Z" level=warning msg="Request Failed" error="Post \"http://10.20.1.10:3098/api/v1/documents/qr/generate\": read tcp 10.20.1.20:40514->10.20.1.10:3098: read: connection reset by peer"
+
+running (4m07.9s), 076/100 VUs, 5637 complete and 0 interrupted iterations
+ciclo_de_viaje   [  95% ] 076/100 VUs  4m07.9s/4m20.0s
+
+running (4m08.9s), 074/100 VUs, 5642 complete and 0 interrupted iterations
+ciclo_de_viaje   [  96% ] 074/100 VUs  4m08.9s/4m20.0s
+
+running (4m09.9s), 054/100 VUs, 5707 complete and 0 interrupted iterations
+ciclo_de_viaje   [  96% ] 054/100 VUs  4m09.9s/4m20.0s
+
+running (4m10.9s), 052/100 VUs, 5722 complete and 0 interrupted iterations
+ciclo_de_viaje   [  97% ] 052/100 VUs  4m10.9s/4m20.0s
+
+running (4m11.9s), 052/100 VUs, 5733 complete and 0 interrupted iterations
+ciclo_de_viaje   [  97% ] 052/100 VUs  4m11.9s/4m20.0s
+
+running (4m12.9s), 050/100 VUs, 5742 complete and 0 interrupted iterations
+ciclo_de_viaje   [  97% ] 050/100 VUs  4m12.9s/4m20.0s
+
+running (4m13.9s), 034/100 VUs, 5786 complete and 0 interrupted iterations
+ciclo_de_viaje   [  98% ] 034/100 VUs  4m13.9s/4m20.0s
+
+running (4m14.9s), 029/100 VUs, 5798 complete and 0 interrupted iterations
+ciclo_de_viaje   [  98% ] 029/100 VUs  4m14.9s/4m20.0s
+
+running (4m15.9s), 022/100 VUs, 5827 complete and 0 interrupted iterations
+ciclo_de_viaje   [  98% ] 022/100 VUs  4m15.9s/4m20.0s
+
+running (4m16.9s), 021/100 VUs, 5836 complete and 0 interrupted iterations
+ciclo_de_viaje   [  99% ] 021/100 VUs  4m16.9s/4m20.0s
+
+running (4m17.9s), 016/100 VUs, 5854 complete and 0 interrupted iterations
+ciclo_de_viaje   [  99% ] 016/100 VUs  4m17.9s/4m20.0s
+
+running (4m18.9s), 011/100 VUs, 5862 complete and 0 interrupted iterations
+ciclo_de_viaje   [ 100% ] 011/100 VUs  4m18.9s/4m20.0s
+
+running (4m19.9s), 003/100 VUs, 5873 complete and 0 interrupted iterations
+ciclo_de_viaje   [ 100% ] 003/100 VUs  4m19.9s/4m20.0s
+
+running (4m20.9s), 002/100 VUs, 5874 complete and 0 interrupted iterations
+ciclo_de_viaje ↓ [ 100% ] 003/100 VUs  4m20s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<1500' p(95)=2.6s
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.65%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 27320  104.581732/s
+    checks_succeeded...: 99.30% 27129 out of 27320
+    checks_failed......: 0.69%  191 out of 27320
+
+    ✓ crear viaje: 201
+    ✓ arribo: 200
+    ✗ generar QR M8: 200/201
+      ↳  98% — ✓ 4908 / ✗ 67
+    ✗ inicio: 200
+      ↳  97% — ✓ 4784 / ✗ 124
+    ✓ finalizar: 200
+    ✓ cancelar: 200
+
+    CUSTOM
+    m6_ciclos_fallidos.............: 191    0.731153/s
+    m6_http_5xx....................: 10     0.03828/s
+    m6_lecturas....................: 980    3.751468/s
+    m6_viajes_cancelados...........: 901    3.449053/s
+    m6_viajes_completados..........: 4784   18.313287/s
+
+    HTTP
+    http_req_duration..............: avg=525.57ms min=341.2µs  med=134.98ms p(90)=2.06s p(95)=2.6s  p(99)=3.2s  max=8.22s
+      { expected_response:true }...: avg=510.22ms min=2.86ms   med=133.21ms p(90)=1.98s p(95)=2.57s p(99)=3.09s max=8.22s
+    http_req_failed................: 0.65%  191 out of 29280
+    http_reqs......................: 29280  112.084667/s
+
+    EXECUTION
+    iteration_duration.............: avg=3.76s    min=489.88ms med=4.11s    p(90)=6.03s p(95)=6.28s p(99)=6.99s max=9.97s
+    iterations.....................: 5876   22.493494/s
+    vus............................: 2      min=1            max=100
+    vus_max........................: 100    min=100          max=100
+
+    NETWORK
+    data_received..................: 68 MB  259 kB/s
+    data_sent......................: 9.3 MB 36 kB/s
+
+
+
+
+running (4m21.2s), 000/100 VUs, 5876 complete and 0 interrupted iterations
+ciclo_de_viaje ✓ [ 100% ] 000/100 VUs  4m20s
+time="2026-11-28T23:31:50Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

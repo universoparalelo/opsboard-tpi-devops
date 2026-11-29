@@ -111,23 +111,23 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 ### Preparación
 - [ ] Acordar con Desarrollo los escenarios, duración y rampa de usuarios · Resp.: _ _ _
 - [x] Script k6 con operaciones reales de M6 · [Escenario](k6/escenarios/ciclo-de-viaje.js) y [prueba breve local con Grupo 5](bitacora/2026-11-20-validacion-metricas-g5.md) · Resp.: Philippe
-- [ ] Definir dónde corre el generador de carga y verificar que no limite los resultados · Resp.: _ _ _
-- [ ] Confirmar autorización de uso, datos de prueba, cuotas y costos · Resp.: _ _ _
+- [x] Definir dónde corre el generador de carga y verificar que no limite los resultados · `vm-k6` aislado en la misma VNet; CPU máxima 43 % · [comparativa](resultados/comparativa.md) · Resp.: Mariano y Lautaro
+- [x] Confirmar autorización de uso, datos de prueba, cuotas y costos · G5 y G12 dieron el OK; cuotas y costos en [entorno-cloud.md](docs/entorno-cloud.md) · Resp.: Mariano y Lautaro
 
 ### Ejecución (registrar las 4 corridas con la misma metodología)
 
 | Escenario | VUs | Ejecutado | Reporte / Link | Latencia p50/p95/p99 | Throughput (req/s) | % errores | CPU / Mem |
 |---|---|---|---|---|---|---|---|
-| A · Base | 50 | [ ] | | | | | |
-| B · Intermedio | 100 | [ ] | | | | | |
-| C · Alto | 500 | [ ] | | | | | |
-| D · Extremo | 1000 | [ ] | | | | | |
+| A · Base | 50 | G5 y G12 · 28/11 | [comparativa](resultados/comparativa.md) | G5 31 ms / 1,18 s / 1,52 s<br>G12 38 ms / 0,98 s / 1,29 s | 91,8 / 97,9 | 0,00 / 0,00 | app 40-62 % · 2,7-9,3 GB · k6 ≤ 7 % |
+| B · Intermedio | 100 | G5 y G12 · 28/11 | [comparativa](resultados/comparativa.md) | G5 129 ms / 2,77 s / 3,12 s<br>G12 135 ms / 2,61 s / 3,20 s | 111,5 / 112,1 | 1,52 / 0,65 | app 54-63 % · 4,3-10,4 GB · k6 ≤ 7 % |
+| C · Alto | 500 | G5 y G12 · 28/11 | [comparativa](resultados/comparativa.md) | G5 70 ms / 3,14 s / 55,92 s<br>G12 57 ms / 6,21 s / 56,42 s | 121,7 / 124,0 | 21,68 / 4,96 | app 64-69 % · 5,9-11,7 GB · k6 7-43 % |
+| D · Extremo | 1000 | G5 y G12 · 28/11 | [comparativa](resultados/comparativa.md) | G5 59 ms / 3,22 s / 57,97 s<br>G12 86 ms / 26,69 s / 52,82 s | 157,7 / 160,5 | 23,08 / 10,93 | app 65-69 % · 7,6-12,7 GB · k6 9-23 % |
 
 ### Análisis y cierre
-- [ ] Correlacionar las corridas con el dashboard y los recursos cloud · Resp.: _ _ _
-- [ ] Tabla comparativa 50 / 100 / 500 / 1000 VUs · Resp.: _ _ _
-- [ ] Identificar límites y cuellos de botella · Resp.: _ _ _
-- [ ] Recomendaciones de mejora fundamentadas · Resp.: _ _ _
+- [x] Correlacionar las corridas con el dashboard y los recursos cloud · [captura del dashboard](bitacora/evidencias/2026-11-28-azure/grafana-azure.png) y [comparativa](resultados/comparativa.md) · Resp.: Mariano y Lautaro
+- [x] Tabla comparativa 50 / 100 / 500 / 1000 VUs · [comparativa.md](resultados/comparativa.md) · Resp.: Mariano y Lautaro
+- [x] Identificar límites y cuellos de botella · event loop de Node y timeout del M8, en [comparativa.md](resultados/comparativa.md) · Resp.: Mariano y Lautaro
+- [x] Recomendaciones de mejora fundamentadas · [comparativa.md](resultados/comparativa.md) · Resp.: Mariano y Lautaro
 - [x] Evidencias de las 3 métricas del módulo durante la carga · [captura del dashboard en Azure](bitacora/evidencias/2026-11-28-azure/grafana-azure.png) y [comparativa](resultados/comparativa.md) · Resp.: Mariano y Lautaro
 - [ ] Informe final y síntesis ejecutiva por módulo · Resp.: _ _ _
 - [ ] Entrega técnica: enlaces a repos, PRs, CI, tests, scripts k6, dashboards, config de OTel y entorno cloud · Resp.: _ _ _

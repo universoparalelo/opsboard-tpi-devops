@@ -1,0 +1,196 @@
+{
+    "metrics": {
+        "iterations": {
+            "count": 53,
+            "rate": 1.3067542954860407
+        },
+        "m6_lecturas": {
+            "count": 7,
+            "rate": 0.17259018996985445
+        },
+        "http_req_receiving": {
+            "min": 0.078501,
+            "med": 0.176502,
+            "p(90)": 0.246903,
+            "p(95)": 0.2676039999999999,
+            "p(99)": 0.334825,
+            "max": 0.878913,
+            "avg": 0.18389755335968377
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 253,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "iteration_duration": {
+            "avg": 1199.1351982830192,
+            "min": 598.914707,
+            "med": 1323.558162,
+            "p(90)": 1570.0881458000001,
+            "p(95)": 1596.177736,
+            "p(99)": 1624.6744686,
+            "max": 1630.527885
+        },
+        "m6_viajes_cancelados": {
+            "count": 13,
+            "rate": 0.32052463851544394
+        },
+        "data_sent": {
+            "count": 116244,
+            "rate": 2866.082006122251
+        },
+        "http_req_waiting": {
+            "avg": 20.867770308300397,
+            "min": 4.357365,
+            "med": 13.533299,
+            "p(90)": 47.1109474,
+            "p(95)": 49.11878099999999,
+            "p(99)": 58.421619119999946,
+            "max": 77.786673
+        },
+        "data_received": {
+            "count": 629356,
+            "rate": 15517.238799809673
+        },
+        "http_reqs": {
+            "count": 253,
+            "rate": 6.237902580339025
+        },
+        "http_req_sending": {
+            "avg": 0.0637554901185771,
+            "min": 0.0153,
+            "med": 0.0569,
+            "p(90)": 0.08116100000000001,
+            "p(95)": 0.09808099999999995,
+            "p(99)": 0.1602779999999996,
+            "max": 0.709411
+        },
+        "http_req_duration": {
+            "p(95)": 49.3838448,
+            "p(99)": 58.659942079999944,
+            "max": 78.026077,
+            "avg": 21.115423351778656,
+            "min": 4.489266,
+            "med": 13.776902,
+            "p(90)": 47.4469322,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_connecting": {
+            "p(99)": 1.7520938799999959,
+            "max": 3.356249,
+            "avg": 0.03813732015810277,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "p(90)": 0.0164,
+            "p(95)": 0.020079999999999994,
+            "p(99)": 1.8828988799999957,
+            "max": 3.554752,
+            "avg": 0.051920130434782615,
+            "min": 0.0047,
+            "med": 0.0116
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "m6_viajes_completados": {
+            "count": 40,
+            "rate": 0.9862296569705968
+        },
+        "checks": {
+            "passes": 239,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 4.489266,
+            "med": 13.776902,
+            "p(90)": 47.4469322,
+            "p(95)": 49.3838448,
+            "p(99)": 58.659942079999944,
+            "max": 78.026077,
+            "avg": 21.115423351778656
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 2
+        },
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        }
+    },
+    "setup_data": {
+        "sistemas": [
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtNS1kZXNwYWNoby0xIiwicm9sZSI6IlNZU1RFTSIsImlhdCI6MTc5NTkwNjc2MiwiZXhwIjoxNzk1OTM1NTYyfQ.bnzRVlGHFPS4_m_6Uj_3yi949D2RG1S_xEztumVtb94",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtNS1kZXNwYWNoby0yIiwicm9sZSI6IlNZU1RFTSIsImlhdCI6MTc5NTkwNjc2MiwiZXhwIjoxNzk1OTM1NTYyfQ.1P4N4X3MGQ-OVrmZbIRGq4i_ILo0MmmWUfoAAIUNzIY",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtNS1kZXNwYWNoby0zIiwicm9sZSI6IlNZU1RFTSIsImlhdCI6MTc5NTkwNjc2MiwiZXhwIjoxNzk1OTM1NTYyfQ.868fg1xccz30853eyzO_XQRhnCR56FahPP268VCKLhY"
+        ]
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "crear viaje: 201": {
+                "name": "crear viaje: 201",
+                "path": "::crear viaje: 201",
+                "id": "b8d1a69e84ad302f9c260f8d1e8bb595",
+                "passes": 53,
+                "fails": 0
+            },
+            "arribo: 200": {
+                "name": "arribo: 200",
+                "path": "::arribo: 200",
+                "id": "2b8627ccfaace1bfbe4dd3a8d14d0c16",
+                "passes": 53,
+                "fails": 0
+            },
+            "generar QR M8: 200/201": {
+                "path": "::generar QR M8: 200/201",
+                "id": "380a1e1d2ee36f9b9161b6f9f43d8764",
+                "passes": 40,
+                "fails": 0,
+                "name": "generar QR M8: 200/201"
+            },
+            "inicio: 200": {
+                "name": "inicio: 200",
+                "path": "::inicio: 200",
+                "id": "47820626c0a51593f8446a9b4f2c4061",
+                "passes": 40,
+                "fails": 0
+            },
+            "finalizar: 200": {
+                "name": "finalizar: 200",
+                "path": "::finalizar: 200",
+                "id": "7bf663c08f0a52cf8590f8f76391f0bf",
+                "passes": 40,
+                "fails": 0
+            },
+            "cancelar: 200": {
+                "passes": 13,
+                "fails": 0,
+                "name": "cancelar: 200",
+                "path": "::cancelar: 200",
+                "id": "8a8fbc166a2c668975e66bda07280d54"
+            }
+        },
+        "name": ""
+    }
+}
