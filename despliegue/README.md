@@ -9,7 +9,7 @@ Un solo `docker-compose.yml` que levanta, en el servidor, los módulos que **ya 
 | M1 Keycloak | cátedra | `quay.io/keycloak/keycloak:23.0.6` | 8080 |
 | M2 Clientes | G17 | `ghcr.io/frre-ds/2026-17-tpi-api` | 8082 |
 | M3 Conductores | G15 | `ghcr.io/frre-ds/conductores-grupo15` | 8083 |
-| M4 Ubicación | G03 | `ghcr.io/frre-ds/m4-g03` | 8000 |
+| M4 Ubicación | G03 | `ghcr.io/frre-ds/m4-g03` | 8010 |
 | **M6 Viajes** | **G05 (nosotros)** | `ghcr.io/frre-ds/m6-viajes` | 3000 |
 | M8 Notificaciones | G10 | `ghcr.io/frre-ds/2026-10-tpi-backend` (misma imagen que `deploy/azure`) | 3098 |
 | M9 Reservas | G09 | `ghcr.io/frre-ds/m9_g9` | 8084 |
