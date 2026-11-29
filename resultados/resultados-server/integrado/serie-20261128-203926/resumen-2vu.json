@@ -1,0 +1,196 @@
+{
+    "metrics": {
+        "m6_viajes_cancelados": {
+            "rate": 0.07298662307166977,
+            "count": 3
+        },
+        "http_req_blocked": {
+            "p(95)": 0.017996699999999997,
+            "p(99)": 0.3489944599999996,
+            "max": 0.479997,
+            "avg": 0.018622712328767128,
+            "min": 0.00432,
+            "med": 0.011523,
+            "p(90)": 0.0157212
+        },
+        "http_req_receiving": {
+            "avg": 0.15468308675799097,
+            "min": 0.050495,
+            "med": 0.147614,
+            "p(90)": 0.20926160000000002,
+            "p(95)": 0.2321772,
+            "p(99)": 0.2798214199999999,
+            "max": 0.72609
+        },
+        "vus_max": {
+            "min": 2,
+            "max": 2,
+            "value": 2
+        },
+        "iterations": {
+            "count": 41,
+            "rate": 0.9974838486461535
+        },
+        "data_sent": {
+            "count": 100805,
+            "rate": 2452.4721795798905
+        },
+        "data_received": {
+            "count": 561417,
+            "rate": 13658.64365500921
+        },
+        "iteration_duration": {
+            "p(90)": 1929.611707,
+            "p(95)": 2035.059013,
+            "p(99)": 2274.7193504,
+            "max": 2410.124704,
+            "avg": 1565.9849372195124,
+            "min": 574.726368,
+            "med": 1564.070105
+        },
+        "http_req_waiting": {
+            "min": 4.285679,
+            "med": 43.728649,
+            "p(90)": 122.41903280000014,
+            "p(95)": 194.9291141999997,
+            "p(99)": 384.2230695399999,
+            "max": 654.528404,
+            "avg": 68.4051090410959
+        },
+        "m6_lecturas": {
+            "count": 10,
+            "rate": 0.24328874357223257
+        },
+        "http_reqs": {
+            "count": 219,
+            "rate": 5.328023484231893
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.00445751598173516,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.22913737999999967,
+            "max": 0.287295
+        },
+        "http_req_sending": {
+            "p(95)": 0.0945545,
+            "p(99)": 0.13541995999999984,
+            "max": 0.23294,
+            "avg": 0.05373077168949772,
+            "min": 0.017689,
+            "med": 0.05027,
+            "p(90)": 0.07584560000000001
+        },
+        "http_req_duration": {
+            "avg": 68.61352289954343,
+            "min": 4.403033,
+            "med": 43.934087,
+            "p(90)": 122.60705260000015,
+            "p(95)": 195.1528368999997,
+            "p(99)": 384.3759294999999,
+            "max": 654.723222,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 68.61352289954343,
+            "min": 4.403033,
+            "med": 43.934087,
+            "p(90)": 122.60705260000015,
+            "p(95)": 195.1528368999997,
+            "p(99)": 384.3759294999999,
+            "max": 654.723222
+        },
+        "m6_viajes_completados": {
+            "count": 38,
+            "rate": 0.9244972255744837
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 2
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 199,
+            "value": 1
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 219,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        }
+    },
+    "setup_data": {
+        "sistemas": [
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtNS1kZXNwYWNoby0xIiwicm9sZSI6IlNZU1RFTSIsImlhdCI6MTc5NTg5ODQwMiwiZXhwIjoxNzk1OTI3MjAyfQ.ieobaWAo7SaSrI9ShK4w-Azy0GKCqn6HeAXz3c1rwUc",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtNS1kZXNwYWNoby0yIiwicm9sZSI6IlNZU1RFTSIsImlhdCI6MTc5NTg5ODQwMiwiZXhwIjoxNzk1OTI3MjAyfQ.VMQv6I87BmlCg6RUcdZsW0RrdIkX3cqNwX2EygRrd_Y",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtNS1kZXNwYWNoby0zIiwicm9sZSI6IlNZU1RFTSIsImlhdCI6MTc5NTg5ODQwMiwiZXhwIjoxNzk1OTI3MjAyfQ.N59J8Y-R2AkOCC3VOHdL6a-fKVzPP2mUOlNsnR3gCI8"
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "crear viaje: 201": {
+                    "name": "crear viaje: 201",
+                    "path": "::crear viaje: 201",
+                    "id": "b8d1a69e84ad302f9c260f8d1e8bb595",
+                    "passes": 41,
+                    "fails": 0
+                },
+                "arribo: 200": {
+                    "name": "arribo: 200",
+                    "path": "::arribo: 200",
+                    "id": "2b8627ccfaace1bfbe4dd3a8d14d0c16",
+                    "passes": 41,
+                    "fails": 0
+                },
+                "generar QR M8: 200/201": {
+                    "passes": 38,
+                    "fails": 0,
+                    "name": "generar QR M8: 200/201",
+                    "path": "::generar QR M8: 200/201",
+                    "id": "380a1e1d2ee36f9b9161b6f9f43d8764"
+                },
+                "inicio: 200": {
+                    "path": "::inicio: 200",
+                    "id": "47820626c0a51593f8446a9b4f2c4061",
+                    "passes": 38,
+                    "fails": 0,
+                    "name": "inicio: 200"
+                },
+                "finalizar: 200": {
+                    "id": "7bf663c08f0a52cf8590f8f76391f0bf",
+                    "passes": 38,
+                    "fails": 0,
+                    "name": "finalizar: 200",
+                    "path": "::finalizar: 200"
+                },
+                "cancelar: 200": {
+                    "path": "::cancelar: 200",
+                    "id": "8a8fbc166a2c668975e66bda07280d54",
+                    "passes": 3,
+                    "fails": 0,
+                    "name": "cancelar: 200"
+                }
+            }
+    }
+}

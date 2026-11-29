@@ -1,0 +1,903 @@
+>> k6: grupo5 · 100 VUs · http://localhost:3000 · auth=hs256 · m8=real · testid=grupo5-100vu-20261128-205908
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /k6/escenarios/ciclo-de-viaje.js
+        output: Prometheus remote write (http://localhost:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 4m35s max duration (incl. graceful stop):
+              * ciclo_de_viaje: Up to 100 looping VUs for 4m20s over 3 stages (gracefulRampDown: 15s, gracefulStop: 30s)
+
+
+running (0m01.0s), 001/100 VUs, 0 complete and 0 interrupted iterations
+ciclo_de_viaje   [   0% ] 001/100 VUs  0m01.0s/4m20.0s
+
+running (0m02.0s), 003/100 VUs, 0 complete and 0 interrupted iterations
+ciclo_de_viaje   [   1% ] 003/100 VUs  0m02.0s/4m20.0s
+
+running (0m03.0s), 004/100 VUs, 2 complete and 0 interrupted iterations
+ciclo_de_viaje   [   1% ] 004/100 VUs  0m03.0s/4m20.0s
+
+running (0m04.0s), 006/100 VUs, 4 complete and 0 interrupted iterations
+ciclo_de_viaje   [   2% ] 006/100 VUs  0m04.0s/4m20.0s
+
+running (0m05.0s), 008/100 VUs, 7 complete and 0 interrupted iterations
+ciclo_de_viaje   [   2% ] 008/100 VUs  0m05.0s/4m20.0s
+
+running (0m06.0s), 009/100 VUs, 12 complete and 0 interrupted iterations
+ciclo_de_viaje   [   2% ] 009/100 VUs  0m06.0s/4m20.0s
+
+running (0m07.0s), 011/100 VUs, 18 complete and 0 interrupted iterations
+ciclo_de_viaje   [   3% ] 011/100 VUs  0m07.0s/4m20.0s
+
+running (0m08.0s), 013/100 VUs, 25 complete and 0 interrupted iterations
+ciclo_de_viaje   [   3% ] 013/100 VUs  0m08.0s/4m20.0s
+
+running (0m09.0s), 014/100 VUs, 30 complete and 0 interrupted iterations
+ciclo_de_viaje   [   3% ] 014/100 VUs  0m09.0s/4m20.0s
+
+running (0m10.0s), 016/100 VUs, 42 complete and 0 interrupted iterations
+ciclo_de_viaje   [   4% ] 016/100 VUs  0m10.0s/4m20.0s
+
+running (0m11.0s), 018/100 VUs, 48 complete and 0 interrupted iterations
+ciclo_de_viaje   [   4% ] 018/100 VUs  0m11.0s/4m20.0s
+
+running (0m12.0s), 019/100 VUs, 61 complete and 0 interrupted iterations
+ciclo_de_viaje   [   5% ] 019/100 VUs  0m12.0s/4m20.0s
+
+running (0m13.0s), 021/100 VUs, 72 complete and 0 interrupted iterations
+ciclo_de_viaje   [   5% ] 021/100 VUs  0m13.0s/4m20.0s
+
+running (0m14.0s), 023/100 VUs, 83 complete and 0 interrupted iterations
+ciclo_de_viaje   [   5% ] 023/100 VUs  0m14.0s/4m20.0s
+
+running (0m15.0s), 024/100 VUs, 99 complete and 0 interrupted iterations
+ciclo_de_viaje   [   6% ] 024/100 VUs  0m15.0s/4m20.0s
+
+running (0m16.0s), 026/100 VUs, 112 complete and 0 interrupted iterations
+ciclo_de_viaje   [   6% ] 026/100 VUs  0m16.0s/4m20.0s
+
+running (0m17.0s), 028/100 VUs, 116 complete and 0 interrupted iterations
+ciclo_de_viaje   [   7% ] 028/100 VUs  0m17.0s/4m20.0s
+
+running (0m18.0s), 029/100 VUs, 140 complete and 0 interrupted iterations
+ciclo_de_viaje   [   7% ] 029/100 VUs  0m18.0s/4m20.0s
+
+running (0m19.0s), 031/100 VUs, 149 complete and 0 interrupted iterations
+ciclo_de_viaje   [   7% ] 031/100 VUs  0m19.0s/4m20.0s
+
+running (0m20.0s), 033/100 VUs, 173 complete and 0 interrupted iterations
+ciclo_de_viaje   [   8% ] 033/100 VUs  0m20.0s/4m20.0s
+
+running (0m21.0s), 034/100 VUs, 186 complete and 0 interrupted iterations
+ciclo_de_viaje   [   8% ] 034/100 VUs  0m21.0s/4m20.0s
+
+running (0m22.0s), 036/100 VUs, 204 complete and 0 interrupted iterations
+ciclo_de_viaje   [   8% ] 036/100 VUs  0m22.0s/4m20.0s
+
+running (0m23.0s), 038/100 VUs, 215 complete and 0 interrupted iterations
+ciclo_de_viaje   [   9% ] 038/100 VUs  0m23.0s/4m20.0s
+
+running (0m24.0s), 039/100 VUs, 237 complete and 0 interrupted iterations
+ciclo_de_viaje   [   9% ] 039/100 VUs  0m24.0s/4m20.0s
+
+running (0m25.0s), 041/100 VUs, 255 complete and 0 interrupted iterations
+ciclo_de_viaje   [  10% ] 041/100 VUs  0m25.0s/4m20.0s
+
+running (0m26.0s), 043/100 VUs, 295 complete and 0 interrupted iterations
+ciclo_de_viaje   [  10% ] 043/100 VUs  0m26.0s/4m20.0s
+
+running (0m27.0s), 044/100 VUs, 300 complete and 0 interrupted iterations
+ciclo_de_viaje   [  10% ] 044/100 VUs  0m27.0s/4m20.0s
+
+running (0m28.0s), 046/100 VUs, 330 complete and 0 interrupted iterations
+ciclo_de_viaje   [  11% ] 046/100 VUs  0m28.0s/4m20.0s
+
+running (0m29.0s), 048/100 VUs, 348 complete and 0 interrupted iterations
+ciclo_de_viaje   [  11% ] 048/100 VUs  0m29.0s/4m20.0s
+
+running (0m30.0s), 049/100 VUs, 364 complete and 0 interrupted iterations
+ciclo_de_viaje   [  12% ] 049/100 VUs  0m30.0s/4m20.0s
+
+running (0m31.0s), 051/100 VUs, 380 complete and 0 interrupted iterations
+ciclo_de_viaje   [  12% ] 051/100 VUs  0m31.0s/4m20.0s
+
+running (0m32.0s), 053/100 VUs, 406 complete and 0 interrupted iterations
+ciclo_de_viaje   [  12% ] 053/100 VUs  0m32.0s/4m20.0s
+
+running (0m33.0s), 054/100 VUs, 427 complete and 0 interrupted iterations
+ciclo_de_viaje   [  13% ] 054/100 VUs  0m33.0s/4m20.0s
+
+running (0m34.0s), 056/100 VUs, 439 complete and 0 interrupted iterations
+ciclo_de_viaje   [  13% ] 056/100 VUs  0m34.0s/4m20.0s
+
+running (0m35.0s), 058/100 VUs, 486 complete and 0 interrupted iterations
+ciclo_de_viaje   [  13% ] 058/100 VUs  0m35.0s/4m20.0s
+
+running (0m36.0s), 059/100 VUs, 496 complete and 0 interrupted iterations
+ciclo_de_viaje   [  14% ] 059/100 VUs  0m36.0s/4m20.0s
+
+running (0m37.0s), 061/100 VUs, 503 complete and 0 interrupted iterations
+ciclo_de_viaje   [  14% ] 061/100 VUs  0m37.0s/4m20.0s
+
+running (0m38.0s), 063/100 VUs, 551 complete and 0 interrupted iterations
+ciclo_de_viaje   [  15% ] 063/100 VUs  0m38.0s/4m20.0s
+
+running (0m39.0s), 064/100 VUs, 568 complete and 0 interrupted iterations
+ciclo_de_viaje   [  15% ] 064/100 VUs  0m39.0s/4m20.0s
+
+running (0m40.0s), 066/100 VUs, 602 complete and 0 interrupted iterations
+ciclo_de_viaje   [  15% ] 066/100 VUs  0m40.0s/4m20.0s
+
+running (0m41.0s), 068/100 VUs, 643 complete and 0 interrupted iterations
+ciclo_de_viaje   [  16% ] 068/100 VUs  0m41.0s/4m20.0s
+
+running (0m42.0s), 069/100 VUs, 663 complete and 0 interrupted iterations
+ciclo_de_viaje   [  16% ] 069/100 VUs  0m42.0s/4m20.0s
+
+running (0m43.0s), 071/100 VUs, 674 complete and 0 interrupted iterations
+ciclo_de_viaje   [  17% ] 071/100 VUs  0m43.0s/4m20.0s
+
+running (0m44.0s), 073/100 VUs, 676 complete and 0 interrupted iterations
+ciclo_de_viaje   [  17% ] 073/100 VUs  0m44.0s/4m20.0s
+
+running (0m45.0s), 074/100 VUs, 736 complete and 0 interrupted iterations
+ciclo_de_viaje   [  17% ] 074/100 VUs  0m45.0s/4m20.0s
+
+running (0m46.0s), 076/100 VUs, 755 complete and 0 interrupted iterations
+ciclo_de_viaje   [  18% ] 076/100 VUs  0m46.0s/4m20.0s
+
+running (0m47.0s), 078/100 VUs, 761 complete and 0 interrupted iterations
+ciclo_de_viaje   [  18% ] 078/100 VUs  0m47.0s/4m20.0s
+
+running (0m48.0s), 079/100 VUs, 788 complete and 0 interrupted iterations
+ciclo_de_viaje   [  18% ] 079/100 VUs  0m48.0s/4m20.0s
+
+running (0m49.0s), 081/100 VUs, 812 complete and 0 interrupted iterations
+ciclo_de_viaje   [  19% ] 081/100 VUs  0m49.0s/4m20.0s
+
+running (0m50.0s), 083/100 VUs, 845 complete and 0 interrupted iterations
+ciclo_de_viaje   [  19% ] 083/100 VUs  0m50.0s/4m20.0s
+
+running (0m51.0s), 084/100 VUs, 874 complete and 0 interrupted iterations
+ciclo_de_viaje   [  20% ] 084/100 VUs  0m51.0s/4m20.0s
+
+running (0m52.0s), 086/100 VUs, 886 complete and 0 interrupted iterations
+ciclo_de_viaje   [  20% ] 086/100 VUs  0m52.0s/4m20.0s
+
+running (0m53.0s), 088/100 VUs, 908 complete and 0 interrupted iterations
+ciclo_de_viaje   [  20% ] 088/100 VUs  0m53.0s/4m20.0s
+
+running (0m54.0s), 089/100 VUs, 956 complete and 0 interrupted iterations
+ciclo_de_viaje   [  21% ] 089/100 VUs  0m54.0s/4m20.0s
+
+running (0m55.0s), 091/100 VUs, 997 complete and 0 interrupted iterations
+ciclo_de_viaje   [  21% ] 091/100 VUs  0m55.0s/4m20.0s
+
+running (0m56.0s), 093/100 VUs, 1013 complete and 0 interrupted iterations
+ciclo_de_viaje   [  22% ] 093/100 VUs  0m56.0s/4m20.0s
+
+running (0m57.0s), 094/100 VUs, 1016 complete and 0 interrupted iterations
+ciclo_de_viaje   [  22% ] 094/100 VUs  0m57.0s/4m20.0s
+
+running (0m58.0s), 096/100 VUs, 1051 complete and 0 interrupted iterations
+ciclo_de_viaje   [  22% ] 096/100 VUs  0m58.0s/4m20.0s
+
+running (0m59.0s), 098/100 VUs, 1099 complete and 0 interrupted iterations
+ciclo_de_viaje   [  23% ] 098/100 VUs  0m59.0s/4m20.0s
+
+running (1m00.0s), 099/100 VUs, 1113 complete and 0 interrupted iterations
+ciclo_de_viaje   [  23% ] 099/100 VUs  1m00.0s/4m20.0s
+
+running (1m01.0s), 100/100 VUs, 1136 complete and 0 interrupted iterations
+ciclo_de_viaje   [  23% ] 100/100 VUs  1m01.0s/4m20.0s
+time="2026-11-28T21:00:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:11Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m02.0s), 100/100 VUs, 1149 complete and 0 interrupted iterations
+ciclo_de_viaje   [  24% ] 100/100 VUs  1m02.0s/4m20.0s
+
+running (1m03.0s), 100/100 VUs, 1158 complete and 0 interrupted iterations
+ciclo_de_viaje   [  24% ] 100/100 VUs  1m03.0s/4m20.0s
+
+running (1m04.0s), 100/100 VUs, 1167 complete and 0 interrupted iterations
+ciclo_de_viaje   [  25% ] 100/100 VUs  1m04.0s/4m20.0s
+
+running (1m05.0s), 100/100 VUs, 1238 complete and 0 interrupted iterations
+ciclo_de_viaje   [  25% ] 100/100 VUs  1m05.0s/4m20.0s
+
+running (1m06.0s), 100/100 VUs, 1272 complete and 0 interrupted iterations
+ciclo_de_viaje   [  25% ] 100/100 VUs  1m06.0s/4m20.0s
+
+running (1m07.0s), 100/100 VUs, 1282 complete and 0 interrupted iterations
+ciclo_de_viaje   [  26% ] 100/100 VUs  1m07.0s/4m20.0s
+time="2026-11-28T21:00:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m08.0s), 100/100 VUs, 1290 complete and 0 interrupted iterations
+ciclo_de_viaje   [  26% ] 100/100 VUs  1m08.0s/4m20.0s
+
+running (1m09.0s), 100/100 VUs, 1302 complete and 0 interrupted iterations
+ciclo_de_viaje   [  27% ] 100/100 VUs  1m09.0s/4m20.0s
+
+running (1m10.0s), 100/100 VUs, 1364 complete and 0 interrupted iterations
+ciclo_de_viaje   [  27% ] 100/100 VUs  1m10.0s/4m20.0s
+
+running (1m11.0s), 100/100 VUs, 1391 complete and 0 interrupted iterations
+ciclo_de_viaje   [  27% ] 100/100 VUs  1m11.0s/4m20.0s
+time="2026-11-28T21:00:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m12.0s), 100/100 VUs, 1419 complete and 0 interrupted iterations
+ciclo_de_viaje   [  28% ] 100/100 VUs  1m12.0s/4m20.0s
+time="2026-11-28T21:00:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m13.0s), 100/100 VUs, 1426 complete and 0 interrupted iterations
+ciclo_de_viaje   [  28% ] 100/100 VUs  1m13.0s/4m20.0s
+
+running (1m14.0s), 100/100 VUs, 1427 complete and 0 interrupted iterations
+ciclo_de_viaje   [  28% ] 100/100 VUs  1m14.0s/4m20.0s
+
+running (1m15.0s), 100/100 VUs, 1427 complete and 0 interrupted iterations
+ciclo_de_viaje   [  29% ] 100/100 VUs  1m15.0s/4m20.0s
+
+running (1m16.0s), 100/100 VUs, 1516 complete and 0 interrupted iterations
+ciclo_de_viaje   [  29% ] 100/100 VUs  1m16.0s/4m20.0s
+
+running (1m17.0s), 100/100 VUs, 1528 complete and 0 interrupted iterations
+ciclo_de_viaje   [  30% ] 100/100 VUs  1m17.0s/4m20.0s
+time="2026-11-28T21:00:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m18.0s), 100/100 VUs, 1550 complete and 0 interrupted iterations
+ciclo_de_viaje   [  30% ] 100/100 VUs  1m18.0s/4m20.0s
+time="2026-11-28T21:00:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m19.0s), 100/100 VUs, 1555 complete and 0 interrupted iterations
+ciclo_de_viaje   [  30% ] 100/100 VUs  1m19.0s/4m20.0s
+
+running (1m20.0s), 100/100 VUs, 1588 complete and 0 interrupted iterations
+ciclo_de_viaje   [  31% ] 100/100 VUs  1m20.0s/4m20.0s
+
+running (1m21.0s), 100/100 VUs, 1641 complete and 0 interrupted iterations
+ciclo_de_viaje   [  31% ] 100/100 VUs  1m21.0s/4m20.0s
+
+running (1m22.0s), 100/100 VUs, 1657 complete and 0 interrupted iterations
+ciclo_de_viaje   [  32% ] 100/100 VUs  1m22.0s/4m20.0s
+
+running (1m23.0s), 100/100 VUs, 1674 complete and 0 interrupted iterations
+ciclo_de_viaje   [  32% ] 100/100 VUs  1m23.0s/4m20.0s
+time="2026-11-28T21:00:33Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:33Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m24.0s), 100/100 VUs, 1677 complete and 0 interrupted iterations
+ciclo_de_viaje   [  32% ] 100/100 VUs  1m24.0s/4m20.0s
+
+running (1m25.0s), 100/100 VUs, 1677 complete and 0 interrupted iterations
+ciclo_de_viaje   [  33% ] 100/100 VUs  1m25.0s/4m20.0s
+
+running (1m26.0s), 100/100 VUs, 1704 complete and 0 interrupted iterations
+ciclo_de_viaje   [  33% ] 100/100 VUs  1m26.0s/4m20.0s
+
+running (1m27.0s), 100/100 VUs, 1764 complete and 0 interrupted iterations
+ciclo_de_viaje   [  33% ] 100/100 VUs  1m27.0s/4m20.0s
+
+running (1m28.0s), 100/100 VUs, 1780 complete and 0 interrupted iterations
+ciclo_de_viaje   [  34% ] 100/100 VUs  1m28.0s/4m20.0s
+
+running (1m29.0s), 100/100 VUs, 1802 complete and 0 interrupted iterations
+ciclo_de_viaje   [  34% ] 100/100 VUs  1m29.0s/4m20.0s
+time="2026-11-28T21:00:39Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m30.0s), 100/100 VUs, 1807 complete and 0 interrupted iterations
+ciclo_de_viaje   [  35% ] 100/100 VUs  1m30.0s/4m20.0s
+time="2026-11-28T21:00:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:40Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m31.0s), 100/100 VUs, 1817 complete and 0 interrupted iterations
+ciclo_de_viaje   [  35% ] 100/100 VUs  1m31.0s/4m20.0s
+
+running (1m32.0s), 100/100 VUs, 1842 complete and 0 interrupted iterations
+ciclo_de_viaje   [  35% ] 100/100 VUs  1m32.0s/4m20.0s
+
+running (1m33.0s), 100/100 VUs, 1906 complete and 0 interrupted iterations
+ciclo_de_viaje   [  36% ] 100/100 VUs  1m33.0s/4m20.0s
+
+running (1m34.0s), 100/100 VUs, 1928 complete and 0 interrupted iterations
+ciclo_de_viaje   [  36% ] 100/100 VUs  1m34.0s/4m20.0s
+time="2026-11-28T21:00:44Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:44Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m35.0s), 100/100 VUs, 1940 complete and 0 interrupted iterations
+ciclo_de_viaje   [  37% ] 100/100 VUs  1m35.0s/4m20.0s
+time="2026-11-28T21:00:45Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m36.0s), 100/100 VUs, 1941 complete and 0 interrupted iterations
+ciclo_de_viaje   [  37% ] 100/100 VUs  1m36.0s/4m20.0s
+
+running (1m37.0s), 100/100 VUs, 1985 complete and 0 interrupted iterations
+ciclo_de_viaje   [  37% ] 100/100 VUs  1m37.0s/4m20.0s
+
+running (1m38.0s), 100/100 VUs, 2040 complete and 0 interrupted iterations
+ciclo_de_viaje   [  38% ] 100/100 VUs  1m38.0s/4m20.0s
+
+running (1m39.0s), 100/100 VUs, 2058 complete and 0 interrupted iterations
+ciclo_de_viaje   [  38% ] 100/100 VUs  1m39.0s/4m20.0s
+
+running (1m40.0s), 100/100 VUs, 2076 complete and 0 interrupted iterations
+ciclo_de_viaje   [  38% ] 100/100 VUs  1m40.0s/4m20.0s
+
+running (1m41.0s), 100/100 VUs, 2080 complete and 0 interrupted iterations
+ciclo_de_viaje   [  39% ] 100/100 VUs  1m41.0s/4m20.0s
+
+running (1m42.0s), 100/100 VUs, 2085 complete and 0 interrupted iterations
+ciclo_de_viaje   [  39% ] 100/100 VUs  1m42.0s/4m20.0s
+
+running (1m43.0s), 100/100 VUs, 2125 complete and 0 interrupted iterations
+ciclo_de_viaje   [  40% ] 100/100 VUs  1m43.0s/4m20.0s
+
+running (1m44.0s), 100/100 VUs, 2170 complete and 0 interrupted iterations
+ciclo_de_viaje   [  40% ] 100/100 VUs  1m44.0s/4m20.0s
+
+running (1m45.0s), 100/100 VUs, 2188 complete and 0 interrupted iterations
+ciclo_de_viaje   [  40% ] 100/100 VUs  1m45.0s/4m20.0s
+time="2026-11-28T21:00:55Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m46.0s), 100/100 VUs, 2201 complete and 0 interrupted iterations
+ciclo_de_viaje   [  41% ] 100/100 VUs  1m46.0s/4m20.0s
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:00:56Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m47.0s), 100/100 VUs, 2212 complete and 0 interrupted iterations
+ciclo_de_viaje   [  41% ] 100/100 VUs  1m47.0s/4m20.0s
+
+running (1m48.0s), 100/100 VUs, 2227 complete and 0 interrupted iterations
+ciclo_de_viaje   [  42% ] 100/100 VUs  1m48.0s/4m20.0s
+
+running (1m49.0s), 100/100 VUs, 2289 complete and 0 interrupted iterations
+ciclo_de_viaje   [  42% ] 100/100 VUs  1m49.0s/4m20.0s
+
+running (1m50.0s), 100/100 VUs, 2315 complete and 0 interrupted iterations
+ciclo_de_viaje   [  42% ] 100/100 VUs  1m50.0s/4m20.0s
+
+running (1m51.0s), 100/100 VUs, 2347 complete and 0 interrupted iterations
+ciclo_de_viaje   [  43% ] 100/100 VUs  1m51.0s/4m20.0s
+
+running (1m52.0s), 100/100 VUs, 2360 complete and 0 interrupted iterations
+ciclo_de_viaje   [  43% ] 100/100 VUs  1m52.0s/4m20.0s
+time="2026-11-28T21:01:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:02Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (1m53.0s), 100/100 VUs, 2375 complete and 0 interrupted iterations
+ciclo_de_viaje   [  43% ] 100/100 VUs  1m53.0s/4m20.0s
+
+running (1m54.0s), 100/100 VUs, 2400 complete and 0 interrupted iterations
+ciclo_de_viaje   [  44% ] 100/100 VUs  1m54.0s/4m20.0s
+
+running (1m55.0s), 100/100 VUs, 2453 complete and 0 interrupted iterations
+ciclo_de_viaje   [  44% ] 100/100 VUs  1m55.0s/4m20.0s
+
+running (1m56.0s), 100/100 VUs, 2479 complete and 0 interrupted iterations
+ciclo_de_viaje   [  45% ] 100/100 VUs  1m56.0s/4m20.0s
+
+running (1m57.0s), 100/100 VUs, 2497 complete and 0 interrupted iterations
+ciclo_de_viaje   [  45% ] 100/100 VUs  1m57.0s/4m20.0s
+
+running (1m58.0s), 100/100 VUs, 2514 complete and 0 interrupted iterations
+ciclo_de_viaje   [  45% ] 100/100 VUs  1m58.0s/4m20.0s
+
+running (1m59.0s), 100/100 VUs, 2549 complete and 0 interrupted iterations
+ciclo_de_viaje   [  46% ] 100/100 VUs  1m59.0s/4m20.0s
+
+running (2m00.0s), 100/100 VUs, 2589 complete and 0 interrupted iterations
+ciclo_de_viaje   [  46% ] 100/100 VUs  2m00.0s/4m20.0s
+
+running (2m01.0s), 100/100 VUs, 2609 complete and 0 interrupted iterations
+ciclo_de_viaje   [  47% ] 100/100 VUs  2m01.0s/4m20.0s
+
+running (2m02.0s), 100/100 VUs, 2631 complete and 0 interrupted iterations
+ciclo_de_viaje   [  47% ] 100/100 VUs  2m02.0s/4m20.0s
+
+running (2m03.0s), 100/100 VUs, 2644 complete and 0 interrupted iterations
+ciclo_de_viaje   [  47% ] 100/100 VUs  2m03.0s/4m20.0s
+time="2026-11-28T21:01:13Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:13Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m04.0s), 100/100 VUs, 2664 complete and 0 interrupted iterations
+ciclo_de_viaje   [  48% ] 100/100 VUs  2m04.0s/4m20.0s
+
+running (2m05.0s), 100/100 VUs, 2699 complete and 0 interrupted iterations
+ciclo_de_viaje   [  48% ] 100/100 VUs  2m05.0s/4m20.0s
+
+running (2m06.0s), 100/100 VUs, 2752 complete and 0 interrupted iterations
+ciclo_de_viaje   [  48% ] 100/100 VUs  2m06.0s/4m20.0s
+
+running (2m07.0s), 100/100 VUs, 2781 complete and 0 interrupted iterations
+ciclo_de_viaje   [  49% ] 100/100 VUs  2m07.0s/4m20.0s
+time="2026-11-28T21:01:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:17Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m08.0s), 100/100 VUs, 2797 complete and 0 interrupted iterations
+ciclo_de_viaje   [  49% ] 100/100 VUs  2m08.0s/4m20.0s
+
+running (2m09.0s), 100/100 VUs, 2809 complete and 0 interrupted iterations
+ciclo_de_viaje   [  50% ] 100/100 VUs  2m09.0s/4m20.0s
+
+running (2m10.0s), 100/100 VUs, 2842 complete and 0 interrupted iterations
+ciclo_de_viaje   [  50% ] 100/100 VUs  2m10.0s/4m20.0s
+
+running (2m11.0s), 100/100 VUs, 2908 complete and 0 interrupted iterations
+ciclo_de_viaje   [  50% ] 100/100 VUs  2m11.0s/4m20.0s
+
+running (2m12.0s), 100/100 VUs, 2929 complete and 0 interrupted iterations
+ciclo_de_viaje   [  51% ] 100/100 VUs  2m12.0s/4m20.0s
+time="2026-11-28T21:01:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m13.0s), 100/100 VUs, 2946 complete and 0 interrupted iterations
+ciclo_de_viaje   [  51% ] 100/100 VUs  2m13.0s/4m20.0s
+time="2026-11-28T21:01:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m14.0s), 100/100 VUs, 2956 complete and 0 interrupted iterations
+ciclo_de_viaje   [  52% ] 100/100 VUs  2m14.0s/4m20.0s
+
+running (2m15.0s), 100/100 VUs, 2995 complete and 0 interrupted iterations
+ciclo_de_viaje   [  52% ] 100/100 VUs  2m15.0s/4m20.0s
+
+running (2m16.0s), 100/100 VUs, 3040 complete and 0 interrupted iterations
+ciclo_de_viaje   [  52% ] 100/100 VUs  2m16.0s/4m20.0s
+
+running (2m17.0s), 100/100 VUs, 3055 complete and 0 interrupted iterations
+ciclo_de_viaje   [  53% ] 100/100 VUs  2m17.0s/4m20.0s
+time="2026-11-28T21:01:27Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m18.0s), 100/100 VUs, 3073 complete and 0 interrupted iterations
+ciclo_de_viaje   [  53% ] 100/100 VUs  2m18.0s/4m20.0s
+
+running (2m19.0s), 100/100 VUs, 3088 complete and 0 interrupted iterations
+ciclo_de_viaje   [  53% ] 100/100 VUs  2m19.0s/4m20.0s
+
+running (2m20.0s), 100/100 VUs, 3109 complete and 0 interrupted iterations
+ciclo_de_viaje   [  54% ] 100/100 VUs  2m20.0s/4m20.0s
+
+running (2m21.0s), 100/100 VUs, 3180 complete and 0 interrupted iterations
+ciclo_de_viaje   [  54% ] 100/100 VUs  2m21.0s/4m20.0s
+
+running (2m22.0s), 100/100 VUs, 3204 complete and 0 interrupted iterations
+ciclo_de_viaje   [  55% ] 100/100 VUs  2m22.0s/4m20.0s
+
+running (2m23.0s), 100/100 VUs, 3210 complete and 0 interrupted iterations
+ciclo_de_viaje   [  55% ] 100/100 VUs  2m23.0s/4m20.0s
+
+running (2m24.0s), 100/100 VUs, 3226 complete and 0 interrupted iterations
+ciclo_de_viaje   [  55% ] 100/100 VUs  2m24.0s/4m20.0s
+
+running (2m25.0s), 100/100 VUs, 3259 complete and 0 interrupted iterations
+ciclo_de_viaje   [  56% ] 100/100 VUs  2m25.0s/4m20.0s
+
+running (2m26.0s), 100/100 VUs, 3324 complete and 0 interrupted iterations
+ciclo_de_viaje   [  56% ] 100/100 VUs  2m26.0s/4m20.0s
+
+running (2m27.0s), 100/100 VUs, 3346 complete and 0 interrupted iterations
+ciclo_de_viaje   [  57% ] 100/100 VUs  2m27.0s/4m20.0s
+
+running (2m28.0s), 100/100 VUs, 3357 complete and 0 interrupted iterations
+ciclo_de_viaje   [  57% ] 100/100 VUs  2m28.0s/4m20.0s
+
+running (2m29.0s), 100/100 VUs, 3358 complete and 0 interrupted iterations
+ciclo_de_viaje   [  57% ] 100/100 VUs  2m29.0s/4m20.0s
+
+running (2m30.0s), 100/100 VUs, 3416 complete and 0 interrupted iterations
+ciclo_de_viaje   [  58% ] 100/100 VUs  2m30.0s/4m20.0s
+
+running (2m31.0s), 100/100 VUs, 3448 complete and 0 interrupted iterations
+ciclo_de_viaje   [  58% ] 100/100 VUs  2m31.0s/4m20.0s
+
+running (2m32.0s), 100/100 VUs, 3466 complete and 0 interrupted iterations
+ciclo_de_viaje   [  58% ] 100/100 VUs  2m32.0s/4m20.0s
+
+running (2m33.0s), 100/100 VUs, 3481 complete and 0 interrupted iterations
+ciclo_de_viaje   [  59% ] 100/100 VUs  2m33.0s/4m20.0s
+
+running (2m34.0s), 100/100 VUs, 3506 complete and 0 interrupted iterations
+ciclo_de_viaje   [  59% ] 100/100 VUs  2m34.0s/4m20.0s
+
+running (2m35.0s), 100/100 VUs, 3546 complete and 0 interrupted iterations
+ciclo_de_viaje   [  60% ] 100/100 VUs  2m35.0s/4m20.0s
+
+running (2m36.0s), 100/100 VUs, 3584 complete and 0 interrupted iterations
+ciclo_de_viaje   [  60% ] 100/100 VUs  2m36.0s/4m20.0s
+
+running (2m37.0s), 100/100 VUs, 3615 complete and 0 interrupted iterations
+ciclo_de_viaje   [  60% ] 100/100 VUs  2m37.0s/4m20.0s
+
+running (2m38.0s), 100/100 VUs, 3628 complete and 0 interrupted iterations
+ciclo_de_viaje   [  61% ] 100/100 VUs  2m38.0s/4m20.0s
+
+running (2m39.0s), 100/100 VUs, 3634 complete and 0 interrupted iterations
+ciclo_de_viaje   [  61% ] 100/100 VUs  2m39.0s/4m20.0s
+
+running (2m40.0s), 100/100 VUs, 3664 complete and 0 interrupted iterations
+ciclo_de_viaje   [  62% ] 100/100 VUs  2m40.0s/4m20.0s
+
+running (2m41.0s), 100/100 VUs, 3721 complete and 0 interrupted iterations
+ciclo_de_viaje   [  62% ] 100/100 VUs  2m41.0s/4m20.0s
+
+running (2m42.0s), 100/100 VUs, 3741 complete and 0 interrupted iterations
+ciclo_de_viaje   [  62% ] 100/100 VUs  2m42.0s/4m20.0s
+
+running (2m43.0s), 100/100 VUs, 3762 complete and 0 interrupted iterations
+ciclo_de_viaje   [  63% ] 100/100 VUs  2m43.0s/4m20.0s
+time="2026-11-28T21:01:53Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:53Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m44.0s), 100/100 VUs, 3765 complete and 0 interrupted iterations
+ciclo_de_viaje   [  63% ] 100/100 VUs  2m44.0s/4m20.0s
+
+running (2m45.0s), 100/100 VUs, 3783 complete and 0 interrupted iterations
+ciclo_de_viaje   [  63% ] 100/100 VUs  2m45.0s/4m20.0s
+
+running (2m46.0s), 100/100 VUs, 3831 complete and 0 interrupted iterations
+ciclo_de_viaje   [  64% ] 100/100 VUs  2m46.0s/4m20.0s
+
+running (2m47.0s), 100/100 VUs, 3875 complete and 0 interrupted iterations
+ciclo_de_viaje   [  64% ] 100/100 VUs  2m47.0s/4m20.0s
+time="2026-11-28T21:01:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m48.0s), 100/100 VUs, 3896 complete and 0 interrupted iterations
+ciclo_de_viaje   [  65% ] 100/100 VUs  2m48.0s/4m20.0s
+time="2026-11-28T21:01:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:01:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m49.0s), 100/100 VUs, 3905 complete and 0 interrupted iterations
+ciclo_de_viaje   [  65% ] 100/100 VUs  2m49.0s/4m20.0s
+
+running (2m50.0s), 100/100 VUs, 3913 complete and 0 interrupted iterations
+ciclo_de_viaje   [  65% ] 100/100 VUs  2m50.0s/4m20.0s
+
+running (2m51.0s), 100/100 VUs, 3986 complete and 0 interrupted iterations
+ciclo_de_viaje   [  66% ] 100/100 VUs  2m51.0s/4m20.0s
+
+running (2m52.0s), 100/100 VUs, 4012 complete and 0 interrupted iterations
+ciclo_de_viaje   [  66% ] 100/100 VUs  2m52.0s/4m20.0s
+
+running (2m53.0s), 100/100 VUs, 4030 complete and 0 interrupted iterations
+ciclo_de_viaje   [  67% ] 100/100 VUs  2m53.0s/4m20.0s
+
+running (2m54.0s), 100/100 VUs, 4032 complete and 0 interrupted iterations
+ciclo_de_viaje   [  67% ] 100/100 VUs  2m54.0s/4m20.0s
+
+running (2m55.0s), 100/100 VUs, 4044 complete and 0 interrupted iterations
+ciclo_de_viaje   [  67% ] 100/100 VUs  2m55.0s/4m20.0s
+
+running (2m56.0s), 100/100 VUs, 4113 complete and 0 interrupted iterations
+ciclo_de_viaje   [  68% ] 100/100 VUs  2m56.0s/4m20.0s
+
+running (2m57.0s), 100/100 VUs, 4143 complete and 0 interrupted iterations
+ciclo_de_viaje   [  68% ] 100/100 VUs  2m57.0s/4m20.0s
+
+running (2m58.0s), 100/100 VUs, 4161 complete and 0 interrupted iterations
+ciclo_de_viaje   [  68% ] 100/100 VUs  2m58.0s/4m20.0s
+time="2026-11-28T21:02:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (2m59.0s), 100/100 VUs, 4164 complete and 0 interrupted iterations
+ciclo_de_viaje   [  69% ] 100/100 VUs  2m59.0s/4m20.0s
+
+running (3m00.0s), 100/100 VUs, 4188 complete and 0 interrupted iterations
+ciclo_de_viaje   [  69% ] 100/100 VUs  3m00.0s/4m20.0s
+
+running (3m01.0s), 100/100 VUs, 4255 complete and 0 interrupted iterations
+ciclo_de_viaje   [  70% ] 100/100 VUs  3m01.0s/4m20.0s
+
+running (3m02.0s), 100/100 VUs, 4279 complete and 0 interrupted iterations
+ciclo_de_viaje   [  70% ] 100/100 VUs  3m02.0s/4m20.0s
+time="2026-11-28T21:02:13Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m03.0s), 100/100 VUs, 4310 complete and 0 interrupted iterations
+ciclo_de_viaje   [  70% ] 100/100 VUs  3m03.0s/4m20.0s
+
+running (3m04.0s), 100/100 VUs, 4319 complete and 0 interrupted iterations
+ciclo_de_viaje   [  71% ] 100/100 VUs  3m04.0s/4m20.0s
+
+running (3m05.0s), 100/100 VUs, 4343 complete and 0 interrupted iterations
+ciclo_de_viaje   [  71% ] 100/100 VUs  3m05.0s/4m20.0s
+
+running (3m06.0s), 100/100 VUs, 4404 complete and 0 interrupted iterations
+ciclo_de_viaje   [  72% ] 100/100 VUs  3m06.0s/4m20.0s
+
+running (3m07.0s), 100/100 VUs, 4435 complete and 0 interrupted iterations
+ciclo_de_viaje   [  72% ] 100/100 VUs  3m07.0s/4m20.0s
+
+running (3m08.0s), 100/100 VUs, 4453 complete and 0 interrupted iterations
+ciclo_de_viaje   [  72% ] 100/100 VUs  3m08.0s/4m20.0s
+
+running (3m09.0s), 100/100 VUs, 4463 complete and 0 interrupted iterations
+ciclo_de_viaje   [  73% ] 100/100 VUs  3m09.0s/4m20.0s
+
+running (3m10.0s), 100/100 VUs, 4494 complete and 0 interrupted iterations
+ciclo_de_viaje   [  73% ] 100/100 VUs  3m10.0s/4m20.0s
+
+running (3m11.0s), 100/100 VUs, 4547 complete and 0 interrupted iterations
+ciclo_de_viaje   [  73% ] 100/100 VUs  3m11.0s/4m20.0s
+
+running (3m12.0s), 100/100 VUs, 4575 complete and 0 interrupted iterations
+ciclo_de_viaje   [  74% ] 100/100 VUs  3m12.0s/4m20.0s
+
+running (3m13.0s), 100/100 VUs, 4586 complete and 0 interrupted iterations
+ciclo_de_viaje   [  74% ] 100/100 VUs  3m13.0s/4m20.0s
+
+running (3m14.0s), 100/100 VUs, 4591 complete and 0 interrupted iterations
+ciclo_de_viaje   [  75% ] 100/100 VUs  3m14.0s/4m20.0s
+
+running (3m15.0s), 100/100 VUs, 4615 complete and 0 interrupted iterations
+ciclo_de_viaje   [  75% ] 100/100 VUs  3m15.0s/4m20.0s
+
+running (3m16.0s), 100/100 VUs, 4666 complete and 0 interrupted iterations
+ciclo_de_viaje   [  75% ] 100/100 VUs  3m16.0s/4m20.0s
+
+running (3m17.0s), 100/100 VUs, 4695 complete and 0 interrupted iterations
+ciclo_de_viaje   [  76% ] 100/100 VUs  3m17.0s/4m20.0s
+time="2026-11-28T21:02:28Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m18.0s), 100/100 VUs, 4706 complete and 0 interrupted iterations
+ciclo_de_viaje   [  76% ] 100/100 VUs  3m18.0s/4m20.0s
+
+running (3m19.0s), 100/100 VUs, 4714 complete and 0 interrupted iterations
+ciclo_de_viaje   [  77% ] 100/100 VUs  3m19.0s/4m20.0s
+
+running (3m20.0s), 100/100 VUs, 4731 complete and 0 interrupted iterations
+ciclo_de_viaje   [  77% ] 100/100 VUs  3m20.0s/4m20.0s
+
+running (3m21.0s), 100/100 VUs, 4791 complete and 0 interrupted iterations
+ciclo_de_viaje   [  77% ] 100/100 VUs  3m21.0s/4m20.0s
+
+running (3m22.0s), 100/100 VUs, 4818 complete and 0 interrupted iterations
+ciclo_de_viaje   [  78% ] 100/100 VUs  3m22.0s/4m20.0s
+
+running (3m23.0s), 100/100 VUs, 4839 complete and 0 interrupted iterations
+ciclo_de_viaje   [  78% ] 100/100 VUs  3m23.0s/4m20.0s
+
+running (3m24.0s), 100/100 VUs, 4839 complete and 0 interrupted iterations
+ciclo_de_viaje   [  78% ] 100/100 VUs  3m24.0s/4m20.0s
+
+running (3m25.0s), 100/100 VUs, 4874 complete and 0 interrupted iterations
+ciclo_de_viaje   [  79% ] 100/100 VUs  3m25.0s/4m20.0s
+
+running (3m26.0s), 100/100 VUs, 4935 complete and 0 interrupted iterations
+ciclo_de_viaje   [  79% ] 100/100 VUs  3m26.0s/4m20.0s
+
+running (3m27.0s), 100/100 VUs, 4945 complete and 0 interrupted iterations
+ciclo_de_viaje   [  80% ] 100/100 VUs  3m27.0s/4m20.0s
+
+running (3m28.0s), 100/100 VUs, 4966 complete and 0 interrupted iterations
+ciclo_de_viaje   [  80% ] 100/100 VUs  3m28.0s/4m20.0s
+time="2026-11-28T21:02:39Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m29.0s), 100/100 VUs, 4987 complete and 0 interrupted iterations
+ciclo_de_viaje   [  80% ] 100/100 VUs  3m29.0s/4m20.0s
+
+running (3m30.0s), 100/100 VUs, 5009 complete and 0 interrupted iterations
+ciclo_de_viaje   [  81% ] 100/100 VUs  3m30.0s/4m20.0s
+
+running (3m31.0s), 100/100 VUs, 5073 complete and 0 interrupted iterations
+ciclo_de_viaje   [  81% ] 100/100 VUs  3m31.0s/4m20.0s
+
+running (3m32.0s), 100/100 VUs, 5107 complete and 0 interrupted iterations
+ciclo_de_viaje   [  82% ] 100/100 VUs  3m32.0s/4m20.0s
+
+running (3m33.0s), 100/100 VUs, 5121 complete and 0 interrupted iterations
+ciclo_de_viaje   [  82% ] 100/100 VUs  3m33.0s/4m20.0s
+
+running (3m34.0s), 100/100 VUs, 5121 complete and 0 interrupted iterations
+ciclo_de_viaje   [  82% ] 100/100 VUs  3m34.0s/4m20.0s
+
+running (3m35.0s), 100/100 VUs, 5135 complete and 0 interrupted iterations
+ciclo_de_viaje   [  83% ] 100/100 VUs  3m35.0s/4m20.0s
+
+running (3m36.0s), 100/100 VUs, 5199 complete and 0 interrupted iterations
+ciclo_de_viaje   [  83% ] 100/100 VUs  3m36.0s/4m20.0s
+
+running (3m37.0s), 100/100 VUs, 5234 complete and 0 interrupted iterations
+ciclo_de_viaje   [  83% ] 100/100 VUs  3m37.0s/4m20.0s
+
+running (3m38.0s), 100/100 VUs, 5252 complete and 0 interrupted iterations
+ciclo_de_viaje   [  84% ] 100/100 VUs  3m38.0s/4m20.0s
+time="2026-11-28T21:02:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:02:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:02:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:02:48Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m39.0s), 100/100 VUs, 5259 complete and 0 interrupted iterations
+ciclo_de_viaje   [  84% ] 100/100 VUs  3m39.0s/4m20.0s
+
+running (3m40.0s), 100/100 VUs, 5259 complete and 0 interrupted iterations
+ciclo_de_viaje   [  85% ] 100/100 VUs  3m40.0s/4m20.0s
+
+running (3m41.0s), 100/100 VUs, 5320 complete and 0 interrupted iterations
+ciclo_de_viaje   [  85% ] 100/100 VUs  3m41.0s/4m20.0s
+
+running (3m42.0s), 100/100 VUs, 5351 complete and 0 interrupted iterations
+ciclo_de_viaje   [  85% ] 100/100 VUs  3m42.0s/4m20.0s
+
+running (3m43.0s), 100/100 VUs, 5367 complete and 0 interrupted iterations
+ciclo_de_viaje   [  86% ] 100/100 VUs  3m43.0s/4m20.0s
+
+running (3m44.0s), 100/100 VUs, 5372 complete and 0 interrupted iterations
+ciclo_de_viaje   [  86% ] 100/100 VUs  3m44.0s/4m20.0s
+time="2026-11-28T21:02:54Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:02:54Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m45.0s), 100/100 VUs, 5385 complete and 0 interrupted iterations
+ciclo_de_viaje   [  87% ] 100/100 VUs  3m45.0s/4m20.0s
+
+running (3m46.0s), 100/100 VUs, 5442 complete and 0 interrupted iterations
+ciclo_de_viaje   [  87% ] 100/100 VUs  3m46.0s/4m20.0s
+
+running (3m47.0s), 100/100 VUs, 5476 complete and 0 interrupted iterations
+ciclo_de_viaje   [  87% ] 100/100 VUs  3m47.0s/4m20.0s
+
+running (3m48.0s), 100/100 VUs, 5495 complete and 0 interrupted iterations
+ciclo_de_viaje   [  88% ] 100/100 VUs  3m48.0s/4m20.0s
+time="2026-11-28T21:02:58Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m49.0s), 100/100 VUs, 5506 complete and 0 interrupted iterations
+ciclo_de_viaje   [  88% ] 100/100 VUs  3m49.0s/4m20.0s
+time="2026-11-28T21:02:59Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m50.0s), 100/100 VUs, 5532 complete and 0 interrupted iterations
+ciclo_de_viaje   [  88% ] 100/100 VUs  3m50.0s/4m20.0s
+
+running (3m51.0s), 100/100 VUs, 5588 complete and 0 interrupted iterations
+ciclo_de_viaje   [  89% ] 100/100 VUs  3m51.0s/4m20.0s
+
+running (3m52.0s), 100/100 VUs, 5618 complete and 0 interrupted iterations
+ciclo_de_viaje   [  89% ] 100/100 VUs  3m52.0s/4m20.0s
+
+running (3m53.0s), 100/100 VUs, 5649 complete and 0 interrupted iterations
+ciclo_de_viaje   [  90% ] 100/100 VUs  3m53.0s/4m20.0s
+time="2026-11-28T21:03:03Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m54.0s), 100/100 VUs, 5656 complete and 0 interrupted iterations
+ciclo_de_viaje   [  90% ] 100/100 VUs  3m54.0s/4m20.0s
+
+running (3m55.0s), 100/100 VUs, 5685 complete and 0 interrupted iterations
+ciclo_de_viaje   [  90% ] 100/100 VUs  3m55.0s/4m20.0s
+
+running (3m56.0s), 100/100 VUs, 5742 complete and 0 interrupted iterations
+ciclo_de_viaje   [  91% ] 100/100 VUs  3m56.0s/4m20.0s
+
+running (3m57.0s), 100/100 VUs, 5768 complete and 0 interrupted iterations
+ciclo_de_viaje   [  91% ] 100/100 VUs  3m57.0s/4m20.0s
+
+running (3m58.0s), 100/100 VUs, 5779 complete and 0 interrupted iterations
+ciclo_de_viaje   [  92% ] 100/100 VUs  3m58.0s/4m20.0s
+time="2026-11-28T21:03:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:03:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:03:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+time="2026-11-28T21:03:08Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (3m59.0s), 100/100 VUs, 5788 complete and 0 interrupted iterations
+ciclo_de_viaje   [  92% ] 100/100 VUs  3m59.0s/4m20.0s
+
+running (4m00.0s), 100/100 VUs, 5823 complete and 0 interrupted iterations
+ciclo_de_viaje   [  92% ] 100/100 VUs  4m00.0s/4m20.0s
+
+running (4m01.0s), 098/100 VUs, 5886 complete and 0 interrupted iterations
+ciclo_de_viaje   [  93% ] 098/100 VUs  4m01.0s/4m20.0s
+
+running (4m02.0s), 098/100 VUs, 5903 complete and 0 interrupted iterations
+ciclo_de_viaje   [  93% ] 098/100 VUs  4m02.0s/4m20.0s
+
+running (4m03.0s), 098/100 VUs, 5914 complete and 0 interrupted iterations
+ciclo_de_viaje   [  93% ] 098/100 VUs  4m03.0s/4m20.0s
+time="2026-11-28T21:03:14Z" level=warning msg="Request Failed" error="Post \"http://localhost:3098/api/v1/documents/qr/generate\": EOF"
+
+running (4m04.0s), 097/100 VUs, 5922 complete and 0 interrupted iterations
+ciclo_de_viaje   [  94% ] 097/100 VUs  4m04.0s/4m20.0s
+
+running (4m05.0s), 090/100 VUs, 5942 complete and 0 interrupted iterations
+ciclo_de_viaje   [  94% ] 090/100 VUs  4m05.0s/4m20.0s
+
+running (4m06.0s), 077/100 VUs, 5990 complete and 0 interrupted iterations
+ciclo_de_viaje   [  95% ] 077/100 VUs  4m06.0s/4m20.0s
+
+running (4m07.0s), 072/100 VUs, 6017 complete and 0 interrupted iterations
+ciclo_de_viaje   [  95% ] 072/100 VUs  4m07.0s/4m20.0s
+
+running (4m08.0s), 068/100 VUs, 6032 complete and 0 interrupted iterations
+ciclo_de_viaje   [  95% ] 068/100 VUs  4m08.0s/4m20.0s
+
+running (4m09.0s), 066/100 VUs, 6039 complete and 0 interrupted iterations
+ciclo_de_viaje   [  96% ] 066/100 VUs  4m09.0s/4m20.0s
+
+running (4m10.0s), 056/100 VUs, 6090 complete and 0 interrupted iterations
+ciclo_de_viaje   [  96% ] 056/100 VUs  4m10.0s/4m20.0s
+
+running (4m11.0s), 049/100 VUs, 6115 complete and 0 interrupted iterations
+ciclo_de_viaje   [  97% ] 049/100 VUs  4m11.0s/4m20.0s
+
+running (4m12.0s), 045/100 VUs, 6131 complete and 0 interrupted iterations
+ciclo_de_viaje   [  97% ] 045/100 VUs  4m12.0s/4m20.0s
+
+running (4m13.0s), 041/100 VUs, 6164 complete and 0 interrupted iterations
+ciclo_de_viaje   [  97% ] 041/100 VUs  4m13.0s/4m20.0s
+
+running (4m14.0s), 037/100 VUs, 6179 complete and 0 interrupted iterations
+ciclo_de_viaje   [  98% ] 037/100 VUs  4m14.0s/4m20.0s
+
+running (4m15.0s), 030/100 VUs, 6205 complete and 0 interrupted iterations
+ciclo_de_viaje   [  98% ] 030/100 VUs  4m15.0s/4m20.0s
+
+running (4m16.0s), 025/100 VUs, 6225 complete and 0 interrupted iterations
+ciclo_de_viaje   [  98% ] 025/100 VUs  4m16.0s/4m20.0s
+
+running (4m17.0s), 021/100 VUs, 6234 complete and 0 interrupted iterations
+ciclo_de_viaje   [  99% ] 021/100 VUs  4m17.0s/4m20.0s
+
+running (4m18.0s), 014/100 VUs, 6252 complete and 0 interrupted iterations
+ciclo_de_viaje   [  99% ] 014/100 VUs  4m18.0s/4m20.0s
+
+running (4m19.0s), 010/100 VUs, 6261 complete and 0 interrupted iterations
+ciclo_de_viaje   [ 100% ] 010/100 VUs  4m19.0s/4m20.0s
+
+running (4m20.0s), 007/100 VUs, 6268 complete and 0 interrupted iterations
+ciclo_de_viaje   [ 100% ] 007/100 VUs  4m20.0s/4m20.0s
+
+running (4m21.0s), 002/100 VUs, 6273 complete and 0 interrupted iterations
+ciclo_de_viaje ↓ [ 100% ] 007/100 VUs  4m20s
+
+     ✓ crear viaje: 201
+     ✓ arribo: 200
+     ✗ generar QR M8: 200/201
+      ↳  98% — ✓ 5286 / ✗ 70
+     ✓ inicio: 200
+     ✓ finalizar: 200
+     ✓ cancelar: 200
+
+     checks.........................: 99.76% 29327 out of 29397
+     data_received..................: 80 MB  305 kB/s
+     data_sent......................: 15 MB  56 kB/s
+     http_req_blocked...............: avg=15.43µs  min=2.79µs   med=9.07µs   p(90)=13.64µs  p(95)=16.29µs  p(99)=234.88µs max=40.01ms
+     http_req_connecting............: avg=4.64µs   min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=150.94µs max=39.9ms 
+   ✓ http_req_duration..............: avg=470.32ms min=2.37ms   med=310ms    p(90)=1.17s    p(95)=1.49s    p(99)=2.02s    max=2.79s  
+       { expected_response:true }...: avg=470.31ms min=2.37ms   med=309.8ms  p(90)=1.17s    p(95)=1.49s    p(99)=2.02s    max=2.79s  
+   ✓ http_req_failed................: 0.22%  70 out of 31475
+     http_req_receiving.............: avg=109.41µs min=0s       med=103.94µs p(90)=154.86µs p(95)=175.44µs p(99)=227.87µs max=8.53ms 
+     http_req_sending...............: avg=38.61µs  min=7.09µs   med=35.63µs  p(90)=54.2µs   p(95)=63.22µs  p(99)=97.56µs  max=5.81ms 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     
+     http_req_waiting...............: avg=470.17ms min=2.31ms   med=309.83ms p(90)=1.17s    p(95)=1.49s    p(99)=2.02s    max=2.79s  
+     http_reqs......................: 31475  120.307014/s
+     iteration_duration.............: avg=3.52s    min=507.85ms med=3.68s    p(90)=5.22s    p(95)=5.61s    p(99)=6.25s    max=7.35s  
+     iterations.....................: 6275   23.984957/s
+     m6_ciclos_fallidos.............: 70     0.267561/s
+     m6_lecturas....................: 1039   3.971374/s
+     m6_viajes_cancelados...........: 919    3.512697/s
+     m6_viajes_completados..........: 5286   20.204698/s
+     vus............................: 2      min=1              max=100
+     vus_max........................: 100    min=100            max=100
+
+
+running (4m21.6s), 000/100 VUs, 6275 complete and 0 interrupted iterations
+ciclo_de_viaje ✓ [ 100% ] 000/100 VUs  4m20s
+>> Resumen guardado en resultados/grupo5/100vu/resumen-grupo5-100vu-20261128-205908.json
