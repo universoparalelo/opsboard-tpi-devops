@@ -15,6 +15,7 @@
 #   RESET=restart|limpio|no      restart (def.): reinicia contenedores, conserva datos. limpio: borra volúmenes y recrea TODO
 #                                (se pierden los datos de todos los módulos). no: no toca nada.
 #   ENFRIAR=60                   segundos de pausa entre escalones
+#   CONFIRMAR=1                  en vez de la pausa fija, espera tu Enter entre escalones (tiempo para sacar capturas)
 #   YES=1                        no pedir confirmación en RESET=limpio
 set -uo pipefail
 
@@ -43,6 +44,17 @@ export JWT_SECRETO RAMPA DURACION
 PIDS=()
 limpiar() { for p in "${PIDS[@]:-}"; do [ -n "$p" ] && kill "$p" 2>/dev/null; done; PIDS=(); }
 trap 'limpiar; echo; echo "Serie interrumpida. Lo ya medido quedó en $DEST"; exit 130' INT TERM
+
+a_seg() { case "$1" in *m) echo $(( ${1%m} * 60 ));; *s) echo "${1%s}";; *) echo "$1";; esac; }
+hora() { date '+%H:%M:%S'; }
+aviso() { printf '\a\n######## [%s] %s ########\n' "$(hora)" "$1" >&2; }
+# Avisos con hora durante la carga: cuándo está en régimen (momento de las capturas) y cuándo queda poco.
+avisar_capturas() { # $1=VUs
+  local rampa dur t1 t2; rampa=$(a_seg "$RAMPA"); dur=$(a_seg "$DURACION")
+  t1=$(( rampa + (dur > 60 ? 30 : dur / 2) ))
+  sleep "$t1"; aviso "$1 VUs EN RÉGIMEN: TOMÁ LAS CAPTURAS AHORA (dashboard de Grafana + docker stats)"
+  if [ "$dur" -gt 90 ]; then t2=$(( dur - 30 - (t1 - rampa) )); sleep "$t2"; aviso "$1 VUs: QUEDAN ~30 s de carga. Última chance para capturar"; fi
+}
 
 esperar() { # $1=nombre $2=url  (hasta 3 min)
   for _ in $(seq 1 90); do curl -sf -o /dev/null "$2" && return 0; sleep 2; done
@@ -92,7 +104,8 @@ for VU in $VUS_LIST; do
   PIDS+=($!)
   vmstat 2 > "$VMS" & PIDS+=($!)
 
-  echo ">> Capturas para la evidencia: Grafana (http://<IP>:3001) en 'Last 15 minutes', entre el minuto 1:30 y el final de la carga."
+  aviso "EMPIEZA el escalón de $VU VUs (rampa $RAMPA + régimen $DURACION). Grafana: Last 15 minutes, Servicio=All"
+  avisar_capturas "$VU" & PIDS+=($!)
   "$AQUI/correr.sh" "$GRUPO" "$VU" 2>&1 | tee "$CONSOLA"
   limpiar; wait 2>/dev/null
 
@@ -111,7 +124,11 @@ for VU in $VUS_LIST; do
   if python3 -c "import sys; sys.exit(0 if float('$ERR') > float('$MAX_ERR') else 1)"; then
     echo "!! Más de $MAX_ERR % de errores: se corta la serie para no tirar el servidor. Es un resultado válido (límite alcanzado)."; break
   fi
-  [ "$VU" = "$(echo $VUS_LIST | awk '{print $NF}')" ] || { echo ">> Pausa de $ENFRIAR s"; sleep "$ENFRIAR"; }
+  aviso "TERMINÓ el escalón de $VU VUs ($ERR % de errores). La carga ya paró: podés capturar el resumen de k6 y el dashboard (aparece completo)"
+  if [ "$VU" != "$(echo $VUS_LIST | awk '{print $NF}')" ]; then
+    if [ "${CONFIRMAR:-0}" = 1 ]; then read -r -p ">> Enter para seguir con el próximo escalón (se reinicia el stack)... "
+    else echo ">> Pausa de $ENFRIAR s antes del próximo escalón (se reinicia el stack)"; sleep "$ENFRIAR"; fi
+  fi
 done
 
 # Si se corrió con sudo, los archivos quedan a nombre de quien lo lanzó.
