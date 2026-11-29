@@ -35,6 +35,10 @@ IPs privadas: `vm-app` 10.20.1.10, `vm-k6` 10.20.1.20.
 
 La red administrativa bloquea la salida al puerto 22 (verificado también contra GitHub). sshd escucha en 443 en ambas VMs y el NSG restringe el origen al /24 administrativo. No hay regla de NSG para el puerto 22: SSH solo escucha y se permite en 443.
 
+### Swagger de G5
+
+G5 manda `Content-Security-Policy` con `upgrade-insecure-requests`. Sobre HTTP eso hace que el navegador pida los assets de Swagger por HTTPS, que no existe, y `/docs` queda en blanco. `g5proxy` (nginx) publica G5 en 3000, proxya a `g5:3000` y quita ese header. La serie k6 se midió antes de agregar el proxy; el smoke posterior pasó sin fallas.
+
 ### Memoria de Jaeger
 
 Jaeger all-in-one guarda las trazas en memoria. Después de la serie k6 llegó a 10,6 GB de los 16 GB de la VM. En `deploy/azure/compose.yml` quedó con `mem_limit: 2g` y `restart: unless-stopped`; los servicios de M6 nunca superaron los 180 MB.
