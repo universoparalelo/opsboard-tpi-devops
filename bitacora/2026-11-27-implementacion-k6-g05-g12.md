@@ -1,21 +1,23 @@
-# Implementación de pruebas de carga con k6 en G05 y G12
+# Propuesta, soporte CI e implementación de pruebas de carga con k6 en G05 y G12
 
-**Fecha:** 27/11/2026
+**Fecha:** 27/11/2026 (PRs de implementación mergeados el 29/11/2026)
 
-**Responsable:** Lautaro (`n1krov`) · Cloud y k6
+**Responsable:** Mariano y Lautaro · Cloud y k6
 
 ## Objetivo
 
-Dejar implementados los escenarios de prueba de carga con k6 (`grafana/k6:0.54.0`), el runner local y el workflow manual de GitHub Actions en los repositorios originales de Grupo 5 y Grupo 12, materializando la especificación cerrada en `k6/PROPUESTA.md`.
+Acordar la especificación de carga (`k6/PROPUESTA.md`), dejar lista la publicación de imagen de G12 para despliegue y entregar implementados los escenarios de k6 (`grafana/k6:0.54.0`), el runner local y el workflow manual de GitHub Actions en los repositorios originales de Grupo 5 y Grupo 12.
 
-## Propuestas integradas previamente
+## Propuestas y soporte previo en CI (Mariano)
 
-Antes de implementar el código se integraron los PRs de propuesta en ambos repositorios:
+Antes de implementar el código de k6 se integraron los PRs de propuesta y preparación de imagen:
 
-- **Grupo 5 (`FRRe-DS/2026-05-TPI`):** [PR #7](https://github.com/FRRe-DS/2026-05-TPI/pull/7) (`devops/k6-propuesta` → `main`, `docs(k6): propuesta de pruebas de carga para M6`), mergeado el 27/11/2026 (`33da65d`) por `n1krov`.
-- **Grupo 12 (`FRRe-DS/2026-12-TPI`):** [PR #35](https://github.com/FRRe-DS/2026-12-TPI/pull/35) (`devops/k6-propuesta` → `m6/base-de-datos`, `docs(k6): propuesta de pruebas de carga para M6`), mergeado el 27/11/2026 (`8713da1`) por `n1krov`.
+- **Grupo 5 (`FRRe-DS/2026-05-TPI`):** [PR #7](https://github.com/FRRe-DS/2026-05-TPI/pull/7) (`devops/k6-propuesta` → `main`, `docs(k6): propuesta de pruebas de carga para M6`), redactado por `marianoInsa` y mergeado el 27/11/2026 (`33da65d`) por `n1krov`.
+- **Grupo 12 (`FRRe-DS/2026-12-TPI`):**
+  - [PR #35](https://github.com/FRRe-DS/2026-12-TPI/pull/35) (`devops/k6-propuesta` → `m6/base-de-datos`, `docs(k6): propuesta de pruebas de carga para M6`), redactado por `marianoInsa` y mergeado el 27/11/2026 (`8713da1`) por `n1krov`.
+  - [PR #34](https://github.com/FRRe-DS/2026-12-TPI/pull/34) (`m6/ghcr-imagen` → `m6/base-de-datos`, publicación de imagen GHCR de `m6-viajes-g12`) y [PR #36](https://github.com/FRRe-DS/2026-12-TPI/pull/36) (`devops/fix-pg-wait` → `m6/base-de-datos`, espera por TCP a PostgreSQL antes de arrancar).
 
-## Implementación realizada
+## Implementación de k6 realizada (Lautaro)
 
 Se trabajó sobre las ramas `devops/k6-implementacion` en ambos repositorios (`c58a4ab` en G05 y `3e1a107` en G12) con el commit `feat(k6): implementar escenario, runner local y workflow de pruebas de carga`.
 
@@ -29,7 +31,9 @@ Se trabajó sobre las ramas `devops/k6-implementacion` en ambos repositorios (`c
 | `.github/workflows/k6.yml` | Workflow manual (`workflow_dispatch`) con selector de modo, VUs, rampa, duración, lecturas, concurrencia única y subida de artifacts | `M6 Viajes - Pruebas de carga (k6)` | `M6 Viajes (G12) - Pruebas de carga (k6)` |
 | `.gitignore` | Excluye resultados locales generados por las corridas | `k6/resultados/` | `k6/resultados/` |
 
-## Estado y siguiente acción
+## Estado e integración
 
-- Las ramas [`devops/k6-implementacion` en G05](https://github.com/FRRe-DS/2026-05-TPI/tree/devops/k6-implementacion) (`c58a4ab`) y [`devops/k6-implementacion` en G12](https://github.com/FRRe-DS/2026-12-TPI/tree/devops/k6-implementacion) (`3e1a107`) están pusheadas en GitHub y no presentan conflictos de merge frente a `main` y `m6/base-de-datos`, respectivamente.
-- **Pendiente:** abrir y mergear los Pull Requests desde `devops/k6-implementacion` hacia `main` (G05) y `m6/base-de-datos` (G12) para que la implementación y el workflow queden integrados en las ramas principales de ambos grupos.
+Los dos Pull Requests de implementación fueron abiertos por Lautaro (`n1krov`), aprobados por Mariano (`marianoInsa`) y mergeados el 29/11/2026:
+
+- **Grupo 5:** [PR #8](https://github.com/FRRe-DS/2026-05-TPI/pull/8) mergeado en `main` (`7201138`).
+- **Grupo 12:** [PR #40](https://github.com/FRRe-DS/2026-12-TPI/pull/40) mergeado en `m6/base-de-datos` (`3894b0c`).

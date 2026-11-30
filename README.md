@@ -232,17 +232,17 @@ Formato mínimo de cada entrada (una por tarea relevante, en orden cronológico)
 - [Criterio SAST de G12 y evidencia del Quality Gate](bitacora/2026-11-25-ci-g12-g05.md#seguimiento-del-2611--quality-gate-de-g12). G12 confirmó el criterio de severidad. El check se integró en la rama base y queda pendiente configurarlo como obligatorio.
 - [Integración del CI de G05](bitacora/2026-11-25-ci-g12-g05.md#seguimiento-del-2611--integración-de-g05). G05 aprobó el PR #6 con Semgrep informativo. La primera corrida en `main` publicó los reportes y la imagen en GHCR.
 
-### 2026-11-27 · Lautaro · M6
-- Objetivo: integrar la propuesta de pruebas de carga (`k6/PROPUESTA.md`) e implementar el escenario k6, runner local y workflow manual de GitHub Actions en los repositorios originales de Grupo 5 y Grupo 12.
-- Tarea ejecutada: merge de los PRs de propuesta en ambos repos; implementación en las ramas `devops/k6-implementacion` de `k6/escenarios/ciclo-de-viaje.js`, `k6/correr-local.sh` (Docker `grafana/k6:0.54.0`), `k6/README.md`, `.github/workflows/k6.yml` (`workflow_dispatch` con modos `smoke`, `serie`, `limites` e `individual`) y `.gitignore`, adaptados a cada stack (JWT HS256 + `/trips` en G05; demo auth + `/api/v1/trips` en G12).
+### 2026-11-27 · Mariano y Lautaro · M6
+- Objetivo: integrar la propuesta de pruebas de carga (`k6/PROPUESTA.md`), preparar la imagen de G12 para despliegue e implementar el escenario k6, runner local y workflow manual de GitHub Actions en los repositorios originales de Grupo 5 y Grupo 12.
+- Tarea ejecutada: redacción de `k6/PROPUESTA.md` (PR #7 en G05 y PR #35 en G12) y soporte de imagen/arranque en G12 (PR #34 y PR #36) por Mariano; implementación en `devops/k6-implementacion` de `k6/escenarios/ciclo-de-viaje.js`, `k6/correr-local.sh` (Docker `grafana/k6:0.54.0`), `k6/README.md`, `.github/workflows/k6.yml` (`workflow_dispatch` con modos `smoke`, `serie`, `limites` e `individual`) y `.gitignore` por Lautaro, adaptados a cada stack (JWT HS256 + `/trips` en G05; demo auth + `/api/v1/trips` en G12).
 - Decisiones / acuerdos con Desarrollo: se mantiene la especificación cerrada en `k6/PROPUESTA.md`, sin cambios al código de aplicación ni al contrato.
 - Repositorio / issue / PR:
-  - G05 (`FRRe-DS/2026-05-TPI`): [PR #7](https://github.com/FRRe-DS/2026-05-TPI/pull/7) mergeado (`33da65d`) · rama [`devops/k6-implementacion`](https://github.com/FRRe-DS/2026-05-TPI/tree/devops/k6-implementacion) (`c58a4ab`, pendiente de PR).
-  - G12 (`FRRe-DS/2026-12-TPI`): [PR #35](https://github.com/FRRe-DS/2026-12-TPI/pull/35) mergeado (`8713da1`) · rama [`devops/k6-implementacion`](https://github.com/FRRe-DS/2026-12-TPI/tree/devops/k6-implementacion) (`3e1a107`, pendiente de PR).
-- Evidencia (URL, captura o reporte): [entrada detallada](bitacora/2026-11-27-implementacion-k6-g05-g12.md), commit [`c58a4ab`](https://github.com/FRRe-DS/2026-05-TPI/commit/c58a4ab) (G05) y commit [`3e1a107`](https://github.com/FRRe-DS/2026-12-TPI/commit/3e1a107) (G12).
-- Resultado: propuestas integradas en las ramas principales y la implementación completa de k6 lista y pusheada en `devops/k6-implementacion` en ambos repositorios.
-- Dificultad o bloqueo: las ramas `devops/k6-implementacion` todavía no tienen Pull Request abierto ni mergeado hacia `main` (G05) y `m6/base-de-datos` (G12).
-- Siguiente acción: abrir y mergear los PRs de `devops/k6-implementacion` en G05 y G12.
+  - G05 (`FRRe-DS/2026-05-TPI`): [PR #7](https://github.com/FRRe-DS/2026-05-TPI/pull/7) (`33da65d`) y [PR #8](https://github.com/FRRe-DS/2026-05-TPI/pull/8) (`7201138`), ambos mergeados.
+  - G12 (`FRRe-DS/2026-12-TPI`): [PR #34](https://github.com/FRRe-DS/2026-12-TPI/pull/34), [PR #35](https://github.com/FRRe-DS/2026-12-TPI/pull/35) (`8713da1`), [PR #36](https://github.com/FRRe-DS/2026-12-TPI/pull/36) y [PR #40](https://github.com/FRRe-DS/2026-12-TPI/pull/40) (`3894b0c`), todos mergeados.
+- Evidencia (URL, captura o reporte): [entrada detallada](bitacora/2026-11-27-implementacion-k6-g05-g12.md), commit [`c58a4ab`](https://github.com/FRRe-DS/2026-05-TPI/commit/c58a4ab) / [`7201138`](https://github.com/FRRe-DS/2026-05-TPI/commit/7201138) (G05) y commit [`3e1a107`](https://github.com/FRRe-DS/2026-12-TPI/commit/3e1a107) / [`3894b0c`](https://github.com/FRRe-DS/2026-12-TPI/commit/3894b0c) (G12).
+- Resultado: propuestas e implementación completa de k6 integradas en las ramas principales de ambos repositorios (PR #8 y PR #40 aprobados por Mariano y mergeados el 29/11).
+- Dificultad o bloqueo: ninguno; las ramas de implementación quedaron sin conflictos frente a `main` y `m6/base-de-datos`.
+- Siguiente acción: ejecutar el workflow manual en GitHub Actions cuando corresponda configurando `K6_BASE_URL` (y `K6_JWT_SECRETO` en G05).
 
 ### 2026-11-28 · Equipo DevOps · M6
 
@@ -252,6 +252,16 @@ Formato mínimo de cada entrada (una por tarea relevante, en orden cronológico)
 - Dificultad y corrección: el exporter Prometheus rechazaba familias completas porque G5 y G12 exportaban el mismo nombre con distinto `HELP`. Se normalizaron las descripciones en el Collector y desaparecieron los errores.
 - Evidencia: [validación local 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md).
 - Siguiente acción: corregir `AUTH_MODE` de k6 para G12 y desplegar el stack en Azure.
+
+### 2026-11-28 · Mariano y Lautaro · M6
+- Objetivo: desplegar el stack validado (G5, G12, M8 real y observabilidad) en Azure for Students y ejecutar la serie formal de k6 (50, 100, 500 y 1000 VUs) con el generador separado.
+- Tarea ejecutada: aprovisionamiento e infraestructura en Azure (`vm-app` B4ms, `vm-k6` D2s_v3, VNet, Docker Compose y proxy nginx para Swagger de G5) por Mariano; ejecución y análisis conjunto de la serie k6 en cloud (50, 100, 500 y 1000 VUs para G5 y G12) y correlación con Grafana y recursos de las VMs.
+- Decisiones / acuerdos con Desarrollo: autorización confirmada de G5 y G12 para ejecutar la serie de carga contra las APIs con M8 real.
+- Repositorio / issue / PR: `opsboard-tpi-devops` · commits `157cb50`, `e692983`, `a9f0423`, `d6e61af`, `a3272be` y `88261a7`.
+- Evidencia (URL, captura o reporte): [entrada detallada](bitacora/2026-11-28-despliegue-azure.md), [comparativa 50/100/500/1000 VUs](resultados/comparativa.md), [captura del dashboard](bitacora/evidencias/2026-11-28-azure/grafana-azure.png), [entorno cloud](docs/entorno-cloud.md) y [`deploy/azure/`](deploy/azure/).
+- Resultado: serie completa ejecutada con `vm-k6` sin saturar (CPU máx. 43 %); se identificó saturación del event loop de Node (~120-160 req/s), timeout compartido con M8 (3 s) y retención de 10,6 GB en memoria por Jaeger all-in-one (limitado luego a 2 GB).
+- Dificultad o bloqueo: cuota regional de 6 vCPU en East US 2, error de SKU ARM en `vm-k6` resuelto cambiando a `D2s_v3`, bloqueo de salida al puerto 22 resuelto moviendo `sshd` a 443 y rotación de IP pública del ISP.
+- Siguiente acción: dejar el entorno disponible para la defensa del lunes y dar de baja `rg-m6-tpi` el martes 1/12.
 
 ## 8. Riesgos y dependencias a registrar temprano
 
