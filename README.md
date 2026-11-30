@@ -232,6 +232,18 @@ Formato mínimo de cada entrada (una por tarea relevante, en orden cronológico)
 - [Criterio SAST de G12 y evidencia del Quality Gate](bitacora/2026-11-25-ci-g12-g05.md#seguimiento-del-2611--quality-gate-de-g12). G12 confirmó el criterio de severidad. El check se integró en la rama base y queda pendiente configurarlo como obligatorio.
 - [Integración del CI de G05](bitacora/2026-11-25-ci-g12-g05.md#seguimiento-del-2611--integración-de-g05). G05 aprobó el PR #6 con Semgrep informativo. La primera corrida en `main` publicó los reportes y la imagen en GHCR.
 
+### 2026-11-27 · Lautaro · M6
+- Objetivo: integrar la propuesta de pruebas de carga (`k6/PROPUESTA.md`) e implementar el escenario k6, runner local y workflow manual de GitHub Actions en los repositorios originales de Grupo 5 y Grupo 12.
+- Tarea ejecutada: merge de los PRs de propuesta en ambos repos; implementación en las ramas `devops/k6-implementacion` de `k6/escenarios/ciclo-de-viaje.js`, `k6/correr-local.sh` (Docker `grafana/k6:0.54.0`), `k6/README.md`, `.github/workflows/k6.yml` (`workflow_dispatch` con modos `smoke`, `serie`, `limites` e `individual`) y `.gitignore`, adaptados a cada stack (JWT HS256 + `/trips` en G05; demo auth + `/api/v1/trips` en G12).
+- Decisiones / acuerdos con Desarrollo: se mantiene la especificación cerrada en `k6/PROPUESTA.md`, sin cambios al código de aplicación ni al contrato.
+- Repositorio / issue / PR:
+  - G05 (`FRRe-DS/2026-05-TPI`): [PR #7](https://github.com/FRRe-DS/2026-05-TPI/pull/7) mergeado (`33da65d`) · rama [`devops/k6-implementacion`](https://github.com/FRRe-DS/2026-05-TPI/tree/devops/k6-implementacion) (`c58a4ab`, pendiente de PR).
+  - G12 (`FRRe-DS/2026-12-TPI`): [PR #35](https://github.com/FRRe-DS/2026-12-TPI/pull/35) mergeado (`8713da1`) · rama [`devops/k6-implementacion`](https://github.com/FRRe-DS/2026-12-TPI/tree/devops/k6-implementacion) (`3e1a107`, pendiente de PR).
+- Evidencia (URL, captura o reporte): [entrada detallada](bitacora/2026-11-27-implementacion-k6-g05-g12.md), commit [`c58a4ab`](https://github.com/FRRe-DS/2026-05-TPI/commit/c58a4ab) (G05) y commit [`3e1a107`](https://github.com/FRRe-DS/2026-12-TPI/commit/3e1a107) (G12).
+- Resultado: propuestas integradas en las ramas principales y la implementación completa de k6 lista y pusheada en `devops/k6-implementacion` en ambos repositorios.
+- Dificultad o bloqueo: las ramas `devops/k6-implementacion` todavía no tienen Pull Request abierto ni mergeado hacia `main` (G05) y `m6/base-de-datos` (G12).
+- Siguiente acción: abrir y mergear los PRs de `devops/k6-implementacion` en G05 y G12.
+
 ### 2026-11-28 · Equipo DevOps · M6
 
 - Objetivo: validar localmente G5 y G12 con las imágenes publicadas, M8 real del G10 y el dashboard común.
