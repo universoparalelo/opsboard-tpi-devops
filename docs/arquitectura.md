@@ -15,7 +15,7 @@ flowchart LR
   K6 -- HTTP --> G5
   K6 -- HTTP --> G12
   G5 -- OTLP --> C[OpenTelemetry Collector]
-  G12 -. OTLP pendiente .-> C
+  G12 -- OTLP --> C
   C -- trazas --> J[Jaeger]
   C -- métricas --> P[Prometheus]
   C -- logs --> L[Loki]
@@ -25,4 +25,4 @@ flowchart LR
   L --> GR
 ```
 
-Stack local en [`observabilidad/`](../observabilidad/) (docker compose). Dashboard en [`dashboards/`](../dashboards/).
+Configuración de observabilidad en [`observabilidad/`](../observabilidad/) y despliegue en Azure en [`deploy/azure/`](../deploy/azure/). Dashboard en [`dashboards/`](../dashboards/).

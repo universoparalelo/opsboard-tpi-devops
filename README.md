@@ -80,7 +80,7 @@ Consigna completa: [`../TPIntegrador-DevOps-UTN-2026.md`](../TPIntegrador-DevOps
 
 ### OpenTelemetry y dashboard
 - [x] Instrumentar el servicio con OpenTelemetry (trazas, métricas, logs) · **Grupo 5:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) · **Grupo 12:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28), mergeado · Ambos validados localmente el 2026-11-28 · Resp.: Cele
-- [ ] Configurar el exporter hacia la plataforma APM elegida · Hoy exporta por OTLP a un [stack local](observabilidad/) (Collector, Jaeger, Prometheus, Loki y Grafana); falta elegir la plataforma de la cátedra, que solo exige cambiar el endpoint · Resp.: Cele
+- [x] Configurar la exportación OTLP de G5 y G12 al Collector y el stack de observabilidad desplegado en Azure (Prometheus, Jaeger, Loki y Grafana) · [configuración](observabilidad/) y [despliegue](docs/despliegue-azure.md) · Resp.: Cele
 - [x] Implementar las 3 métricas propias de M6 · **Grupo 5:** [PR #3](https://github.com/FRRe-DS/2026-05-TPI/pull/3) · **Grupo 12:** [PR #28](https://github.com/FRRe-DS/2026-12-TPI/pull/28) · Ambas visibles en el dashboard local · Resp.: Cele
 - [x] Dashboard con indicadores técnicos para ambos grupos: requests, latencia, errores, CPU y memoria · [Validación local G5 y G12 del 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md) · Resp.: Philippe
 - [x] Dashboard con las 3 métricas propias para ambos grupos · [Validación local G5 y G12 del 2026-11-28](bitacora/evidencias/2026-11-28-local/README.md) · Resp.: Philippe
@@ -129,8 +129,8 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 - [x] Identificar límites y cuellos de botella · event loop de Node y timeout del M8, en [comparativa.md](resultados/comparativa.md) · Resp.: Mariano y Lautaro
 - [x] Recomendaciones de mejora fundamentadas · [comparativa.md](resultados/comparativa.md) · Resp.: Mariano y Lautaro
 - [x] Evidencias de las 3 métricas del módulo durante la carga · [captura del dashboard en Azure](bitacora/evidencias/2026-11-28-azure/grafana-azure.png) y [comparativa](resultados/comparativa.md) · Resp.: Mariano y Lautaro
-- [ ] Informe final y síntesis ejecutiva por módulo · Resp.: _ _ _
-- [ ] Entrega técnica: enlaces a repos, PRs, CI, tests, scripts k6, dashboards, config de OTel y entorno cloud · Resp.: _ _ _
+- [x] Informe final y síntesis ejecutiva de M6 · [informe de resultados](docs/informe-final.md) y [síntesis en la entrega](docs/entrega-final.md#1-síntesis-ejecutiva-de-m6) · Resp.: equipo DevOps
+- [x] Entrega técnica: enlaces a repos, PRs, CI, tests, scripts k6, dashboards, config de OTel y entorno cloud · [entrega final](docs/entrega-final.md) · Resp.: equipo DevOps
 
 ---
 
@@ -138,8 +138,8 @@ Responsable: Franco. [Bitácora con las corridas, reportes y acuerdos de G05 y G
 
 Plan de despliegue y checklist de Azure: [`docs/despliegue-azure.md`](docs/despliegue-azure.md).
 
-- [ ] Entrega técnica completa
-- [ ] Informe de resultados
+- [x] Entrega técnica completa · [documento y evidencias](docs/entrega-final.md)
+- [x] Informe de resultados · [mediciones, análisis y recomendaciones](docs/informe-final.md)
 - [ ] Presentación preparada, coordinada con el grupo de Desarrollo
 - [ ] Cada integrante puede explicar su contribución, las decisiones, las pruebas, las métricas y los resultados
 
