@@ -1,6 +1,6 @@
 # Entorno integrado MINIMO (incluye M8 real de G10): solo modulos con imagen YA publicada en GHCR (uno por modulo) + observabilidad.
-#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) | M8 G10 | M9 G09
-#   M5 y M7 quedan afuera hasta que algun grupo publique su imagen (ver README.md).
+#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) | M7 G11 | M8 G10 | M9 G09
+#   M5 queda afuera hasta que algun grupo (G04 o G13) publique su imagen (ver README.md).
 # Uso:  cp .env.example .env  (completar secretos)  ->  docker compose up -d
 # Todo comparte la red "integrado". Infra compartida: un Postgres (una base por modulo), un Redis y un RabbitMQ.
 name: integrado
@@ -31,6 +31,24 @@ services:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
       interval: 3s
       timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # M7 (G11) usa MySQL: no puede compartir el Postgres de los demas modulos.
+  mysql-m7:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD_M7:?}
+      MYSQL_DATABASE: m7
+      MYSQL_USER: m7
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD_M7:?}
+    volumes:
+      - datos-mysql-m7:/var/lib/mysql
+      - ./modulos/m7/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
       retries: 30
     restart: unless-stopped
 
@@ -107,7 +125,7 @@ services:
       M8_G10_URL: http://m8:3000
       M8_G10_RUTA_QR: /api/v1/qr/validaciones
       M8_G10_TOKEN: ${M8_SERVICE_TOKEN:?}
-      # M7 todavia no tiene imagen publicada: sin registro de tarifa.
+      # M7 ya esta en el stack, pero M6 no tiene verificado el contrato de tarifa con G11: sin registro de tarifa.
       REGISTRO_TARIFA: ninguno
     ports:
       - "3000:3000"
@@ -116,6 +134,46 @@ services:
       rabbitmq: { condition: service_healthy }
       redis: { condition: service_healthy }
       m8: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M7 tarifas y pagos (G11)
+  m7:
+    image: ghcr.io/frre-ds/2026-11-tpi/m7-grupo11:${M7_TAG:-latest}
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: m7-grupo11
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      DB_HOST: mysql-m7
+      DB_PORT: 3306
+      MYSQL_DATABASE: m7
+      MYSQL_USER: m7
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD_M7}
+      DATABASE_URL: mysql+pymysql://m7:${MYSQL_PASSWORD_M7}@mysql-m7:3306/m7
+      KEYCLOAK_ISSUER_URI: http://${PUBLIC_HOST:-localhost}:8080/realms/ds-2026-realm
+      AUTH_DISABLED: ${M7_AUTH_DISABLED:-true}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_DB: 5
+      REDIS_ENABLED: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-m6}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASS}
+      RABBITMQ_VHOST: /
+      RABBITMQ_EXCHANGE: transporte.eventos
+      RABBITMQ_ENABLED: "true"
+      M6_VIAJES_URL: http://m6:3000
+      M9_RESERVAS_URL: http://m9:3000
+      M4_UBICACION_URL: http://m4:8000
+    ports:
+      - "8087:8000"
+    depends_on:
+      mysql-m7: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
     restart: unless-stopped
 
   # ---------------------------------------------------------------- M8 notificaciones (G10)
@@ -299,3 +357,4 @@ services:
 
 volumes:
   datos-postgres:
+  datos-mysql-m7:
