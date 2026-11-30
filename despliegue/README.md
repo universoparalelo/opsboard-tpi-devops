@@ -10,6 +10,7 @@ Un solo `docker-compose.yml` que levanta, en el servidor, los módulos que **ya 
 | M2 Clientes | G17 | `ghcr.io/frre-ds/2026-17-tpi-api` | 8082 |
 | M3 Conductores | G15 | `ghcr.io/frre-ds/conductores-grupo15` | 8083 |
 | M4 Ubicación | G03 | `ghcr.io/frre-ds/m4-g03` | 8010 |
+| M6 Viajes (otro grupo) | G12 | `ghcr.io/frre-ds/m6-viajes-g12` (+ Postgres propio) | 3006 |
 | M7 Tarifas y pagos | G11 | `ghcr.io/frre-ds/2026-11-tpi/m7-grupo11` (+ MySQL propio) | 8087 |
 | **M6 Viajes** | **G05 (nosotros)** | `ghcr.io/frre-ds/m6-viajes` | 3000 |
 | M8 Notificaciones | G10 | `ghcr.io/frre-ds/2026-10-tpi-backend` (misma imagen que `deploy/azure`) | 3098 |
@@ -27,6 +28,20 @@ cp .env.example .env     # completar secretos (openssl rand -base64 24); PUBLIC_
 docker compose pull && docker compose up -d
 docker compose ps
 ```
+
+## Generar usuarios virtuales (k6)
+
+Desde la raíz del repo, en el servidor (usa Docker, no hace falta instalar k6):
+
+```bash
+./k6/demo-integrado.sh grupo5 50      # una corrida, solo G5
+./k6/demo-integrado.sh grupo12 50     # solo G12
+./k6/demo-integrado.sh ambos 100      # G5 y G12 a la vez (100 VUs cada uno)
+RAMPA=10s DURACION=30s ./k6/demo-integrado.sh ambos 2   # humo rápido antes de la demo
+./k6/serie-integrado.sh               # serie completa 50/100/500/1000 con tabla (GRUPOS="grupo5 grupo12" para ambos)
+```
+
+En Grafana (`:3001`) la variable **Servicio** filtra G5, G12 o ambos.
 
 ## Qué está verificado y qué no
 

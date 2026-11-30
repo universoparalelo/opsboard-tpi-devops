@@ -9,6 +9,7 @@
 # Los números salen de los archivos de k6, `docker stats` y `vmstat`: nada se anota a mano.
 #
 # Variables (todas opcionales):
+#   GRUPOS="grupo5"              grupo5, grupo12 o "grupo5 grupo12" (secuenciales, cada uno con toda la serie)
 #   VUS_LIST="50 100 500 1000"   escalones, en orden. Probar primero:  VUS_LIST="2" RAMPA=5s DURACION=15s ./k6/serie-integrado.sh
 #   RAMPA=1m DURACION=3m         tiempos oficiales de la consigna
 #   MAX_ERR=20                   si un escalón supera este % de errores la serie se corta (protege al servidor)
@@ -31,7 +32,7 @@ DESP="$RAIZ/despliegue"
 VUS_LIST="${VUS_LIST:-50 100 500 1000}"
 RAMPA="${RAMPA:-1m}"; DURACION="${DURACION:-3m}"
 MAX_ERR="${MAX_ERR:-20}"; RESET="${RESET:-restart}"; ENFRIAR="${ENFRIAR:-60}"
-GRUPO=grupo5
+GRUPOS="${GRUPOS:-grupo5}"   # grupo5, grupo12 o ambos (en orden, uno despues del otro)
 SERIE="$(date +%Y%m%d-%H%M%S)"
 DEST="$RAIZ/resultados/integrado/serie-$SERIE"
 mkdir -p "$DEST"
@@ -60,7 +61,7 @@ esperar() { # $1=nombre $2=url  (hasta 3 min)
   for _ in $(seq 1 90); do curl -sf -o /dev/null "$2" && return 0; sleep 2; done
   echo "!! $1 no responde en $2"; return 1
 }
-sano() { esperar "M6" http://localhost:3000/health && esperar "M8" http://localhost:3098/api/v1/health && esperar "Prometheus" http://localhost:9090/-/ready; }
+sano() { esperar "M6 G05" http://localhost:3000/health && esperar "M6 G12" http://localhost:3006/health && esperar "M8" http://localhost:3098/api/v1/health && esperar "Prometheus" http://localhost:9090/-/ready; }
 
 # ---- entorno: queda guardado junto a los resultados
 {
@@ -68,7 +69,7 @@ sano() { esperar "M6" http://localhost:3000/health && esperar "M8" http://localh
   echo "Reloj sincroniz: $(timedatectl show -p NTPSynchronized --value 2>/dev/null || echo n/d)"
   echo "Servidor:        $(nproc) CPU, $(free -h | awk '/Mem:/{print $2}') RAM, $(uname -sr)"
   echo "Docker:          $(docker --version)"
-  echo "Parámetros:      grupo=$GRUPO escalones=[$VUS_LIST] rampa=$RAMPA régimen=$DURACION reset=$RESET corte>$MAX_ERR% errores"
+  echo "Parámetros:      grupos=[$GRUPOS] escalones=[$VUS_LIST] rampa=$RAMPA régimen=$DURACION reset=$RESET corte>$MAX_ERR% errores"
   echo "Imágenes:"
   dc images 2>/dev/null | awk 'NR>1{printf "  %-22s %s:%s\n",$1,$2,$3}'
 } > "$ENTORNO"
@@ -81,7 +82,7 @@ reiniciar() {
     no) ;;
     restart)
       echo ">> Reinicio (conserva datos): bases, colas, M6, M8 y telemetría"
-      dc restart postgres redis rabbitmq m6 m8 otel-collector jaeger loki prometheus >/dev/null; sleep 20 ;;
+      dc restart postgres redis rabbitmq g12db m6 g12 m8 otel-collector jaeger loki prometheus >/dev/null; sleep 20 ;;
     limpio)
       if [ "${YES:-0}" != 1 ]; then
         read -r -p "RESET=limpio borra los datos de TODOS los módulos (volúmenes). ¿Seguir? [escribí SI] " r; [ "$r" = SI ] || exit 1
@@ -93,6 +94,7 @@ reiniciar() {
   sano || { echo "!! El stack no volvió sano; se corta la serie."; exit 1; }
 }
 
+for GRUPO in $GRUPOS; do
 for VU in $VUS_LIST; do
   echo; echo "================ $GRUPO · $VU VUs ================"
   reiniciar
@@ -125,10 +127,11 @@ for VU in $VUS_LIST; do
     echo "!! Más de $MAX_ERR % de errores: se corta la serie para no tirar el servidor. Es un resultado válido (límite alcanzado)."; break
   fi
   aviso "TERMINÓ el escalón de $VU VUs ($ERR % de errores). La carga ya paró: podés capturar el resumen de k6 y el dashboard (aparece completo)"
-  if [ "$VU" != "$(echo $VUS_LIST | awk '{print $NF}')" ]; then
+  if [ "$VU" != "$(echo $VUS_LIST | awk '{print $NF}')" ] || [ "$GRUPO" != "$(echo $GRUPOS | awk '{print $NF}')" ]; then
     if [ "${CONFIRMAR:-0}" = 1 ]; then read -r -p ">> Enter para seguir con el próximo escalón (se reinicia el stack)... "
     else echo ">> Pausa de $ENFRIAR s antes del próximo escalón (se reinicia el stack)"; sleep "$ENFRIAR"; fi
   fi
+done
 done
 
 # Si se corrió con sudo, los archivos quedan a nombre de quien lo lanzó.

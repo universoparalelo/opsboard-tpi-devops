@@ -1,5 +1,5 @@
 # Entorno integrado MINIMO (incluye M8 real de G10): solo modulos con imagen YA publicada en GHCR (uno por modulo) + observabilidad.
-#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) | M7 G11 | M8 G10 | M9 G09
+#   M1 Keycloak (catedra) | M2 G17 | M3 G15 | M4 G03 | M6 G05 (nosotros) y G12 | M7 G11 | M8 G10 | M9 G09
 #   M5 queda afuera hasta que algun grupo (G04 o G13) publique su imagen (ver README.md).
 # Uso:  cp .env.example .env  (completar secretos)  ->  docker compose up -d
 # Todo comparte la red "integrado". Infra compartida: un Postgres (una base por modulo), un Redis y un RabbitMQ.
@@ -134,6 +134,49 @@ services:
       rabbitmq: { condition: service_healthy }
       redis: { condition: service_healthy }
       m8: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- M6 viajes (G12): el otro M6, para compararlo con G05
+  # Mismo esquema que deploy/local: base propia, auth demo (tokens SYSTEM:<id>) y QR contra el mismo M8 de G10.
+  g12db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: m6
+      POSTGRES_PASSWORD: ${PG_PASS_G12:?}
+      POSTGRES_DB: m6_trips
+    volumes:
+      - datos-g12:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U m6 -d m6_trips"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  g12:
+    image: ghcr.io/frre-ds/m6-viajes-g12:${G12_TAG:-sha-37db0f6}
+    environment:
+      DATABASE_URL: postgresql://m6:${PG_PASS_G12}@g12db:5432/m6_trips?schema=public
+      PORT: "3006"
+      ENABLE_DEMO_AUTH: "true"
+      M8_API_URL: http://m8:3000
+      M8_SERVICE_TOKEN: SYSTEM
+      M8_TIMEOUT_MS: "3000"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_SERVICE_NAME: m6-grupo12
+      OTEL_RESOURCE_ATTRIBUTES: grupo=12
+      OTEL_METRIC_EXPORT_INTERVAL: "5000"
+    ports:
+      - "3006:3006"
+    depends_on:
+      g12db: { condition: service_healthy }
+      m8: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3006/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
     restart: unless-stopped
 
   # ---------------------------------------------------------------- M7 tarifas y pagos (G11)
@@ -358,3 +401,4 @@ services:
 volumes:
   datos-postgres:
   datos-mysql-m7:
+  datos-g12:
